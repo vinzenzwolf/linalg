@@ -1,14 +1,38 @@
 package linalg;
 
 // By implementing VectorSpace<V,F>, V becomes an F-vector space
-// with immutable vector operations
 public interface VectorSpace<V, F extends Field<F>>
 {
     // v = this
+    
+    // mutable vector operations
+    void add (V w);           // v = v + w 
+    void multiply (F lambda); // v = v * lambda
+    
+    // immutable vector operations
+    V plus (V w);             // v + w
+    V times (F lambda);       // lambda * v
+
+    boolean isEqualTo (V w);  // v == w?
+
     F getScalar();            // some element of F
-    V plus (V w);             // v+w
-    V times (F lambda);       // lambda*v
-    boolean isEqualTo (V w);  // v==w?
+
+    default void setZero ()   // v = 0
+    {
+	// 0 = 0*v
+	this.multiply (getScalar().zero());
+    }
+
+    default void negate ()    // v = -v
+    {
+	// -v = (-1)*v
+	this.multiply (getScalar().one().negative());
+    }
+
+    default void set (V w)    // v = w
+    {
+	this.setZero(); this.add (w);
+    }
     
     default V zero ()         // 0
     {

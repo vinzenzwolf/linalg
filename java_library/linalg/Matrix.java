@@ -1,36 +1,64 @@
 package linalg;
 
 // Matrix in F^{m x n}
-public abstract class Matrix<F extends Field<F>> extends MutableMatrix<F>
-    implements VectorSpace<MutableMatrix<F>,F>						      
+public abstract class Matrix<F extends Field<F>> 
+    implements VectorSpace<Matrix<F>,F>, Table<F>					      
 {
-    // matrix factory
+    // matrix and vectors factories
     abstract protected Matrix<F> makeMatrix (int h, int w);
 
-    // vector factory
     abstract protected Vector<F> makeVector (int s);
     
     protected Matrix<F> makeMatrix ()
     {
-	return makeMatrix (height, width);
+	return makeMatrix (height(), width());
     }
 
     protected Vector<F> makeRowVector ()
     {
-	return makeVector (width);
+	return makeVector (width());
     }
 
     protected Vector<F> makeColumnVector ()
     {
-	return makeVector (height);
+	return makeVector (height());
     }
 
-    // A + B
+    // A=A+B 
     @Override // from VectorSpace
-    public Matrix<F> plus (MutableMatrix<F> B)
+    public void add (Matrix<F> B)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.height, A.width, B.height, B.width);
+	Dimensions.assertMatch (A.height(), A.width(), B.height(), B.width());
+	forEach ((i,j) -> A.set (i, j, A.get(i,j).plus (B.get(i,j))) );
+    }
+
+    // A=lambda*A
+    @Override // from VectorSpace
+    public void multiply (F lambda)
+    {
+	Matrix<F> A = this;
+	forEach ( (i,j) -> A.set (i, j, A.get(i,j).times (lambda)) );
+    }
+
+    // A==B?
+    @Override // from VectorSpace
+    public boolean isEqualTo (Matrix<F> B)
+    {
+	Matrix<F> A = this;
+	if (!Dimensions.match (A.height(), A.width(), B.height(), B.width())) return false;
+	for (int i=0; i<height(); i++)
+	    for (int j=0; j<width(); j++)
+		if (!A.get(i,j).isEqualTo (B.get (i,j))) return false;
+	return true;
+    }
+    
+    // A + B
+    @Override // from VectorSpace
+    public Matrix<F> plus (Matrix<F> B)
+    {
+	Matrix<F> A = this;
+	Dimensions.assertMatch (A.height(), A.width(), B.height(), B.width());
 	Matrix<F> sum = makeMatrix ();
 	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return sum;
@@ -64,26 +92,13 @@ public abstract class Matrix<F extends Field<F>> extends MutableMatrix<F>
 	return column;
     }
     
-    // return row i
-    public MatrixRow<F> row (int i)
-    {
-    	return new MatrixRow<F> (this, i);  
-    }
-
-    // return column j
-    public MatrixColumn<F> column (int j)
-    {
-    	return new MatrixColumn<F> (this, j); 
-    }
-    
     // return b = Ax
-    public Vector<F> times (MutableVector<F> x)
+    public Vector<F> times (Vector<F> x)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width, x.size);
-    	Vector<F> b = makeVector (height());
-	b.setZero();
-    	forEachColumn (j -> b.add (A.getColumn(j).times (x.get(j))));
+	Dimensions.assertMatch (A.width(), x.size());
+    	Vector<F> b = makeColumnVector ();
+    	forEachRow (i -> b.set (i, A.getRow(i).scalarProduct (x)));;
     	return b;
     }
 
@@ -91,10 +106,9 @@ public abstract class Matrix<F extends Field<F>> extends MutableMatrix<F>
     public Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width, B.height);
+	Dimensions.assertMatch (A.width(), B.height());
     	Matrix<F> C = makeMatrix (height(), B.width());
-	C.setZero();
-    	C.forEachColumn (j -> C.column(j).set (A.times (B.column(j))));
+    	C.forEach ((i,j) -> C.set (i, j, A.getRow(i).scalarProduct (B.getColumn(j))));
     	return C;
     }
 
@@ -131,10 +145,5 @@ public abstract class Matrix<F extends Field<F>> extends MutableMatrix<F>
         Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
 	forEachRow (i -> string.accumulate (A.getRow (i).toString()) );
 	return string.finish();
-    }
-
-    public Matrix (int m, int n)
-    {
-	super (m, n); // MutableMatrix
     }
 }
