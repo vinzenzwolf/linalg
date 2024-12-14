@@ -1,10 +1,12 @@
+package linalg;
+
 import java.util.List;
 import java.util.ArrayList;
-package linalg;
 import java.util.Collections;
 
-public class ArrayMatrix<F extends AbstractScalar<F>> extends Matrix<F>
+public class ArrayMatrix<F extends Field<F>> extends Matrix<F>
 {
+    private final F scalar;
     private final int height;
     private final int width;  
     
@@ -42,51 +44,32 @@ public class ArrayMatrix<F extends AbstractScalar<F>> extends Matrix<F>
     // 	Collections.swap (rows, j, k);
     // }
 
+    @Override // from VectorSpace
+    public F getScalar ()
+    {
+	return scalar;
+    }
+
     // matrix in R^{m x n} with all entries equal to s
-    public ArrayMatrix (int m, int n, F s)
+    public ArrayMatrix (F f, int h, int w)
     {
-	super (s);
-	height = m;
-	width = n;
+	scalar = f;
+	height = h;
+	width = w;
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
-	    rows.add (new ArrayVector<F> (width, s));
-    }
-
-    // copy constructor
-    public ArrayMatrix (ArrayMatrix<F> A)
-    {
-	super (A.scalar);
-	height = A.height;
-	width = A.width;
-	rows = new ArrayList<ArrayVector<F>> (height);
-	for (int i=0; i<height; ++i)
-	    rows.add (new ArrayVector<F> (A.rows.get(i)));
-    }
-
-    @Override // from AbstractVector
-    public ArrayMatrix<F> copy()
-    {
-	return new ArrayMatrix<F> (this);
+	    rows.add (new ArrayVector<F> (scalar, width));
     }
 
     @Override
-    protected ArrayVector<F> makeVector(int dim)
+    protected ArrayVector<F> makeVector (int s)
     {
-	return new ArrayVector<F> (dim, scalar);
+	return new ArrayVector<F> (scalar, s);
     }
 
     @Override // from Matrix
     protected ArrayMatrix<F> makeMatrix (int h, int w)
     {
-	return new ArrayMatrix<F> (h, w, scalar);
+	return new ArrayMatrix<F> (scalar, h, w);
     }
-
-    // @Override // from AbstractVector
-    // public boolean equals (Object other)
-    // {
-    // 	if (other == null) return false;
-    // 	if (! (other instanceof ArrayMatrix<?>)) return false;
-    // 	return rows.equals (((ArrayMatrix<?>)other).rows);
-    // }
 }

@@ -4,10 +4,7 @@ package linalg;
 public abstract class Vector<F extends Field<F>> 
     implements VectorSpace<Vector<F>,F>, Sequence<F>
 {
-    // vector factory
-    protected abstract Vector<F> makeVector ();
-
-    // v =  v + w 
+    // v = v + w 
     @Override // from VectorSpace
     public void add (Vector<F> w)
     {
@@ -60,7 +57,7 @@ public abstract class Vector<F extends Field<F>>
 	return true;
     }
     
-    // v*w
+    // v * w
     public F scalarProduct (Vector<F> w)
     {
 	Vector<F> v = this;
@@ -80,4 +77,7 @@ public abstract class Vector<F extends Field<F>>
 	    s = s + v.get(i).toString() + " ";
 	return s + "|";
     }
+
+    // vector factory
+    protected abstract Vector<F> makeVector ();
 }

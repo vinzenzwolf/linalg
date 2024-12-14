@@ -4,26 +4,6 @@ package linalg;
 public abstract class Matrix<F extends Field<F>> 
     implements VectorSpace<Matrix<F>,F>, Table<F>					      
 {
-    // matrix and vectors factories
-    abstract protected Matrix<F> makeMatrix (int h, int w);
-
-    abstract protected Vector<F> makeVector (int s);
-    
-    protected Matrix<F> makeMatrix ()
-    {
-	return makeMatrix (height(), width());
-    }
-
-    protected Vector<F> makeRowVector ()
-    {
-	return makeVector (width());
-    }
-
-    protected Vector<F> makeColumnVector ()
-    {
-	return makeVector (height());
-    }
-
     // A=A+B 
     @Override // from VectorSpace
     public void add (Matrix<F> B)
@@ -39,18 +19,6 @@ public abstract class Matrix<F extends Field<F>>
     {
 	Matrix<F> A = this;
 	forEach ( (i,j) -> A.set (i, j, A.get(i,j).times (lambda)) );
-    }
-
-    // A==B?
-    @Override // from VectorSpace
-    public boolean isEqualTo (Matrix<F> B)
-    {
-	Matrix<F> A = this;
-	if (!Dimensions.match (A.height(), A.width(), B.height(), B.width())) return false;
-	for (int i=0; i<height(); i++)
-	    for (int j=0; j<width(); j++)
-		if (!A.get(i,j).isEqualTo (B.get (i,j))) return false;
-	return true;
     }
     
     // A + B
@@ -72,6 +40,18 @@ public abstract class Matrix<F extends Field<F>>
 	Matrix<F> scalarMultiple = makeMatrix ();
 	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).times (lambda)));
 	return scalarMultiple;	
+    }
+
+    // A == B?
+    @Override // from VectorSpace
+    public boolean isEqualTo (Matrix<F> B)
+    {
+	Matrix<F> A = this;
+	if (!Dimensions.match (A.height(), A.width(), B.height(), B.width())) return false;
+	for (int i=0; i<height(); i++)
+	    for (int j=0; j<width(); j++)
+		if (!A.get(i,j).isEqualTo (B.get (i,j))) return false;
+	return true;
     }
 
     // return a copy of row i
@@ -102,12 +82,12 @@ public abstract class Matrix<F extends Field<F>>
     	return b;
     }
 
-    // returns C = AB
+    // return C = AB
     public Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), B.height());
-    	Matrix<F> C = makeMatrix (height(), B.width());
+    	Matrix<F> C = makeMatrix (A.height(), B.width());
     	C.forEach ((i,j) -> C.set (i, j, A.getRow(i).scalarProduct (B.getColumn(j))));
     	return C;
     }
@@ -116,7 +96,7 @@ public abstract class Matrix<F extends Field<F>>
     public  Matrix<F> transpose ()
     {
 	Matrix<F> A = this;
-	Matrix<F> AT = makeMatrix (width(), height());
+	Matrix<F> AT = makeMatrix (A.width(), A.height());
 	AT.forEach ((i,j) -> AT.set (i, j, A.get (j, i)));
 	return AT;
     }
@@ -145,5 +125,25 @@ public abstract class Matrix<F extends Field<F>>
         Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
 	forEachRow (i -> string.accumulate (A.getRow (i).toString()) );
 	return string.finish();
+    }
+
+      // matrix and vectors factories
+    abstract protected Matrix<F> makeMatrix (int h, int w);
+
+    abstract protected Vector<F> makeVector (int s);
+    
+    protected Matrix<F> makeMatrix ()
+    {
+	return makeMatrix (height(), width());
+    }
+
+    protected Vector<F> makeRowVector ()
+    {
+	return makeVector (width());
+    }
+
+    protected Vector<F> makeColumnVector ()
+    {
+	return makeVector (height());
     }
 }

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 public class ArrayVector<F extends Field<F>>
     extends Vector<F>
 {
+    private final F scalar;
     private final int size; 
     private final List<F> entries;
 
@@ -26,18 +27,24 @@ public class ArrayVector<F extends Field<F>>
     }
 
     @Override // from Vector
-    public ArrayVector<F> makeVector (int size)
+    public ArrayVector<F> makeVector ()
     {
-	return new ArrayVector<F> (size, scalar);
+	return new ArrayVector<F> (scalar, size);
+    }
+
+    @Override // from VectorSpace
+    public F getScalar ()
+    {
+	return scalar;
     }
 
     // vector in R^m with all entries equal to s
-    public ArrayVector (int _size, F _scalar)
+    public ArrayVector (F f, int s)
     {
-	super (_scalar);
-	size = _size;
-	entries = new ArrayList<F> (_size);
+	scalar = f;
+	size = s;
+	entries = new ArrayList<F> (size);
 	for (int i=0; i<size; ++i)
-	    entries.add (_scalar);
+	    entries.add (scalar);
     }
 }
