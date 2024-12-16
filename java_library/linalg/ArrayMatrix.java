@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class ArrayMatrix<F extends Field<F>> extends Matrix<F>
+public class ArrayMatrix<F extends Field<F>> implements Matrix<F>
 {
     private final F scalar;
     private final int height;
@@ -61,14 +61,24 @@ public class ArrayMatrix<F extends Field<F>> extends Matrix<F>
 	    rows.add (new ArrayVector<F> (scalar, width));
     }
 
+    @Override // from Object
+    public String toString ()
+    {
+	ArrayMatrix<F> A = this;
+        Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
+	forEachRow (i -> string.accumulate (A.getRow (i).toString()) );
+	return string.finish();
+    }
+
+
     @Override
-    protected ArrayVector<F> makeVector (int s)
+    public ArrayVector<F> makeVector (int s)
     {
 	return new ArrayVector<F> (scalar, s);
     }
 
     @Override // from Matrix
-    protected ArrayMatrix<F> makeMatrix (int h, int w)
+    public ArrayMatrix<F> makeMatrix (int h, int w)
     {
 	return new ArrayMatrix<F> (scalar, h, w);
     }

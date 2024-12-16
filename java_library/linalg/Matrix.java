@@ -1,12 +1,12 @@
 package linalg;
 
 // Matrix in F^{m x n}
-public abstract class Matrix<F extends Field<F>> 
-    implements VectorSpace<Matrix<F>,F>, Table<F>					      
+public interface Matrix<F extends Field<F>> 
+    extends VectorSpace<Matrix<F>,F>, Table<F>					      
 {
     // A=A+B 
     @Override // from VectorSpace
-    public void add (Matrix<F> B)
+    default void add (Matrix<F> B)
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.height(), A.width(), B.height(), B.width());
@@ -15,7 +15,7 @@ public abstract class Matrix<F extends Field<F>>
 
     // A=lambda*A
     @Override // from VectorSpace
-    public void multiply (F lambda)
+    default void multiply (F lambda)
     {
 	Matrix<F> A = this;
 	forEach ( (i,j) -> A.set (i, j, A.get(i,j).times (lambda)) );
@@ -23,7 +23,7 @@ public abstract class Matrix<F extends Field<F>>
     
     // A + B
     @Override // from VectorSpace
-    public Matrix<F> plus (Matrix<F> B)
+    default Matrix<F> plus (Matrix<F> B)
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.height(), A.width(), B.height(), B.width());
@@ -34,7 +34,7 @@ public abstract class Matrix<F extends Field<F>>
     
     // lambda * A
     @Override // from VectorSpace
-    public Matrix<F> times (F lambda)
+    default Matrix<F> times (F lambda)
     {
 	Matrix<F> A = this;
 	Matrix<F> scalarMultiple = makeMatrix ();
@@ -44,7 +44,7 @@ public abstract class Matrix<F extends Field<F>>
 
     // A == B?
     @Override // from VectorSpace
-    public boolean isEqualTo (Matrix<F> B)
+    default boolean isEqualTo (Matrix<F> B)
     {
 	Matrix<F> A = this;
 	if (!Dimensions.match (A.height(), A.width(), B.height(), B.width())) return false;
@@ -55,7 +55,7 @@ public abstract class Matrix<F extends Field<F>>
     }
 
     // return a copy of row i
-    public Vector<F> getRow (int i)
+    default Vector<F> getRow (int i)
     {
 	Matrix<F> A = this;
 	Vector<F> row = makeRowVector ();
@@ -64,7 +64,7 @@ public abstract class Matrix<F extends Field<F>>
     }
 
     // return a copy of column j
-    public Vector<F> getColumn (int j)
+    default Vector<F> getColumn (int j)
     {
 	Matrix<F> A = this;
 	Vector<F> column = makeColumnVector ();
@@ -73,7 +73,7 @@ public abstract class Matrix<F extends Field<F>>
     }
     
     // return b = Ax
-    public Vector<F> times (Vector<F> x)
+    default Vector<F> times (Vector<F> x)
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), x.size());
@@ -83,7 +83,7 @@ public abstract class Matrix<F extends Field<F>>
     }
 
     // return C = AB
-    public Matrix<F> times (Matrix<F> B)
+    default Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), B.height());
@@ -93,7 +93,7 @@ public abstract class Matrix<F extends Field<F>>
     }
 
     // returns A^T
-    public  Matrix<F> transpose ()
+    default  Matrix<F> transpose ()
     {
 	Matrix<F> A = this;
 	Matrix<F> AT = makeMatrix (A.width(), A.height());
@@ -104,45 +104,36 @@ public abstract class Matrix<F extends Field<F>>
     // row operations (sublcasses may provide more efficient implementations)
 
     // exchange rows j and k 
-    void exchangeRows (int i1, int i2) {
+    default void exchangeRows (int i1, int i2) {
 	forEachColumn (j -> {F f = get (i1, j); set (i1, j, get(i2,j)); set (i2, j, f);});
     }
     
     // scale row j by lambda
-    void scaleRow (int i, F lambda) {
+    default void scaleRow (int i, F lambda) {
 	forEachColumn (j -> set (i, j, get (i,j).times (lambda)));
     }
     
     // add c*(row i1) to (row i2)  
-    void addMultipleOfRowToRow (F lambda, int i1, int i2) {
+    default void addMultipleOfRowToRow (F lambda, int i1, int i2) {
 	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
     }
 
-    @Override // from Object
-    public String toString ()
-    {
-	Matrix<F> A = this;
-        Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
-	forEachRow (i -> string.accumulate (A.getRow (i).toString()) );
-	return string.finish();
-    }
+    // matrix and vectors factories
+    Matrix<F> makeMatrix (int h, int w);
 
-      // matrix and vectors factories
-    abstract protected Matrix<F> makeMatrix (int h, int w);
-
-    abstract protected Vector<F> makeVector (int s);
+    Vector<F> makeVector (int s);
     
-    protected Matrix<F> makeMatrix ()
+    default Matrix<F> makeMatrix ()
     {
 	return makeMatrix (height(), width());
     }
 
-    protected Vector<F> makeRowVector ()
+    default Vector<F> makeRowVector ()
     {
 	return makeVector (width());
     }
 
-    protected Vector<F> makeColumnVector ()
+    default Vector<F> makeColumnVector ()
     {
 	return makeVector (height());
     }

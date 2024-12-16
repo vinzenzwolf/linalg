@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class ArrayVector<F extends Field<F>>
-    extends Vector<F>
+    implements Vector<F>
 {
     private final F scalar;
     private final int size; 
@@ -37,6 +37,17 @@ public class ArrayVector<F extends Field<F>>
     {
 	return scalar;
     }
+
+    @Override // from Object
+    public String toString ()
+    {
+	ArrayVector<F> v = this;
+	String s = "| ";
+	for (int i=0; i<size(); ++i)
+	    s = s + v.get(i).toString() + " ";
+	return s + "|";
+    }
+
 
     // vector in R^m with all entries equal to s
     public ArrayVector (F f, int s)

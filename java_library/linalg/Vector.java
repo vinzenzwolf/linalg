@@ -1,12 +1,12 @@
 package linalg;
 
 // Coordinate vector in F^m
-public abstract class Vector<F extends Field<F>> 
-    implements VectorSpace<Vector<F>,F>, Sequence<F>
+public interface Vector<F extends Field<F>> 
+    extends VectorSpace<Vector<F>,F>, Sequence<F>
 {
     // v = v + w 
     @Override // from VectorSpace
-    public void add (Vector<F> w)
+    default void add (Vector<F> w)
     {
 	Vector<F> v = this;
 	Dimensions.assertMatch (v.size(), w.size());
@@ -16,7 +16,7 @@ public abstract class Vector<F extends Field<F>>
 
     // v = lambda * v 
     @Override // from VectorSpace
-    public void multiply (F lambda)
+    default void multiply (F lambda)
     {
 	Vector<F> v = this;
 	for (int i=0; i<size(); ++i)
@@ -25,7 +25,7 @@ public abstract class Vector<F extends Field<F>>
 
     // v + w
     @Override // from VectorSpace
-    public Vector<F> plus (Vector<F> w) 
+    default Vector<F> plus (Vector<F> w) 
     {
 	Vector<F> v = this;
 	Dimensions.assertMatch (v.size(), w.size());
@@ -35,7 +35,7 @@ public abstract class Vector<F extends Field<F>>
 	return sum;
     }
 
-    public Vector<F> minus (Vector<F> w)
+    default Vector<F> minus (Vector<F> w)
     {
 	Vector<F> v = this;
 	return v.plus (w.negative());
@@ -43,7 +43,7 @@ public abstract class Vector<F extends Field<F>>
 	    
     // lambda * v
     @Override // from VectorSpace
-    public Vector<F> times (F lambda)
+    default Vector<F> times (F lambda)
     {
 	Vector<F> v = this;
 	Vector<F> scalarMultiple = makeVector ();
@@ -52,7 +52,7 @@ public abstract class Vector<F extends Field<F>>
 	return scalarMultiple;
     }
 
-    public Vector<F> over (F lambda)
+    default Vector<F> over (F lambda)
     {
 	Vector<F> v = this;
 	return v.times (lambda.inverse());
@@ -60,7 +60,7 @@ public abstract class Vector<F extends Field<F>>
 
     // v == w
     @Override // from VectorSpace
-    public boolean isEqualTo (Vector<F> w)
+    default boolean isEqualTo (Vector<F> w)
     {
 	Vector<F> v = this;
 	if (!Dimensions.match (v.size(), w.size())) return false;
@@ -70,7 +70,7 @@ public abstract class Vector<F extends Field<F>>
     }
     
     // v * w
-    public F scalarProduct (Vector<F> w)
+    default F scalarProduct (Vector<F> w)
     {
 	Vector<F> v = this;
 	Dimensions.assertMatch (v.size(), w.size());
@@ -80,16 +80,6 @@ public abstract class Vector<F extends Field<F>>
 	return product;
     }
 
-    @Override // from Object
-    public String toString ()
-    {
-	Vector<F> v = this;
-	String s = "| ";
-	for (int i=0; i<size(); ++i)
-	    s = s + v.get(i).toString() + " ";
-	return s + "|";
-    }
-
     // vector factory
-    protected abstract Vector<F> makeVector ();
+    Vector<F> makeVector ();
 }
