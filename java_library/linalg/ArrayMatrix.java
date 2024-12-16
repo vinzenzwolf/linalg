@@ -4,7 +4,8 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, RowVector<F>, ColumnVector<F>
+public class ArrayMatrix<F extends Field<F>>
+    implements Matrix<F>, RowVector<F>, ColumnVector<F>
 {
     private final F scalar;
     private final int height;
@@ -100,21 +101,21 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, RowVector<F>,
     {
 	ArrayMatrix<F> A = this;
         Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
-	forEachRow (i -> string.accumulate (A.getRow (i).toString()) );
+	forEachRow (i -> string.accumulate (rows.get(i).toString()) );
 	return string.finish();
     }
 
 
     @Override // from Matrix
-    public ArrayMatrix<F> makeRowVector ()
+    public ArrayMatrix<F> makeRowVector (int w)
     {
-	return new ArrayMatrix<F> (scalar, 1, width);
+	return new ArrayMatrix<F> (scalar, 1, w);
     }
     
     @Override // from Matrix
-    public ArrayMatrix<F> makeColumnVector ()
+    public ArrayMatrix<F> makeColumnVector (int h)
     {
-	return new ArrayMatrix<F> (scalar, height, 1);
+	return new ArrayMatrix<F> (scalar, h, 1);
     }
 
     @Override // from Matrix

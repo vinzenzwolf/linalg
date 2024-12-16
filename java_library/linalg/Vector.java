@@ -69,17 +69,6 @@ public interface Vector<F extends Field<F>>
 	return true;
     }
     
-    // v * w
-    default F scalarProduct (Vector<F> w)
-    {
-	Vector<F> v = this;
-	Dimensions.assertMatch (v.size(), w.size());
-	F product = getScalar().zero();
-	for (int i=0; i<size(); ++i) 
-	    product = product.plus (v.get(i).times (w.get(i)));
-	return product;
-    }
-
     // vector factories
     Vector<F> makeVector (int s);
 

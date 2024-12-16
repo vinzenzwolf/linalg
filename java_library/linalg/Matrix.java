@@ -1,11 +1,11 @@
 package linalg;
 
 // Matrix in F^{m x n}
-public interface Matrix<F extends Field<F>> 
-    extends VectorSpace<Matrix<F>,F>, Sequence<F>, Table<F>					      
+public interface Matrix<F extends Field<F>>
+    extends VectorSpace<Matrix<F>,F>, Sequence<F>, Table<F>
 {
     // A=A+B 
-    @Override // fro\m VectorSpace
+    @Override // from VectorSpace
     default void add (Matrix<F> B)
     {
 	Matrix<F> A = this;
@@ -58,7 +58,7 @@ public interface Matrix<F extends Field<F>>
     default RowVector<F> getRow (int i)
     {
 	Matrix<F> A = this;
-	RowVector<F> row = makeRowVector ();
+	RowVector<F> row = makeRowVector (width());
 	forEachColumn (j -> row.set (j, A.get (i, j)));
 	return row;
     }
@@ -67,7 +67,7 @@ public interface Matrix<F extends Field<F>>
     default ColumnVector<F> getColumn (int j)
     {
 	Matrix<F> A = this;
-	ColumnVector<F> column = makeColumnVector ();
+	ColumnVector<F> column = makeColumnVector (height());
 	forEachRow (i -> column.set (i, A.get (i, j)));
 	return column;
     }
@@ -77,8 +77,7 @@ public interface Matrix<F extends Field<F>>
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), x.size());
-    	Vector<F> b = b.makeVector (height());
-	// here, A.getRow should be a vector
+    	Vector<F> b = x.makeVector (height());
     	forEachRow (i -> b.set (i, A.getRow(i).scalarProduct (x)));;
     	return b;
     }
@@ -89,7 +88,7 @@ public interface Matrix<F extends Field<F>>
     	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), B.height());
     	Matrix<F> C = makeMatrix (A.height(), B.width());
-    	C.forEach ((i,j) -> C.set (i, j, A.getRow(i).times (B.getColumn(j))));
+    	C.forEach ((i,j) -> C.set (i, j, A.getRow(i).scalarProduct (B.getColumn(j))));
     	return C;
     }
 
@@ -120,9 +119,9 @@ public interface Matrix<F extends Field<F>>
     }
 
     // matrix factories
-    Matrix<F> makeMatrix (int h, int w); // h x w
-    RowVector<F> makeRowVector();        // 1 x width()
-    ColumnVector<F> makeColumnVector();  // height() x 1
+    Matrix<F> makeMatrix (int h, int w);      // h x w
+    RowVector<F> makeRowVector (int w);       // 1 x w
+    ColumnVector<F> makeColumnVector (int h); // h x 1
     
     default Matrix<F> makeMatrix ()
     {
