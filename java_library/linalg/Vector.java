@@ -34,6 +34,12 @@ public abstract class Vector<F extends Field<F>>
 	    sum.set (i, v.get(i).plus (w.get(i)));
 	return sum;
     }
+
+    public Vector<F> minus (Vector<F> w)
+    {
+	Vector<F> v = this;
+	return v.plus (w.negative());
+    }
 	    
     // lambda * v
     @Override // from VectorSpace
@@ -43,7 +49,13 @@ public abstract class Vector<F extends Field<F>>
 	Vector<F> scalarMultiple = makeVector ();
 	for (int i=0; i<size(); ++i)
 	    scalarMultiple.set (i, v.get(i).times (lambda));
-	return this;
+	return scalarMultiple;
+    }
+
+    public Vector<F> over (F lambda)
+    {
+	Vector<F> v = this;
+	return v.times (lambda.inverse());
     }
 
     // v == w
