@@ -80,6 +80,11 @@ public interface Vector<F extends Field<F>>
 	return product;
     }
 
-    // vector factory
-    Vector<F> makeVector ();
+    // vector factories
+    Vector<F> makeVector (int s);
+
+    default Vector<F> makeVector ()
+    {
+	return  makeVector (size());
+    }
 }

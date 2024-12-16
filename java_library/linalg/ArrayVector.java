@@ -27,9 +27,9 @@ public class ArrayVector<F extends Field<F>>
     }
 
     @Override // from Vector
-    public ArrayVector<F> makeVector ()
+    public ArrayVector<F> makeVector (int s)
     {
-	return new ArrayVector<F> (scalar, size);
+	return new ArrayVector<F> (scalar, s);
     }
 
     @Override // from VectorSpace
