@@ -2,7 +2,7 @@ package linalg;
 
 // Matrix in F^{m x n}
 public interface Matrix<F extends Field<F>>
-    extends VectorSpace<Matrix<F>,F>, Sequence<F>, Table<F>
+    extends VectorSpace<Matrix<F>,F>, Table<F>
 {
     // A=A+B 
     @Override // from VectorSpace
@@ -27,7 +27,7 @@ public interface Matrix<F extends Field<F>>
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.height(), A.width(), B.height(), B.width());
-	Matrix<F> sum = makeMatrix ();
+	Matrix<F> sum = makeMatrix (A.height(), A.width());
 	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return sum;
     }
@@ -37,7 +37,7 @@ public interface Matrix<F extends Field<F>>
     default Matrix<F> times (F lambda)
     {
 	Matrix<F> A = this;
-	Matrix<F> scalarMultiple = makeMatrix ();
+	Matrix<F> scalarMultiple = makeMatrix (A.height(), A.width());
 	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).times (lambda)));
 	return scalarMultiple;	
     }
@@ -55,19 +55,19 @@ public interface Matrix<F extends Field<F>>
     }
 
     // return a copy of row i
-    default RowVector<F> getRow (int i)
+    default Vector<F> row (int i)
     {
 	Matrix<F> A = this;
-	RowVector<F> row = makeRowVector (width());
+	Vector<F> row = makeVector (A.width());
 	forEachColumn (j -> row.set (j, A.get (i, j)));
 	return row;
     }
 
     // return a copy of column j
-    default ColumnVector<F> getColumn (int j)
+    default Vector<F> column (int j)
     {
 	Matrix<F> A = this;
-	ColumnVector<F> column = makeColumnVector (height());
+	Vector<F> column = makeVector (A.height());
 	forEachRow (i -> column.set (i, A.get (i, j)));
 	return column;
     }
@@ -77,8 +77,8 @@ public interface Matrix<F extends Field<F>>
     {
 	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), x.size());
-    	Vector<F> b = x.makeVector (height());
-    	forEachRow (i -> b.set (i, A.getRow(i).scalarProduct (x)));;
+    	Vector<F> b = makeVector (A.height());
+    	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
     	return b;
     }
 
@@ -88,7 +88,7 @@ public interface Matrix<F extends Field<F>>
     	Matrix<F> A = this;
 	Dimensions.assertMatch (A.width(), B.height());
     	Matrix<F> C = makeMatrix (A.height(), B.width());
-    	C.forEach ((i,j) -> C.set (i, j, A.getRow(i).scalarProduct (B.getColumn(j))));
+    	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
     }
 
@@ -118,13 +118,7 @@ public interface Matrix<F extends Field<F>>
 	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
     }
 
-    // matrix factories
-    Matrix<F> makeMatrix (int h, int w);      // h x w
-    RowVector<F> makeRowVector (int w);       // 1 x w
-    ColumnVector<F> makeColumnVector (int h); // h x 1
-    
-    default Matrix<F> makeMatrix ()
-    {
-	return makeMatrix (height(), width());
-    }
+    // matrix / vector factories
+    Matrix<F> makeMatrix (int h, int w);    // h x w
+    Vector<F> makeVector (int s);           // s
 }
