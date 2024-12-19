@@ -80,6 +80,25 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
 	    rows.add (new ArrayVector<F> (scalar, width));
     }
 
+    // matrix from double coordinates
+    public ArrayMatrix (F f, int h, int w, double... coordinates)
+    {
+	scalar = f;
+	height = h;
+	width = w;
+	size = h*w;
+	if (h*w != coordinates.length)
+	    throw new IllegalArgumentException
+		("Wrong number of coordinates: " + h*w +
+		 " required, " + coordinates.length +
+		 " provided.");
+	rows = new ArrayList<ArrayVector<F>> (height);
+	for (int i=0; i<height; ++i)
+	    rows.add (new ArrayVector<F> (scalar, width));
+	
+	forEach ((i,j) -> set (i, j, scalar.valueOf (coordinates[i*width+j])));
+    }
+
     @Override // from Object
     public String toString ()
     {

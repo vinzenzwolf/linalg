@@ -1,15 +1,17 @@
 package linalg;
 
-public class TestRealMatrix
+public class MatrixTester<F extends Field<F>>
 {
-    public static void main(String[] args)
+    private F scalar;
+    
+    public void test()
     {
-	RealMatrix A = new RealMatrix (3, 4,
+	ArrayMatrix<F> A = new ArrayMatrix<F> (scalar, 3, 4,
 				       1.0, 2.0, 3.0, 4.0,
 				       5.0, 6.0, 7.0, 8.0,
 				       9.0, 10.0, 11.0, 12.0);
 
-	RealMatrix B = new RealMatrix (3, 4,
+	ArrayMatrix<F> B = new ArrayMatrix<F> (scalar, 3, 4,
 				       1.0, 2.0, 3.0, 4.0,
 				       5.0, 6.0, 7.0, 8.0,
 				       9.0, 10.0, 11.0, 12.0);
@@ -24,11 +26,16 @@ public class TestRealMatrix
 
 	
 	System.out.println (A);
-	A.scaleRow (1, new Real(5.0));
+	A.scaleRow (1, scalar.valueOf(5.0));
 	System.out.println (A);
-	A.addMultipleOfRowToRow (new Real(-5.0), 0, 2);
+	A.addMultipleOfRowToRow (scalar.valueOf(-5.0), 0, 2);
 	System.out.println (A);
 
 	System.out.println (A.transpose());
+    }
+
+    public MatrixTester (F f)
+    {
+	scalar = f;
     }
 }

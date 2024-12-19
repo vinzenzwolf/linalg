@@ -58,4 +58,19 @@ public class ArrayVector<F extends Field<F>>
 	for (int i=0; i<size; ++i)
 	    entries.add (scalar);
     }
+
+      // vector from double coordinates
+    public ArrayVector (F f, int s, double... coordinates)
+    {
+	scalar = f;
+	size = s;
+	entries = new ArrayList<F> (size);
+	if (s != coordinates.length)
+	    throw new IllegalArgumentException
+		("Wrong number of coordinates: " + s +
+		 " required, " + coordinates.length +
+		 " provided.");
+	for (int i=0; i<size; ++i)
+	    entries.add (scalar.valueOf (coordinates[i]));
+    }
 }
