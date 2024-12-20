@@ -50,7 +50,7 @@ public abstract class Sequence<F extends Scalar<F>>
 
     Sequence (int s)
     {
-	Assert.nonnegative (s);
+	Arguments.nonnegative (s);
 	size = s;
     }
 }
