@@ -4,8 +4,8 @@ package linalg;
 public abstract class Matrix<F extends Scalar<F>>
     extends Sequence<F> implements Table<F>, Vector<Matrix<F>,F>
 {
-    int height;
-    int width;
+    final int height;
+    final int width;
 
     @Override // from Table
     public int height() {return height;}
@@ -16,9 +16,9 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> plus (Matrix<F> B)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.height(), B.height());
-	Dimensions.assertMatch (A.width(), B.width());
-	Matrix<F> sum = makeMatrix (A.height(), A.width());
+	Dimensions.assertMatch (A.height, B.height);
+	Dimensions.assertMatch (A.width, B.width);
+	Matrix<F> sum = makeMatrix (A.height, A.width);
 	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return sum;
     }
@@ -28,54 +28,54 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> times (F lambda)
     {
 	Matrix<F> A = this;
-	Matrix<F> scalarMultiple = makeMatrix (A.height(), A.width());
+	Matrix<F> scalarMultiple = makeMatrix (A.height, A.width);
 	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).times (lambda)));
 	return scalarMultiple;	
     }
 
-    // return a copy of row i
+    // copy of row i
     public CoordinateVector<F> row (int i)
     {
 	Matrix<F> A = this;
-	CoordinateVector<F> row = makeCoordinateVector (A.width());
+	CoordinateVector<F> row = makeCoordinateVector (A.width);
 	forEachColumn (j -> row.set (j, A.get (i, j)));
 	return row;
     }
 
-    // return a copy of column j
+    // copy of column j
     public CoordinateVector<F> column (int j)
     {
 	Matrix<F> A = this;
-	CoordinateVector<F> column = makeCoordinateVector (A.height());
+	CoordinateVector<F> column = makeCoordinateVector (A.height);
 	forEachRow (i -> column.set (i, A.get (i, j)));
 	return column;
     }
     
-    // return b = Ax
+    // Ax
     public CoordinateVector<F> transform (CoordinateVector<F> x)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width(), x.size());
-    	CoordinateVector<F> b = makeCoordinateVector (A.height());
+	Dimensions.assertMatch (A.width, x.size());
+    	CoordinateVector<F> b = makeCoordinateVector (A.height);
     	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
     	return b;
     }
 
-    // return C = AB
+    // AB
     public Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width(), B.height());
-    	Matrix<F> C = makeMatrix (A.height(), B.width());
+	Dimensions.assertMatch (A.width, B.height);
+    	Matrix<F> C = makeMatrix (A.height, B.width);
     	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
     }
 
-    // returns A^T
+    // A^T
     public  Matrix<F> transpose ()
     {
 	Matrix<F> A = this;
-	Matrix<F> AT = makeMatrix (A.width(), A.height());
+	Matrix<F> AT = makeMatrix (A.width, A.height);
 	AT.forEach ((i,j) -> AT.set (i, j, A.get (j, i)));
 	return AT;
     }
@@ -97,11 +97,16 @@ public abstract class Matrix<F extends Scalar<F>>
 	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
     }
 
-    // matrix / vector factories
-    abstract protected Matrix<F> makeMatrix (int h, int w);    // h x w
-    abstract protected CoordinateVector<F> makeCoordinateVector (int s);           // s
+    // matrix factory
+    abstract Matrix<F> makeMatrix (int h, int w);               
 
+    // vector factory
+    abstract CoordinateVector<F> makeCoordinateVector (int s);
+
+    // constructor
     public Matrix (int h, int w) {
 	super (h * w);
+	height = h;
+	width = w;
     }
 }

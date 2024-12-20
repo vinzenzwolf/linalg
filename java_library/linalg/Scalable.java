@@ -4,8 +4,7 @@ public interface Scalable<F extends Scalar<F>>
 {
     // v = this
 
-    // some element of F 
-    F getScalar();
+    F getScalar();            // some element of F 
     
     void multiply (F lambda); // v = v * lambda
 
@@ -14,7 +13,6 @@ public interface Scalable<F extends Scalar<F>>
 	// 0 = 0*v
 	multiply (getScalar().zero());
     }
-
     default void negate ()    // v = -v
     {
 	// -v = (-1)*v

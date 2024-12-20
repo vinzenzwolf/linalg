@@ -4,60 +4,47 @@ package linalg;
 public abstract class CoordinateVector<F extends Scalar<F>>
     extends Sequence<F> implements Vector<CoordinateVector<F>,F>
 {   
-    // v + w
+    // v + w (vector addition)
     @Override // from Vector
     public CoordinateVector<F> plus (CoordinateVector<F> w) 
     {
 	CoordinateVector<F> v = this;
 	Dimensions.assertMatch (v.size, w.size);
-	CoordinateVector<F> sum = makeCoordinateVector ();
+	CoordinateVector<F> sum = makeCoordinateVector (size);
 	for (int i=0; i<size; ++i)
 	    sum.set (i, v.get(i).plus (w.get(i)));
 	return sum;
     }
 
+    // v - w (vector subtraction)
     public CoordinateVector<F> minus (CoordinateVector<F> w)
     {
 	CoordinateVector<F> v = this;
 	return v.plus (w.negative());
     }
 	    
-    // lambda * v
+    // lambda * v (scalar multiplication)
     @Override // from Vector
     public CoordinateVector<F> times (F lambda)
     {
 	CoordinateVector<F> v = this;
-	CoordinateVector<F> scalarMultiple = makeCoordinateVector ();
+	CoordinateVector<F> scalarMultiple = makeCoordinateVector (size);
 	for (int i=0; i<size; ++i)
 	    scalarMultiple.set (i, v.get(i).times (lambda));
 	return scalarMultiple;
     }
 
+    // v / lambda (scalar division)
     public CoordinateVector<F> over (F lambda)
     {
 	CoordinateVector<F> v = this;
 	return v.times (lambda.inverse());
     }
-
-     // v * w
-    public F scalarProduct (CoordinateVector<F> w)
-    {
-	CoordinateVector<F> v = this;
-	Dimensions.assertMatch (v.size, w.size);
-	F product = getScalar().zero();
-	for (int i=0; i<size; ++i) 
-	    product = product.plus (v.get(i).times (w.get(i)));
-	return product;
-    }
     
-    // vector factories
-    abstract protected CoordinateVector<F> makeCoordinateVector (int s);
+    // vector factory
+    abstract CoordinateVector<F> makeCoordinateVector (int s);
 
-    protected CoordinateVector<F> makeCoordinateVector ()
-    {
-	return makeCoordinateVector (size);
-    }
-
+    // constructor
     CoordinateVector (int m)
     {
 	super (m);

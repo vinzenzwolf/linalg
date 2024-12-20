@@ -6,13 +6,8 @@ public class ArrayVector<F extends Scalar<F>>
     extends CoordinateVector<F>
 {
     private final F scalar;
-    private final int size; 
+    
     private final List<F> entries;
-
-    @Override // from List
-    public int size() {
-	return size;
-    }
 
     @Override // from List
     public F get (int i)
@@ -54,7 +49,6 @@ public class ArrayVector<F extends Scalar<F>>
     {
 	super (s);
 	scalar = f;
-	size = s;
 	entries = new ArrayList<F> (size);
 	for (int i=0; i<size; ++i)
 	    entries.add (scalar);
@@ -65,13 +59,8 @@ public class ArrayVector<F extends Scalar<F>>
     {
 	super (s);
 	scalar = f;
-	size = s;
 	entries = new ArrayList<F> (size);
-	if (s != coordinates.length)
-	    throw new IllegalArgumentException
-		("Wrong number of coordinates: " + s +
-		 " required, " + coordinates.length +
-		 " provided.");
+	Dimensions.assertMatch (size, coordinates.length);
 	for (int i=0; i<size; ++i)
 	    entries.add (scalar.valueOf (coordinates[i]));
     }

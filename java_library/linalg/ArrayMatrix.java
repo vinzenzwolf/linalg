@@ -7,22 +7,9 @@ import java.util.Collections;
 public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
 {
     private final F scalar;
-    private final int height;
-    private final int width;
-    private final int size;
     
     // row major matrix
     private final List<ArrayVector<F>> rows;
-
-    @Override // from Table
-    public int height() {
-	return height;
-    }
-
-    @Override // from Table
-    public int width() {
-	return width;
-    }
 
     @Override // from Table
     public F get (int i, int j)
@@ -34,11 +21,6 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
     public void set (int i, int j, F f)
     {
 	rows.get(i).set (j, f);
-    }
-
-    @Override // from List
-    public int size() {
-	return size;
     }
 
     @Override // from List
@@ -73,9 +55,6 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
     {
 	super (h, w);
 	scalar = f;
-	height = h;
-	width = w;
-	size = h*w;
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
 	    rows.add (new ArrayVector<F> (scalar, width));
@@ -86,14 +65,7 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
     {
 	super (h, w);
 	scalar = f;
-	height = h;
-	width = w;
-	size = h*w;
-	if (h*w != coordinates.length)
-	    throw new IllegalArgumentException
-		("Wrong number of coordinates: " + h*w +
-		 " required, " + coordinates.length +
-		 " provided.");
+	Dimensions.assertMatch (height*width, coordinates.length);
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
 	    rows.add (new ArrayVector<F> (scalar, width));
