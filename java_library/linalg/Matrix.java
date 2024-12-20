@@ -16,8 +16,8 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> plus (Matrix<F> B)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.height, B.height);
-	Dimensions.assertMatch (A.width, B.width);
+	Arguments.equal (A.height, B.height);
+	Arguments.equal (A.width, B.width);
 	Matrix<F> sum = makeMatrix (A.height, A.width);
 	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return sum;
@@ -55,7 +55,7 @@ public abstract class Matrix<F extends Scalar<F>>
     public CoordinateVector<F> transform (CoordinateVector<F> x)
     {
 	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width, x.size());
+	Arguments.equal (A.width, x.size());
     	CoordinateVector<F> b = makeCoordinateVector (A.height);
     	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
     	return b;
@@ -65,7 +65,7 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
-	Dimensions.assertMatch (A.width, B.height);
+	Arguments.equal (A.width, B.height);
     	Matrix<F> C = makeMatrix (A.height, B.width);
     	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
@@ -106,6 +106,8 @@ public abstract class Matrix<F extends Scalar<F>>
     // constructor
     public Matrix (int h, int w) {
 	super (h * w);
+	Arguments.nonnegative (h);
+	Arguments.nonnegative (w);
 	height = h;
 	width = w;
     }

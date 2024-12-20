@@ -4,15 +4,14 @@ package linalg;
 public abstract class CoordinateVector<F extends Scalar<F>>
     extends Sequence<F> implements Vector<CoordinateVector<F>,F>
 {   
-    // v + w (vector addition)
+    // v + w (vector addition)x
     @Override // from Vector
     public CoordinateVector<F> plus (CoordinateVector<F> w) 
     {
 	CoordinateVector<F> v = this;
-	Dimensions.assertMatch (v.size, w.size);
+	Arguments.equal (v.size, w.size);
 	CoordinateVector<F> sum = makeCoordinateVector (size);
-	for (int i=0; i<size; ++i)
-	    sum.set (i, v.get(i).plus (w.get(i)));
+	forEach (i -> sum.set (i, v.get(i).plus (w.get(i))));
 	return sum;
     }
 
@@ -29,8 +28,7 @@ public abstract class CoordinateVector<F extends Scalar<F>>
     {
 	CoordinateVector<F> v = this;
 	CoordinateVector<F> scalarMultiple = makeCoordinateVector (size);
-	for (int i=0; i<size; ++i)
-	    scalarMultiple.set (i, v.get(i).times (lambda));
+	forEach (i -> scalarMultiple.set (i, v.get(i).times (lambda)));
 	return scalarMultiple;
     }
 

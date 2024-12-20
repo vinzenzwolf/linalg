@@ -1,7 +1,7 @@
 package linalg;
     
 // By implementing Field<F>, F becomes an algebraic field whose 
-// elements can be tested for equality and constructed from double 
+// elements can be constructed from double 
 public interface Scalar<F>
 {
     // f = this
@@ -13,6 +13,5 @@ public interface Scalar<F>
     F inverse();              // 1/f
     F one ();                 // 1
 
-    boolean isEqualTo (F g); // f==g?
     F valueOf (double d);    // d
 }

@@ -60,7 +60,7 @@ public class ArrayVector<F extends Scalar<F>>
 	super (s);
 	scalar = f;
 	entries = new ArrayList<F> (size);
-	Dimensions.assertMatch (size, coordinates.length);
+	Arguments.equal (size, coordinates.length);
 	for (int i=0; i<size; ++i)
 	    entries.add (scalar.valueOf (coordinates[i]));
     }

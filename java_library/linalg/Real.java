@@ -1,40 +1,40 @@
 package linalg;
 
-public class Real implements Scalar<Real>
+public final class Real implements Scalar<Real>
 {
-    double d;
+    private final double d;
 
-    @Override // from AdditiveGroup
+    @Override // from  Scalar
     public Real plus (Real D)
     {
 	return new Real (d+D.d);
     }
 
-    @Override // from AdditiveGroup
+    @Override // from  Scalar
     public Real negative ()
     {
 	return new Real (-d);
     }
 
-    @Override // from AdditiveGroup
+    @Override // from  Scalar
     public Real zero ()
     {
 	return new Real (0.0);
     }
 
-    @Override // from  MultiplicativeGroup
+    @Override // from  Scalar
     public Real times (Real D)
     {
 	return new Real (d*D.d);
     }
 
-    @Override // from MultiplicativeGroup
+    @Override // from Scalar
     public Real inverse ()
     {
 	return new Real (1.0/d);
     }
 
-    @Override // from MultiplicativeGroup
+    @Override // from Scalar
     public Real one ()
     {
 	return new Real (1.0);
@@ -46,13 +46,14 @@ public class Real implements Scalar<Real>
 	return String.valueOf (d);
     }
 
-    @Override // from Field
-    public boolean isEqualTo (Real other)
+    @Override // from Object
+    public boolean equals (Object other)
     {
-	return d == other.d;
+	if (!(other instanceof Real)) return false;
+	return d == ((Real)other).d;
     }
-
-    @Override // from Field
+    
+    @Override // from Scalar
     public Real valueOf (double _d)
     {
 	return new Real (_d);

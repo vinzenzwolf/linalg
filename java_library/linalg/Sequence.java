@@ -14,26 +14,26 @@ public abstract class Sequence<F extends Scalar<F>>
     @Override // from Movable
     public void add (Sequence<F> w) {
 	Sequence<F> v = this;
-	Dimensions.assertMatch (v.size, w.size);
-	for (int i=0; i<size; ++i)
-	    v.set(i, v.get(i).plus (w.get(i)));
+	Arguments.equal (v.size, w.size);
+	forEach (i -> v.set(i, v.get(i).plus (w.get(i))));
     }
 
     // v = v * lambda
     @Override // from Scalable
     public void multiply (F lambda) {
 	Sequence<F> v = this;
-	for (int i=0; i<size; ++i)
-	    v.set(i, v.get(i).times (lambda));
+	forEach (i -> v.set(i, v.get(i).times (lambda)));
     }
 
-    // v == w
-    public boolean isEqualTo (Sequence<F> w)
+    // equals
+    @Override // from Object
+    public boolean equals (Object other)
     {
+	if (!(other instanceof Sequence<?>)) return false;
 	Sequence<F> v = this;
-	if (!Dimensions.match (v.size, w.size)) return false;
+	Sequence<?> w = (Sequence<?>)other;
 	for (int i=0; i<size; ++i)
-	    if (!v.get(i).isEqualTo (w.get(i))) return false;
+	    if (!v.get(i).equals (w.get(i))) return false;
 	return true;
     }
 
@@ -41,7 +41,7 @@ public abstract class Sequence<F extends Scalar<F>>
     public F scalarProduct (Sequence<F> w)
     {
 	Sequence<F> v = this;
-	Dimensions.assertMatch (v.size, w.size);
+	Arguments.equal (v.size, w.size);
 	F product = getScalar().zero();
 	for (int i=0; i<size; ++i) 
 	    product = product.plus (v.get(i).times (w.get(i)));
@@ -50,6 +50,7 @@ public abstract class Sequence<F extends Scalar<F>>
 
     Sequence (int s)
     {
+	Assert.nonnegative (s);
 	size = s;
     }
 }

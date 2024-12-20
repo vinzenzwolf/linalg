@@ -16,13 +16,13 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 				       5.0, 6.0, 7.0, 8.0,
 				       9.0, 10.0, 11.0, 12.0);
 
-	assert A.isEqualTo (B);
-	assert A.isEqualTo (A.copy());
+	Assert.equal (A, B);
+	Assert.equal (A, A.copy());
 
 	System.out.println (A);
 
 	A.exchangeRows (1,2);
-	assert !A.isEqualTo(B);
+	Assert.notEqual (A, B);
 
 	
 	System.out.println (A);

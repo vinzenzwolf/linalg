@@ -11,7 +11,7 @@ public interface Table<F>
     // set entry at indices i,j
     void set (int i, int j, F f);
 
-       // action on entry i,j
+    // action on entry i,j
     public interface BiConsumer {
 	void accept (int i, int j);
     }
