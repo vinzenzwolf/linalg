@@ -1,6 +1,6 @@
 package linalg;
 
-public class VectorTester<F extends Field<F>>
+public class ArrayVectorTester<F extends Scalar<F>>
 {
     private F scalar;
     
@@ -36,7 +36,7 @@ public class VectorTester<F extends Field<F>>
 	System.out.println (v.plus(w));
     }
 
-    public VectorTester (F f)
+    public ArrayVectorTester (F f)
     {
 	scalar = f;
     }

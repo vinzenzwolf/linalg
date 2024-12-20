@@ -1,6 +1,6 @@
 package linalg;
 
-public class Real implements Field<Real>
+public class Real implements Scalar<Real>
 {
     double d;
 

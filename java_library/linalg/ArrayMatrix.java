@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
+public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
 {
     private final F scalar;
     private final int height;
@@ -36,18 +36,18 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
 	rows.get(i).set (j, f);
     }
 
-    @Override // from Sequence
+    @Override // from List
     public int size() {
 	return size;
     }
 
-    @Override // from Sequence
+    @Override // from List
     public F get (int i)
     {
 	return rows.get(i/width).get(i%width);
     }
 
-    @Override // from Sequence
+    @Override // from List
     public void set (int i, F f)
     {
 	rows.get(i/width).set(i%width, f);
@@ -62,7 +62,7 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
     // 	Collections.swap (rows, j, k);
     // }
 
-    @Override // from VectorSpace
+    @Override // from Vector
     public F getScalar ()
     {
 	return scalar;
@@ -71,6 +71,7 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
     // matrix in R^{m x n} with all entries equal to s
     public ArrayMatrix (F f, int h, int w)
     {
+	super (h, w);
 	scalar = f;
 	height = h;
 	width = w;
@@ -83,6 +84,7 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
     // matrix from double coordinates
     public ArrayMatrix (F f, int h, int w, double... coordinates)
     {
+	super (h, w);
 	scalar = f;
 	height = h;
 	width = w;
@@ -110,7 +112,7 @@ public class ArrayMatrix<F extends Field<F>> implements Matrix<F>, Sequence<F>
 
     
     @Override // from Matrix
-    public ArrayVector<F> makeVector (int s)
+    public ArrayVector<F> makeCoordinateVector (int s)
     {
 	return new ArrayVector<F> (scalar, s);
     }

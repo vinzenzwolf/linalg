@@ -1,6 +1,6 @@
 package linalg;
 
-public class MatrixTester<F extends Field<F>>
+public class ArrayMatrixTester<F extends Scalar<F>>
 {
     private F scalar;
     
@@ -34,7 +34,7 @@ public class MatrixTester<F extends Field<F>>
 	System.out.println (A.transpose());
     }
 
-    public MatrixTester (F f)
+    public ArrayMatrixTester (F f)
     {
 	scalar = f;
     }
