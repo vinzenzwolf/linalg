@@ -13,23 +13,30 @@ public abstract class Matrix<F extends Scalar<F>>
     
     // A + B
     @Override // from Vector
-    public Matrix<F> plus (Matrix<F> B)
+    public Matrix<F> add (Matrix<F> B)
     {
 	Matrix<F> A = this;
-	Arguments.equal (A.height, B.height);
-	Arguments.equal (A.width, B.width);
+	Assert.equal (A.height, B.height);
+	Assert.equal (A.width, B.width);
 	Matrix<F> sum = makeMatrix (A.height, A.width);
-	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
+	forEach ((i,j) -> sum.set (i, j, A.get(i,j).add (B.get(i,j))));
 	return sum;
+    }
+
+    // A - B
+    public Matrix<F> subtract (Matrix<F> B)
+    {
+	Matrix<F> A = this;
+	return A.add (B.negate());
     }
     
     // lambda * A
     @Override // from Vector
-    public Matrix<F> times (F lambda)
+    public Matrix<F> multiply (F lambda)
     {
 	Matrix<F> A = this;
 	Matrix<F> scalarMultiple = makeMatrix (A.height, A.width);
-	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).times (lambda)));
+	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).multiply (lambda)));
 	return scalarMultiple;	
     }
 
@@ -55,17 +62,17 @@ public abstract class Matrix<F extends Scalar<F>>
     public CoordinateVector<F> transform (CoordinateVector<F> x)
     {
 	Matrix<F> A = this;
-	Arguments.equal (A.width, x.size());
+	Assert.equal (A.width, x.size());
     	CoordinateVector<F> b = makeCoordinateVector (A.height);
     	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
     	return b;
     }
 
     // AB
-    public Matrix<F> times (Matrix<F> B)
+    public Matrix<F> multiply (Matrix<F> B)
     {
     	Matrix<F> A = this;
-	Arguments.equal (A.width, B.height);
+	Assert.equal (A.width, B.height);
     	Matrix<F> C = makeMatrix (A.height, B.width);
     	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
@@ -89,12 +96,12 @@ public abstract class Matrix<F extends Scalar<F>>
     
     // scale row j by lambda
     public void scaleRow (int i, F lambda) {
-	forEachColumn (j -> set (i, j, get (i,j).times (lambda)));
+	forEachColumn (j -> set (i, j, get (i,j).multiply (lambda)));
     }
     
     // add c*(row i1) to (row i2)  
     public void addMultipleOfRowToRow (F lambda, int i1, int i2) {
-	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
+	forEachColumn (j -> set (i2, j, get (i2, j).add (get (i1,j).multiply (lambda))));
     }
 
     // matrix factory
@@ -106,8 +113,8 @@ public abstract class Matrix<F extends Scalar<F>>
     // constructor
     public Matrix (int h, int w) {
 	super (h * w);
-	Arguments.nonnegative (h);
-	Arguments.nonnegative (w);
+	Assert.nonnegative (h);
+	Assert.nonnegative (w);
 	height = h;
 	width = w;
     }

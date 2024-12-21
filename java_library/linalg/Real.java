@@ -1,41 +1,41 @@
 package linalg;
 
-public final class Real implements Scalar<Real>
+public class Real implements Scalar<Real>
 {
     private final double d;
 
     @Override // from  Scalar
-    public Real plus (Real D)
+    public Real add (Real D)
     {
 	return new Real (d+D.d);
     }
 
     @Override // from  Scalar
-    public Real negative ()
+    public Real negate ()
     {
 	return new Real (-d);
     }
 
     @Override // from  Scalar
-    public Real zero ()
+    public Real ZERO ()
     {
 	return new Real (0.0);
     }
 
     @Override // from  Scalar
-    public Real times (Real D)
+    public Real multiply (Real D)
     {
 	return new Real (d*D.d);
     }
 
     @Override // from Scalar
-    public Real inverse ()
+    public Real invert ()
     {
 	return new Real (1.0/d);
     }
 
     @Override // from Scalar
-    public Real one ()
+    public Real ONE ()
     {
 	return new Real (1.0);
     }

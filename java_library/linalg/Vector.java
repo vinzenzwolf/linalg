@@ -6,24 +6,30 @@ public interface Vector<V, F extends Scalar<F>>
     F getScalar();            // some element of F
     
     // v = this
-    V plus (V w);             // v + w
-    V times (F lambda);       // lambda * v
+    V add (V w);             // v + w
+    V multiply (F lambda);   // lambda * v
    
-    default V zero ()         // 0
+    default V ZERO ()         // 0
     {
 	// 0 = 0*v
-	return times (getScalar().zero());
+	return multiply (getScalar().ZERO());
     }
     
-    default V negative ()     // -v
+    default V negate ()     // -v
     {
 	// -v = (-1)*v
-	return times (getScalar().one().negative());
+	return multiply (getScalar().ONE().negate());
+    }
+
+    default V divide (F lambda) // v / lambda
+    {
+	// v/lambda = (1/lambda)*v
+	return multiply (lambda.invert());
     }
 
     default V copy()          // v
     {
-	return times (getScalar().one());
+	return multiply (getScalar().ONE());
     }
 }
 

@@ -12,17 +12,17 @@ public abstract class Sequence<F extends Scalar<F>>
     
     // v = v + w 
     @Override // from Movable
-    public void add (Sequence<F> w) {
+    public void move (Sequence<F> w) {
 	Sequence<F> v = this;
 	Arguments.equal (v.size, w.size);
-	forEach (i -> v.set(i, v.get(i).plus (w.get(i))));
+	forEach (i -> v.set(i, v.get(i).add (w.get(i))));
     }
 
     // v = v * lambda
     @Override // from Scalable
-    public void multiply (F lambda) {
+    public void scale (F lambda) {
 	Sequence<F> v = this;
-	forEach (i -> v.set(i, v.get(i).times (lambda)));
+	forEach (i -> v.set(i, v.get(i).multiply (lambda)));
     }
 
     // equals
@@ -42,9 +42,9 @@ public abstract class Sequence<F extends Scalar<F>>
     {
 	Sequence<F> v = this;
 	Arguments.equal (v.size, w.size);
-	F product = getScalar().zero();
+	F product = getScalar().ZERO();
 	for (int i=0; i<size; ++i) 
-	    product = product.plus (v.get(i).times (w.get(i)));
+	    product = product.add (v.get(i).multiply (w.get(i)));
 	return product;
     }
 
