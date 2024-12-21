@@ -78,6 +78,19 @@ public abstract class Matrix<F extends Scalar<F>>
     	return C;
     }
 
+    // I
+    public Matrix<F> identity ()
+    {
+	Matrix<F> I = makeMatrix (height, width);
+	forEach ((i,j) -> I.set (i, j, i == j ? getScalar().ONE() : getScalar().ZERO()));
+	return I;
+    }
+
+    public boolean isSquare ()
+    {
+	return height == width;
+    }
+
     // A^T
     public  Matrix<F> transpose ()
     {

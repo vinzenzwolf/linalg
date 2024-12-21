@@ -4,8 +4,8 @@ public class Real implements Scalar<Real>
 {
     private final double d;
 
-    static Real ZERO = new Real (0.0);
-    static Real ONE = new Real (1.0);
+    public static Real ZERO = new Real (0.0);
+    public static Real ONE = new Real (1.0);
 
     @Override // from  Scalar
     public Real add (Real r)

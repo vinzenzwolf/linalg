@@ -6,8 +6,8 @@ public final class Rational implements Scalar<Rational>
     private  BigInteger n; // numerator
     private  BigInteger d; // denominator, d > 0
 
-    static Rational ZERO = new Rational (BigInteger.ZERO, BigInteger.ONE);
-    static Rational ONE = new Rational (BigInteger.ONE, BigInteger.ONE);
+    public static Rational ZERO = new Rational (BigInteger.ZERO, BigInteger.ONE);
+    public static Rational ONE = new Rational (BigInteger.ONE, BigInteger.ONE);
 
     @Override // from  Scalar
     public Rational add (Rational r)
@@ -100,7 +100,7 @@ public final class Rational implements Scalar<Rational>
 	    return;
 	} 
 	// write abs(x) as m*2^e, with 2^53 <= m < 2^63;
-	// then m is integer and fits into a long
+	// then m is an integer and fits into a long
 	boolean negative = (x < 0.0);
 	double m = negative ? -x : x;
 	int e = 0;
@@ -110,6 +110,7 @@ public final class Rational implements Scalar<Rational>
 	while (m >= u) {
 	    m /= p; e += 10;
 	}
+	assert m == (long)m;
 	n = BigInteger.valueOf ((long)m);
 	if (e < 0) {
 	    d = BigInteger.ONE.shiftLeft (-e);
