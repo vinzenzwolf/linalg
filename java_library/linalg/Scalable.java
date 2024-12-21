@@ -8,11 +8,11 @@ public interface Scalable<F extends Scalar<F>>
     
     void scale (F lambda);    // v = v * lambda
 
-    // default void setZero ()   // v = 0
-    // {
-    // 	// 0 = 0*v
-    // 	multiply (getScalar().zero());
-    // }
+    default void setZERO ()   // v = 0
+    {
+    	// 0 = 0*v
+    	scale (getScalar().ZERO());
+    }
     // default void negate ()    // v = -v
     // {
     // 	// -v = (-1)*v

@@ -4,10 +4,13 @@ public class Real implements Scalar<Real>
 {
     private final double d;
 
+    static Real ZERO = new Real (0.0);
+    static Real ONE = new Real (1.0);
+
     @Override // from  Scalar
-    public Real add (Real D)
+    public Real add (Real r)
     {
-	return new Real (d+D.d);
+	return new Real (d+r.d);
     }
 
     @Override // from  Scalar
@@ -19,13 +22,13 @@ public class Real implements Scalar<Real>
     @Override // from  Scalar
     public Real ZERO ()
     {
-	return new Real (0.0);
+	return ZERO;
     }
 
     @Override // from  Scalar
-    public Real multiply (Real D)
+    public Real multiply (Real r)
     {
-	return new Real (d*D.d);
+	return new Real (d*r.d);
     }
 
     @Override // from Scalar
@@ -37,7 +40,7 @@ public class Real implements Scalar<Real>
     @Override // from Scalar
     public Real ONE ()
     {
-	return new Real (1.0);
+	return ONE;
     }
   
     @Override // from Object
@@ -54,13 +57,13 @@ public class Real implements Scalar<Real>
     }
     
     @Override // from Scalar
-    public Real valueOf (double _d)
+    public Real valueOf (double x)
     {
-	return new Real (_d);
+	return new Real (x);
     }
 
-    Real (double _d)
+    Real (double x)
     {
-	d = _d;
+	d = x;
     }
 }

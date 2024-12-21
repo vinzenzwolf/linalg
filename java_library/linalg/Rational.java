@@ -6,46 +6,53 @@ public final class Rational implements Scalar<Rational>
     private  BigInteger n; // numerator
     private  BigInteger d; // denominator, d > 0
 
+    static Rational ZERO = new Rational (BigInteger.ZERO, BigInteger.ONE);
+    static Rational ONE = new Rational (BigInteger.ONE, BigInteger.ONE);
+
     @Override // from  Scalar
-    public Rational add (Rational g)
+    public Rational add (Rational r)
     {
-	return null;
+	return new Rational (n.multiply(r.d).add (d.multiply(r.n)), d.multiply(r.d));
     }
 
     @Override // from  Scalar
     public Rational negate ()
     {
-	return null;
+	return new Rational (n.negate(), d);
     }
 
     @Override // from  Scalar
     public Rational ZERO ()
     {
-	return null;
+	return ZERO;
     }
 
     @Override // from  Scalar
-    public Rational multiply (Rational g)
+    public Rational multiply (Rational r)
     {
-	return null;
+	return new Rational (n.multiply(r.n), d.multiply(r.d));
     }
 
     @Override // from Scalar
     public Rational invert ()
     {
-	return null;
+	return new Rational (d, n);
     }
 
     @Override // from Scalar
     public Rational ONE ()
     {
-	return null;
+	return ONE;
     }
   
     @Override // from Object
     public String toString ()
     {
-	return "";
+	if (d.equals (BigInteger.ONE))
+	    return n.toString();
+	else {
+	    return n.toString() + "/" + d.toString();
+	}
     }
 
     @Override // from Object
@@ -55,23 +62,62 @@ public final class Rational implements Scalar<Rational>
 	Rational r = (Rational)other;
 	return n.equals (r.n) && d.equals (r.d);
     }
-    
+  
     @Override // from Scalar
-    public Rational valueOf (double _d)
+    public Rational valueOf (double x)
     {
-	return null;
+	return new Rational (x);
+    }
+
+    private void normalize ()
+    {
+	if (d.compareTo (BigInteger.ZERO) < 0) {
+	    n = n.negate();
+	    d = d.negate();
+	}
+	BigInteger g = n.gcd (d);
+	n = n.divide(g);
+	d = d.divide(g);
     }
 
     Rational (BigInteger _n, BigInteger _d)
     {
 	Assert.notEqual (_d, BigInteger.ZERO);
-	BigInteger g = _n.gcd (_d);
-	if (_d.compareTo (BigInteger.ZERO) < 0) {
-	    n = _n.negate().divide(g);
-	    d = _d.negate().divide(g);
-	} else {
-	    n = _n.divide(g);
-	    d = _d.divide(g);
+	n = _n;
+	d = _d;
+	normalize();
+    }
+
+    static private double l = (1L << 53);   // 2^53
+    static private double p = (1L << 10);   // 2^10
+    static private double u = l*p;          // 2^63
+    
+    Rational (double x)
+    {
+	if (x == 0.0) {
+	    n = BigInteger.ZERO;
+	    d = BigInteger.ONE;
+	    return;
+	} 
+	// write abs(x) as m*2^e, with 2^53 <= m < 2^63;
+	// then m is integer and fits into a long
+	boolean negative = (x < 0.0);
+	double m = negative ? -x : x;
+	int e = 0;
+	while (m < l) {
+	    m *= p; e -= 10;
 	}
+	while (m >= u) {
+	    m /= p; e += 10;
+	}
+	n = BigInteger.valueOf ((long)m);
+	if (e < 0) {
+	    d = BigInteger.ONE.shiftLeft (-e);
+	    normalize();
+	} else {
+	    n = n.shiftLeft (e);
+	    d = BigInteger.ONE;
+	}
+	if (negative) n = n.negate();
     }
 }
