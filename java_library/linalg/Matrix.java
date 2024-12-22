@@ -13,33 +13,33 @@ public abstract class Matrix<F extends Scalar<F>>
     
     // A + B
     @Override // from AbstractVector
-    public Matrix<F> add (Matrix<F> B)
+    public Matrix<F> plus (Matrix<F> B)
     {
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.height, B.height);
 	Arguments.assertEqual (A.width, B.width);
 	Matrix<F> sum = makeMatrix (A.height, A.width);
-	forEach ((i,j) -> sum.set (i, j, A.get(i,j).add (B.get(i,j))));
+	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return sum;
     }
 
     // A - B
-    public Matrix<F> subtract (Matrix<F> B)
+    public Matrix<F> minus (Matrix<F> B)
     {
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.height, B.height);
 	Arguments.assertEqual (A.width, B.width);
-	return A.add (B.negate());
+	return A.plus (B.negative());
     }
     
     // lambda * A
     @Override // from AbstractVector
-    public Matrix<F> multiply (F lambda)
+    public Matrix<F> times (F lambda)
     {
 	Matrix<F> A = this;
-	Matrix<F> scalarMultiple = makeMatrix (A.height, A.width);
-	forEach ( (i,j) -> scalarMultiple.set (i, j, A.get(i,j).multiply (lambda)));
-	return scalarMultiple;	
+	Matrix<F> lambdaA = makeMatrix (A.height, A.width);
+	forEach ((i,j) -> lambdaA.set (i, j, A.get(i,j).times (lambda)));
+	return lambdaA;	
     }
 
     // reference to row i
@@ -89,7 +89,7 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // AB
-    public Matrix<F> multiply (Matrix<F> B)
+    public Matrix<F> times (Matrix<F> B)
     {
     	Matrix<F> A = this;
 	Arguments.assertEqual (A.width, B.height);
@@ -129,12 +129,12 @@ public abstract class Matrix<F extends Scalar<F>>
     
     // scale row i by lambda
     public void scaleRow (int i, F lambda) {
-	forEachColumn (j -> set (i, j, get (i,j).multiply (lambda)));
+	forEachColumn (j -> set (i, j, get (i,j).times (lambda)));
     }
     
     // add c*(row i1) to (row i2)  
     public void addMultipleOfRowToRow (F lambda, int i1, int i2) {
-	forEachColumn (j -> set (i2, j, get (i2, j).add (get (i1,j).multiply (lambda))));
+	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
     }
 
     // matrix factory

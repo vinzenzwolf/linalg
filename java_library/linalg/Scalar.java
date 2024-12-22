@@ -6,19 +6,19 @@ public interface Scalar<F>
     // f = this
 
     // f+g
-    F add (F g);
+    F plus (F g);
 
     // -f
-    F negate ();
+    F negative ();
 
     // 0
     F zero();              
 
     // f*g
-    F multiply (F g);
+    F times (F g);
 
      // 1/f
-    F invert();
+    F inverse();
 
     // 1
     F one();               

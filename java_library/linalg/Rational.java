@@ -6,17 +6,20 @@ public final class Rational implements Scalar<Rational>
     private  BigInteger n; // numerator
     private  BigInteger d; // denominator, d > 0
 
-    public static Rational ZERO = new Rational (BigInteger.ZERO, BigInteger.ONE);
-    public static Rational ONE = new Rational (BigInteger.ONE, BigInteger.ONE);
+    public static Rational ZERO
+	= new Rational (BigInteger.ZERO, BigInteger.ONE);
+    public static Rational ONE
+	= new Rational (BigInteger.ONE, BigInteger.ONE);
 
     @Override // from  Scalar
-    public Rational add (Rational r)
+    public Rational plus (Rational r)
     {
-	return new Rational (n.multiply(r.d).add (d.multiply(r.n)), d.multiply(r.d));
+	return new Rational (n.multiply(r.d).add (d.multiply(r.n)),
+			     d.multiply(r.d));
     }
 
     @Override // from  Scalar
-    public Rational negate ()
+    public Rational negative ()
     {
 	return new Rational (n.negate(), d);
     }
@@ -28,13 +31,13 @@ public final class Rational implements Scalar<Rational>
     }
 
     @Override // from  Scalar
-    public Rational multiply (Rational r)
+    public Rational times (Rational r)
     {
 	return new Rational (n.multiply(r.n), d.multiply(r.d));
     }
 
     @Override // from Scalar
-    public Rational invert ()
+    public Rational inverse ()
     {
 	return new Rational (d, n);
     }

@@ -8,13 +8,13 @@ public class Real implements Scalar<Real>
     public static Real ONE = new Real (1.0);
 
     @Override // from  Scalar
-    public Real add (Real r)
+    public Real plus (Real r)
     {
 	return new Real (d+r.d);
     }
 
     @Override // from  Scalar
-    public Real negate ()
+    public Real negative ()
     {
 	return new Real (-d);
     }
@@ -26,13 +26,13 @@ public class Real implements Scalar<Real>
     }
 
     @Override // from  Scalar
-    public Real multiply (Real r)
+    public Real times (Real r)
     {
 	return new Real (d*r.d);
     }
 
     @Override // from Scalar
-    public Real invert ()
+    public Real inverse ()
     {
 	return new Real (1.0/d);
     }

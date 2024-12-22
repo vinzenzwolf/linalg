@@ -9,36 +9,36 @@ public interface AbstractVector<V, F extends Scalar<F>>
     // v = this
 
     // v + w
-    V add (V w);
+    V plus (V w);
 
     // lambda * v
-    V multiply (F lambda);   
+    V times (F lambda);   
 
     // 0
     default V zero ()        
     {
 	// 0 = 0*v
-	return multiply (getScalar().zero());
+	return this.times (getScalar().zero());
     }
 
     // -v
-    default V negate ()    
+    default V negative ()    
     {
 	// -v = (-1)*v
-	return multiply (getScalar().one().negate());
+	return this.times (getScalar().one().negative());
     }
 
     // v / lambda
-    default V divide (F lambda) 
+    default V over (F lambda) 
     {
 	// v/lambda = (1/lambda)*v
-	return multiply (lambda.invert());
+	return this.times (lambda.inverse());
     }
 
     // v
     default V copy()         
     {
-	return multiply (getScalar().one());
+	return this.times (getScalar().one());
     }
 }
 

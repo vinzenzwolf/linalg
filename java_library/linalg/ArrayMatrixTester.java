@@ -29,12 +29,12 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 	
 	System.out.println (A);
 	A.scaleRow (1, scalar.valueOf(5.0));
-	B.row (1).scale (scalar.valueOf(5.0));
+	B.row (1).multiply (scalar.valueOf(5.0));
 	Assert.equal (A, B);
     
 	System.out.println (A);
 	A.addMultipleOfRowToRow (scalar.valueOf(-5.0), 0, 2);
-	B.row(2).move (B.getRow(0).multiply (scalar.valueOf(-5.0)));
+	B.row(2).add (B.getRow(0).times (scalar.valueOf(-5.0)));
 	Assert.equal (A, B);
 	
 	System.out.println (A);

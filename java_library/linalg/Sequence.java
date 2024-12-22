@@ -1,28 +1,27 @@
 package linalg;
 
 public abstract class Sequence<F extends Scalar<F>>
-    implements List<F>, Movable<Sequence<F>>, Scalable<F>
+    implements List<F>
 {
-    // v = this
-    
+    // number of entries
     final int size;
-    
+   
     @Override // from List
     public int size() {return size;}
     
     // v = v + w 
-    @Override // from Movable
-    public void move (Sequence<F> w) {
+    public void add (Sequence<F> w) {
 	Sequence<F> v = this;
 	Arguments.assertEqual (v.size, w.size);
-	forEach (i -> v.set(i, v.get(i).add (w.get(i))));
+	forEach (i -> v.set(i, v.get(i).plus (w.get(i))));
     }
 
+    // v = this
+
     // v = v * lambda
-    @Override // from Scalable
-    public void scale (F lambda) {
+    public void multiply (F lambda) {
 	Sequence<F> v = this;
-	forEach (i -> v.set(i, v.get(i).multiply (lambda)));
+	forEach (i -> v.set(i, v.get(i).times (lambda)));
     }
 
     // equals
@@ -44,7 +43,7 @@ public abstract class Sequence<F extends Scalar<F>>
 	Arguments.assertEqual (v.size, w.size);
 	F product = getScalar().zero();
 	for (int i=0; i<size; ++i) 
-	    product = product.add (v.get(i).multiply (w.get(i)));
+	    product = product.plus (v.get(i).times (w.get(i)));
 	return product;
     }
 

@@ -6,30 +6,30 @@ public abstract class Vector<F extends Scalar<F>>
 {   
     // v + w (vector addition)
     @Override // from AbstractVector
-    public Vector<F> add (Vector<F> w) 
+    public Vector<F> plus (Vector<F> w) 
     {
 	Vector<F> v = this;
 	Arguments.assertEqual (v.size, w.size);
 	Vector<F> sum = makeVector (size);
-	forEach (i -> sum.set (i, v.get(i).add (w.get(i))));
+	forEach (i -> sum.set (i, v.get(i).plus (w.get(i))));
 	return sum;
     }
 
     // v - w (vector subtraction)
-    public Vector<F> subtract (Vector<F> w)
+    public Vector<F> minus (Vector<F> w)
     {
 	Vector<F> v = this;
 	Arguments.assertEqual (v.size, w.size);
-	return v.add (w.negate());
+	return v.plus (w.negative());
     }
 	    
     // lambda * v (scalar multiplication)
     @Override // from AbstractVector
-    public Vector<F> multiply (F lambda)
+    public Vector<F> times (F lambda)
     {
 	Vector<F> v = this;
 	Vector<F> scalarMultiple = makeVector (size);
-	forEach (i -> scalarMultiple.set (i, v.get(i).multiply (lambda)));
+	forEach (i -> scalarMultiple.set (i, v.get(i).times (lambda)));
 	return scalarMultiple;
     }
 
@@ -37,7 +37,7 @@ public abstract class Vector<F extends Scalar<F>>
     public Vector<F> over (F lambda)
     {
 	Vector<F> v = this;
-	return v.multiply (lambda.invert());
+	return v.times (lambda.inverse());
     }
     
     // vector factory
