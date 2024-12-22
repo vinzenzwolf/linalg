@@ -18,18 +18,9 @@ public abstract class Matrix<F extends Scalar<F>>
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.height, B.height);
 	Arguments.assertEqual (A.width, B.width);
-	Matrix<F> sum = makeMatrix (A.height, A.width);
-	forEach ((i,j) -> sum.set (i, j, A.get(i,j).plus (B.get(i,j))));
-	return sum;
-    }
-
-    // A - B
-    public Matrix<F> minus (Matrix<F> B)
-    {
-	Matrix<F> A = this;
-	Arguments.assertEqual (A.height, B.height);
-	Arguments.assertEqual (A.width, B.width);
-	return A.plus (B.negative());
+	Matrix<F> AplusB = makeMatrix (A.height, A.width);
+	forEach ((i,j) -> AplusB.set (i, j, A.get(i,j).plus (B.get(i,j))));
+	return AplusB;
     }
     
     // lambda * A
@@ -79,7 +70,7 @@ public abstract class Matrix<F extends Scalar<F>>
     }
     
     // Ax
-    public Vector<F> transform (Vector<F> x)
+    public Vector<F> times (Vector<F> x)
     {
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.width, x.size());
@@ -102,7 +93,8 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> identity ()
     {
 	Matrix<F> I = makeMatrix (height, width);
-	forEach ((i,j) -> I.set (i, j, i == j ? getScalar().one() : getScalar().zero()));
+	forEach ((i,j) -> I.set (i, j,  i == j ?
+				 getScalar().one() : getScalar().zero()));
 	return I;
     }
 

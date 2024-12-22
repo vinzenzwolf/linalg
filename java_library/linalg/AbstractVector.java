@@ -1,7 +1,7 @@
 package linalg;
 
 // By implementing AbstractVector<V,F>, V becomes an F-vector space
-public interface AbstractVector<V, F extends Scalar<F>>
+public interface AbstractVector<V extends AbstractVector<V,F>, F extends Scalar<F>>
 {
     // some element of F
     F getScalar();           
@@ -12,33 +12,52 @@ public interface AbstractVector<V, F extends Scalar<F>>
     V plus (V w);
 
     // lambda * v
-    V times (F lambda);   
+    V times (F lambda);
+
+    // lambda * v
+    default V times (double lambda)
+    {
+	return times (getScalar().valueOf(lambda));
+    }
+
+    // v - w
+    default V minus (V w)
+    {
+	// v-w = v+(-w)x
+	return plus (w.negative());
+    }
+
+    // v / lambda
+    default V over (F lambda)
+    {
+	// v/lambda = (1/lambda)*v
+	return times (lambda.inverse());
+    }
+
+     // v / lambda
+    default V over (double lambda)
+    {
+	return over (getScalar().valueOf(lambda));
+    }
 
     // 0
     default V zero ()        
     {
 	// 0 = 0*v
-	return this.times (getScalar().zero());
+	return times (getScalar().zero());
     }
 
     // -v
     default V negative ()    
     {
 	// -v = (-1)*v
-	return this.times (getScalar().one().negative());
-    }
-
-    // v / lambda
-    default V over (F lambda) 
-    {
-	// v/lambda = (1/lambda)*v
-	return this.times (lambda.inverse());
+	return times (getScalar().one().negative());
     }
 
     // v
     default V copy()         
     {
-	return this.times (getScalar().one());
+	return times (getScalar().one());
     }
 }
 

@@ -24,6 +24,10 @@ public abstract class Sequence<F extends Scalar<F>>
 	forEach (i -> v.set(i, v.get(i).times (lambda)));
     }
 
+    public void multiply (double lambda) {
+	multiply (getScalar().valueOf(lambda));
+    }
+
     // equals
     @Override // from Object
     public boolean equals (Object other)

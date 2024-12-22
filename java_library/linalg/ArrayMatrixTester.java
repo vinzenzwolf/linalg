@@ -29,7 +29,7 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 	
 	System.out.println (A);
 	A.scaleRow (1, scalar.valueOf(5.0));
-	B.row (1).multiply (scalar.valueOf(5.0));
+	B.row (1).multiply (5.0);
 	Assert.equal (A, B);
     
 	System.out.println (A);
