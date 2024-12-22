@@ -1,6 +1,6 @@
 package linalg;
 
-public class RealArrayMatrixTester
+public class RealMatrixTester
 {
     public static void main(String[] args)
     {

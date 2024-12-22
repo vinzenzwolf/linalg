@@ -1,6 +1,6 @@
 package linalg;
 
-public class RealArrayVectorTester
+public class RealVectorTester
 {
     public static void main(String[] args)
     {

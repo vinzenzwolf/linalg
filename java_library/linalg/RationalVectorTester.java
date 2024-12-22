@@ -1,6 +1,6 @@
 package linalg;
 
-public class RationalArrayVectorTester
+public class RationalVectorTester
 {
     public static void main(String[] args)
     {
