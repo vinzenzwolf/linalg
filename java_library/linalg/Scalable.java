@@ -2,16 +2,15 @@ package linalg;
 
 public interface Scalable<F extends Scalar<F>>
 {
-    // v = this
-
-    F getScalar();            // some element of F 
+    F getScalar();            // some element of F
     
+    // v = this
     void scale (F lambda);    // v = v * lambda
 
-    default void setZERO ()   // v = 0
+    default void setZero ()   // v = 0
     {
     	// 0 = 0*v
-    	scale (getScalar().ZERO());
+    	scale (getScalar().zero());
     }
     // default void negate ()    // v = -v
     // {

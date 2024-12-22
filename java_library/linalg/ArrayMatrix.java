@@ -61,16 +61,16 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
     }
 
     // matrix from double coordinates
-    public ArrayMatrix (F f, int h, int w, double... coordinates)
+    public ArrayMatrix (F f, int h, int w, double... values)
     {
 	super (h, w);
 	scalar = f;
-	Arguments.equal (height*width, coordinates.length);
+	Assert.equal (height*width, values.length);
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
 	    rows.add (new ArrayVector<F> (scalar, width));
 	
-	forEach ((i,j) -> set (i, j, scalar.valueOf (coordinates[i*width+j])));
+	forEach ((i,j) -> set (i, j, scalar.valueOf (values[i*width+j])));
     }
 
     @Override // from Object
@@ -84,7 +84,7 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
 
     
     @Override // from Matrix
-    public ArrayVector<F> makeCoordinateVector (int s)
+    public ArrayVector<F> makeVector (int s)
     {
 	return new ArrayVector<F> (scalar, s);
     }

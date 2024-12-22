@@ -2,7 +2,7 @@ package linalg;
 
 // Matrix in F^{m x n}
 public abstract class Matrix<F extends Scalar<F>>
-    extends Sequence<F> implements Table<F>, Vector<Matrix<F>,F>
+    extends Sequence<F> implements Table<F>, AbstractVector<Matrix<F>,F>
 {
     final int height;
     final int width;
@@ -41,29 +41,29 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // copy of row i
-    public CoordinateVector<F> row (int i)
+    public Vector<F> row (int i)
     {
 	Matrix<F> A = this;
-	CoordinateVector<F> row = makeCoordinateVector (A.width);
+	Vector<F> row = makeVector (A.width);
 	forEachColumn (j -> row.set (j, A.get (i, j)));
 	return row;
     }
 
     // copy of column j
-    public CoordinateVector<F> column (int j)
+    public Vector<F> column (int j)
     {
 	Matrix<F> A = this;
-	CoordinateVector<F> column = makeCoordinateVector (A.height);
+	Vector<F> column = makeVector (A.height);
 	forEachRow (i -> column.set (i, A.get (i, j)));
 	return column;
     }
     
     // Ax
-    public CoordinateVector<F> transform (CoordinateVector<F> x)
+    public Vector<F> transform (Vector<F> x)
     {
 	Matrix<F> A = this;
 	Assert.equal (A.width, x.size());
-    	CoordinateVector<F> b = makeCoordinateVector (A.height);
+    	Vector<F> b = makeVector (A.height);
     	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
     	return b;
     }
@@ -82,7 +82,7 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> identity ()
     {
 	Matrix<F> I = makeMatrix (height, width);
-	forEach ((i,j) -> I.set (i, j, i == j ? getScalar().ONE() : getScalar().ZERO()));
+	forEach ((i,j) -> I.set (i, j, i == j ? getScalar().one() : getScalar().zero()));
 	return I;
     }
 
@@ -121,7 +121,7 @@ public abstract class Matrix<F extends Scalar<F>>
     abstract Matrix<F> makeMatrix (int h, int w);               
 
     // vector factory
-    abstract CoordinateVector<F> makeCoordinateVector (int s);
+    abstract Vector<F> makeVector (int s);
 
     // constructor
     public Matrix (int h, int w) {

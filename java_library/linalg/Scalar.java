@@ -7,11 +7,11 @@ public interface Scalar<F>
     // f = this
     F add (F g);            // f+g
     F negate ();            // -f
-    F ZERO();               // 0
+    F zero();               // 0
 
     F multiply (F g);       // f*g
     F invert();             // 1/f
-    F ONE();                // 1
+    F one();                // 1
 
     F valueOf (double d);    // d
 }

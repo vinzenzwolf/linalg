@@ -22,7 +22,7 @@ public final class Rational implements Scalar<Rational>
     }
 
     @Override // from  Scalar
-    public Rational ZERO ()
+    public Rational zero ()
     {
 	return ZERO;
     }
@@ -40,7 +40,7 @@ public final class Rational implements Scalar<Rational>
     }
 
     @Override // from Scalar
-    public Rational ONE ()
+    public Rational one ()
     {
 	return ONE;
     }

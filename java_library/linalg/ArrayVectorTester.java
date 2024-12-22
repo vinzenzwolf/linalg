@@ -6,15 +6,15 @@ public class ArrayVectorTester<F extends Scalar<F>>
     
     public void test()
     {
-	CoordinateVector<F> o =       new ArrayVector<F> (scalar, 3, 0.0, 0.0, 0.0);
-	CoordinateVector<F> v =       new ArrayVector<F> (scalar, 3, 1.0, 2.0, 3.0);
-	CoordinateVector<F> w =       new ArrayVector<F> (scalar, 3, 4.0, 5.0, 6.0);
-	CoordinateVector<F> w2 =      new ArrayVector<F> (scalar, 3, 4.0, 5.0, 6.0);
-	CoordinateVector<F> negw =    new ArrayVector<F> (scalar, 3, -4.0, -5.0, -6.0);
-	CoordinateVector<F> sumvw =   new ArrayVector<F> (scalar, 3, 5.0, 7.0, 9.0);
-	CoordinateVector<F> diff =    new ArrayVector<F> (scalar, 3, -3.0, -3.0, -3.0);
-	CoordinateVector<F> halfv =   new ArrayVector<F> (scalar, 3, 0.5, 1.0, 1.5);
-	CoordinateVector<F> twov =    new ArrayVector<F> (scalar, 3, 2.0, 4.0, 6.0);
+	Vector<F> o =       new ArrayVector<F> (scalar, 3, 0.0, 0.0, 0.0);
+	Vector<F> v =       new ArrayVector<F> (scalar, 3, 1.0, 2.0, 3.0);
+	Vector<F> w =       new ArrayVector<F> (scalar, 3, 4.0, 5.0, 6.0);
+	Vector<F> w2 =      new ArrayVector<F> (scalar, 3, 4.0, 5.0, 6.0);
+	Vector<F> negw =    new ArrayVector<F> (scalar, 3, -4.0, -5.0, -6.0);
+	Vector<F> sumvw =   new ArrayVector<F> (scalar, 3, 5.0, 7.0, 9.0);
+	Vector<F> diff =    new ArrayVector<F> (scalar, 3, -3.0, -3.0, -3.0);
+	Vector<F> halfv =   new ArrayVector<F> (scalar, 3, 0.5, 1.0, 1.5);
+	Vector<F> twov =    new ArrayVector<F> (scalar, 3, 2.0, 4.0, 6.0);
 	F half =  scalar.valueOf (0.5);
 	F vw =    scalar.valueOf (32.0);
 	
@@ -27,7 +27,7 @@ public class ArrayVectorTester<F extends Scalar<F>>
 	Assert.equal (halfv, v.multiply (half));
 	Assert.equal (twov, v.over (half));
 	Assert.equal (negw, w.negate());
-	Assert.equal (o, v.ZERO());
+	Assert.equal (o, v.zero());
 	Assert.equal (vw, v.scalarProduct(w));
 	Assert.notEqual (sumvw, v);
 	Assert.equal (v.size(), 3);

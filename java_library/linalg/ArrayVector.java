@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class ArrayVector<F extends Scalar<F>>
-    extends CoordinateVector<F>
+    extends Vector<F>
 {
     private final F scalar;
     
@@ -21,8 +21,8 @@ public class ArrayVector<F extends Scalar<F>>
        entries.set (i, f);
     }
 
-    @Override // from CoordinateVector
-    public ArrayVector<F> makeCoordinateVector (int s)
+    @Override // from Vector
+    public ArrayVector<F> makeVector (int s)
     {
 	return new ArrayVector<F> (scalar, s);
     }
@@ -55,13 +55,13 @@ public class ArrayVector<F extends Scalar<F>>
     }
 
       // vector from double coordinates
-    public ArrayVector (F f, int s, double... coordinates)
+    public ArrayVector (F f, int s, double... values)
     {
 	super (s);
 	scalar = f;
 	entries = new ArrayList<F> (size);
-	Arguments.equal (size, coordinates.length);
+	Assert.equal (size, values.length);
 	for (int i=0; i<size; ++i)
-	    entries.add (scalar.valueOf (coordinates[i]));
+	    entries.add (scalar.valueOf (values[i]));
     }
 }

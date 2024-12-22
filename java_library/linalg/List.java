@@ -1,7 +1,9 @@
 package linalg;
 
-public interface List<F>
+public interface List<F extends Scalar<F>>
 {
+    F getScalar();            // some element of F
+    
     int size ();
     
     // get entry at index i=0..size()-1
@@ -10,6 +12,11 @@ public interface List<F>
     // set entry at index i to f
     void set (int i, F f);
 
+    default void set (int i, double d)
+    {
+	set (i, getScalar().valueOf (d));
+    }
+    
     // action on entry i
     public interface Consumer {
 	void accept (int i);

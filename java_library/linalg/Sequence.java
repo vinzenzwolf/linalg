@@ -14,7 +14,7 @@ public abstract class Sequence<F extends Scalar<F>>
     @Override // from Movable
     public void move (Sequence<F> w) {
 	Sequence<F> v = this;
-	Arguments.equal (v.size, w.size);
+	Assert.equal (v.size, w.size);
 	forEach (i -> v.set(i, v.get(i).add (w.get(i))));
     }
 
@@ -41,8 +41,8 @@ public abstract class Sequence<F extends Scalar<F>>
     public F scalarProduct (Sequence<F> w)
     {
 	Sequence<F> v = this;
-	Arguments.equal (v.size, w.size);
-	F product = getScalar().ZERO();
+	Assert.equal (v.size, w.size);
+	F product = getScalar().zero();
 	for (int i=0; i<size; ++i) 
 	    product = product.add (v.get(i).multiply (w.get(i)));
 	return product;
@@ -50,7 +50,7 @@ public abstract class Sequence<F extends Scalar<F>>
 
     Sequence (int s)
     {
-	Arguments.nonnegative (s);
+	Assert.nonnegative (s);
 	size = s;
     }
 }

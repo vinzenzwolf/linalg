@@ -1,7 +1,9 @@
 package linalg;
 
-public interface Table<F>
+public interface Table<F extends Scalar<F>>
 {
+    F getScalar();            // some element of F
+    
     int height();
     int width();
     
@@ -10,6 +12,11 @@ public interface Table<F>
 
     // set entry at indices i,j
     void set (int i, int j, F f);
+
+    default void set (int i, int j, double d)
+    {
+	set (i, j, getScalar().valueOf (d));
+    }
 
     // action on entry i,j
     public interface BiConsumer {

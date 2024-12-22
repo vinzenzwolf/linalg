@@ -20,7 +20,7 @@ public class Real implements Scalar<Real>
     }
 
     @Override // from  Scalar
-    public Real ZERO ()
+    public Real zero ()
     {
 	return ZERO;
     }
@@ -38,7 +38,7 @@ public class Real implements Scalar<Real>
     }
 
     @Override // from Scalar
-    public Real ONE ()
+    public Real one ()
     {
 	return ONE;
     }
