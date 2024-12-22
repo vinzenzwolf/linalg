@@ -12,12 +12,12 @@ public abstract class Matrix<F extends Scalar<F>>
     public int width() {return width;}
     
     // A + B
-    @Override // from Vector
+    @Override // from AbstractVector
     public Matrix<F> add (Matrix<F> B)
     {
 	Matrix<F> A = this;
-	Assert.equal (A.height, B.height);
-	Assert.equal (A.width, B.width);
+	Arguments.assertEqual (A.height, B.height);
+	Arguments.assertEqual (A.width, B.width);
 	Matrix<F> sum = makeMatrix (A.height, A.width);
 	forEach ((i,j) -> sum.set (i, j, A.get(i,j).add (B.get(i,j))));
 	return sum;
@@ -27,11 +27,13 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> subtract (Matrix<F> B)
     {
 	Matrix<F> A = this;
+	Arguments.assertEqual (A.height, B.height);
+	Arguments.assertEqual (A.width, B.width);
 	return A.add (B.negate());
     }
     
     // lambda * A
-    @Override // from Vector
+    @Override // from AbstractVector
     public Matrix<F> multiply (F lambda)
     {
 	Matrix<F> A = this;
@@ -40,19 +42,37 @@ public abstract class Matrix<F extends Scalar<F>>
 	return scalarMultiple;	
     }
 
-    // copy of row i
-    public Vector<F> row (int i)
+    // reference to row i
+    public Sequence<F> row (int i)
     {
 	Matrix<F> A = this;
+	Arguments.assertRange (i, A.height);
+	return new MatrixRow<F> (A, i);
+    }
+
+    // copy of row i
+    public Vector<F> getRow (int i)
+    {
+	Matrix<F> A = this;
+	Arguments.assertRange (i, A.height);
 	Vector<F> row = makeVector (A.width);
 	forEachColumn (j -> row.set (j, A.get (i, j)));
 	return row;
     }
 
-    // copy of column j
-    public Vector<F> column (int j)
+    // reference to column j
+    public Sequence<F> column (int j)
     {
 	Matrix<F> A = this;
+	Arguments.assertRange (j, A.width);
+	return new MatrixColumn<F> (A, j);
+    }
+
+    // copy of column j
+    public Vector<F> getColumn (int j)
+    {
+	Matrix<F> A = this;
+	Arguments.assertRange (j, A.width);
 	Vector<F> column = makeVector (A.height);
 	forEachRow (i -> column.set (i, A.get (i, j)));
 	return column;
@@ -62,9 +82,9 @@ public abstract class Matrix<F extends Scalar<F>>
     public Vector<F> transform (Vector<F> x)
     {
 	Matrix<F> A = this;
-	Assert.equal (A.width, x.size());
+	Arguments.assertEqual (A.width, x.size());
     	Vector<F> b = makeVector (A.height);
-    	forEachRow (i -> b.set (i, A.row (i).scalarProduct (x)));;
+    	forEachRow (i -> b.set (i, A.getRow (i).scalarProduct (x)));;
     	return b;
     }
 
@@ -72,7 +92,7 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> multiply (Matrix<F> B)
     {
     	Matrix<F> A = this;
-	Assert.equal (A.width, B.height);
+	Arguments.assertEqual (A.width, B.height);
     	Matrix<F> C = makeMatrix (A.height, B.width);
     	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
@@ -102,12 +122,12 @@ public abstract class Matrix<F extends Scalar<F>>
 
     // row operations (sublcasses may provide more efficient implementations)
 
-    // exchange rows j and k 
+    // exchange rows i1 and i2 
     public void exchangeRows (int i1, int i2) {
 	forEachColumn (j -> {F f = get (i1, j); set (i1, j, get(i2,j)); set (i2, j, f);});
     }
     
-    // scale row j by lambda
+    // scale row i by lambda
     public void scaleRow (int i, F lambda) {
 	forEachColumn (j -> set (i, j, get (i,j).multiply (lambda)));
     }
@@ -124,10 +144,8 @@ public abstract class Matrix<F extends Scalar<F>>
     abstract Vector<F> makeVector (int s);
 
     // constructor
-    public Matrix (int h, int w) {
+    Matrix (int h, int w) {
 	super (h * w);
-	Assert.nonnegative (h);
-	Assert.nonnegative (w);
 	height = h;
 	width = w;
     }

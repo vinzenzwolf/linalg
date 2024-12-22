@@ -2,25 +2,18 @@ package linalg;
 
 public interface Scalable<F extends Scalar<F>>
 {
-    F getScalar();            // some element of F
+    // some element of Fx
+    F getScalar();            
     
     // v = this
-    void scale (F lambda);    // v = v * lambda
 
-    default void setZero ()   // v = 0
+    // v = lambda * v
+    void scale (F lambda);   
+
+    // v = 0
+    default void setZero () 
     {
     	// 0 = 0*v
     	scale (getScalar().zero());
     }
-    // default void negate ()    // v = -v
-    // {
-    // 	// -v = (-1)*v
-    // 	multiply (getScalar().one().negative());
-    // }
-
-    // default void divide (F lambda) // v = v / lambda
-    // {
-    // 	// v/lambda = (1/lambda)*v
-    // 	multiply (lambda.inverse());
-    // }
 }

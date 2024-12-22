@@ -58,9 +58,10 @@ public class ArrayVector<F extends Scalar<F>>
     public ArrayVector (F f, int s, double... values)
     {
 	super (s);
+	Arguments.assertNonnegative (size);
 	scalar = f;
 	entries = new ArrayList<F> (size);
-	Assert.equal (size, values.length);
+	Arguments.assertEqual (size, values.length);
 	for (int i=0; i<size; ++i)
 	    entries.add (scalar.valueOf (values[i]));
     }

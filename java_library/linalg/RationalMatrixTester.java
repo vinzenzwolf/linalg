@@ -1,6 +1,6 @@
 package linalg;
 
-public class RationalArrayMatrixTester
+public class RationalMatrixTester
 {
     public static void main(String[] args)
     {

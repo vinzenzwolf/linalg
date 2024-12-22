@@ -64,8 +64,10 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
     public ArrayMatrix (F f, int h, int w, double... values)
     {
 	super (h, w);
+	Arguments.assertNonnegative (height);
+	Arguments.assertNonnegative (width);
 	scalar = f;
-	Assert.equal (height*width, values.length);
+	Arguments.assertEqual (height*width, values.length);
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
 	    rows.add (new ArrayVector<F> (scalar, width));

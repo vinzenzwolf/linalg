@@ -23,12 +23,20 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 
 	A.exchangeRows (1,2);
 	Assert.notEqual (A, B);
+	B.row(1).exchange (B.row (2));
+	Assert.equal (A, B);
 
 	
 	System.out.println (A);
 	A.scaleRow (1, scalar.valueOf(5.0));
+	B.row (1).scale (scalar.valueOf(5.0));
+	Assert.equal (A, B);
+    
 	System.out.println (A);
 	A.addMultipleOfRowToRow (scalar.valueOf(-5.0), 0, 2);
+	B.row(2).move (B.getRow(0).multiply (scalar.valueOf(-5.0)));
+	Assert.equal (A, B);
+	
 	System.out.println (A);
 
 	System.out.println (A.transpose());

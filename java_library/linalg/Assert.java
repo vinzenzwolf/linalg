@@ -8,6 +8,13 @@ public class Assert
 	   throw new RuntimeException
 	       ("\n" + s + " < 0");
     }
+
+    static void lessThan (int s, int upper)
+    {
+	if (s >= upper)
+	   throw new RuntimeException
+	       ("\n" + s + " >= " + upper);
+    }
     
     static void equal (int s1, int s2)
     {

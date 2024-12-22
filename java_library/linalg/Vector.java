@@ -5,11 +5,11 @@ public abstract class Vector<F extends Scalar<F>>
     extends Sequence<F> implements AbstractVector<Vector<F>,F>
 {   
     // v + w (vector addition)
-    @Override // from Vector
+    @Override // from AbstractVector
     public Vector<F> add (Vector<F> w) 
     {
 	Vector<F> v = this;
-	Assert.equal (v.size, w.size);
+	Arguments.assertEqual (v.size, w.size);
 	Vector<F> sum = makeVector (size);
 	forEach (i -> sum.set (i, v.get(i).add (w.get(i))));
 	return sum;
@@ -19,11 +19,12 @@ public abstract class Vector<F extends Scalar<F>>
     public Vector<F> subtract (Vector<F> w)
     {
 	Vector<F> v = this;
+	Arguments.assertEqual (v.size, w.size);
 	return v.add (w.negate());
     }
 	    
     // lambda * v (scalar multiplication)
-    @Override // from Vector
+    @Override // from AbstractVector
     public Vector<F> multiply (F lambda)
     {
 	Vector<F> v = this;

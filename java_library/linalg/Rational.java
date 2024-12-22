@@ -69,6 +69,12 @@ public final class Rational implements Scalar<Rational>
 	return new Rational (x);
     }
 
+    @Override // from Scalar
+    public double doubleValue ()
+    {
+	return n.doubleValue() / d.doubleValue();
+    }
+
     private void normalize ()
     {
 	if (d.compareTo (BigInteger.ZERO) < 0) {
@@ -104,18 +110,20 @@ public final class Rational implements Scalar<Rational>
 	boolean negative = (x < 0.0);
 	double m = negative ? -x : x;
 	int e = 0;
-	while (m < l) {
-	    m *= p; e -= 10;
+	while (m < l) {   // < 2^53 ?
+	    m *= p; e -= 10; // m *= 2^10
 	}
-	while (m >= u) {
-	    m /= p; e += 10;
+	while (m >= u) {  // >= 2^63 ?
+	    m /= p; e += 10; // m /= 2^10
 	}
 	assert m == (long)m;
 	n = BigInteger.valueOf ((long)m);
 	if (e < 0) {
+	    // denominator is 2^(-e)
 	    d = BigInteger.ONE.shiftLeft (-e);
 	    normalize();
 	} else {
+	    // multiply numerator by 2^e
 	    n = n.shiftLeft (e);
 	    d = BigInteger.ONE;
 	}

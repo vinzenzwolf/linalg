@@ -1,17 +1,31 @@
 package linalg;
     
-// By implementing Scalar<F>, F becomes an algebraic field whose 
-// elements can be constructed from double 
+// By implementing Scalar<F>, F becomes an algebraic field
 public interface Scalar<F>
 {
     // f = this
-    F add (F g);            // f+g
-    F negate ();            // -f
-    F zero();               // 0
 
-    F multiply (F g);       // f*g
-    F invert();             // 1/f
-    F one();                // 1
+    // f+g
+    F add (F g);
 
-    F valueOf (double d);    // d
+    // -f
+    F negate ();
+
+    // 0
+    F zero();              
+
+    // f*g
+    F multiply (F g);
+
+     // 1/f
+    F invert();
+
+    // 1
+    F one();               
+
+    // d
+    F valueOf (double d);
+
+    // f
+    double doubleValue();   
 }

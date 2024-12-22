@@ -62,6 +62,12 @@ public class Real implements Scalar<Real>
 	return new Real (x);
     }
 
+    @Override // from Scalar
+    public double doubleValue ()
+    {
+	return d;
+    }
+
     Real (double x)
     {
 	d = x;
