@@ -2,25 +2,35 @@ package linalg;
 
 public class Arguments
 {
-    static void assertNonnegative (int s)
+    // c
+    static void assertPrecondition (boolean c)
     {
-	if (s < 0)
-	   throw new IndexOutOfBoundsException
-	       ("\n" + s + " < 0");
+	if (!c)
+	    throw new IllegalArgumentException
+	       ("\n"+ "precondition violation");
     }
 
-    // 0 <= s < upper 
-    static void assertRange (int s, int upper)
+    // i>=0
+    static void assertNonnegative (int i)
     {
-	if (s < 0 || s >= upper)
-	     throw new IndexOutOfBoundsException
-		 ("\n" + s + " < 0  or " + s + " >= " + upper);
+	if (i < 0)
+	    throw new IndexOutOfBoundsException
+	       ("\n" + i + " < 0");
     }
-    
-    static void assertEqual (int s1, int s2)
+
+    // 0<=i<upper 
+    static void assertRange (int i, int bound)
     {
-	if (s1 != s2)
+	if (i < 0 || i >= bound)
+	    throw new IndexOutOfBoundsException
+		 ("\n" + i + " < 0  or " + i + " >= " + bound);
+    }
+
+    // i==j
+    static void assertEqual (int i, int j)
+    {
+	if (i != j)
 	    throw new IllegalArgumentException
-		("\n" + s1 + " != " + s2);
+		("\n" + i + " != " + j);
     }
 }
