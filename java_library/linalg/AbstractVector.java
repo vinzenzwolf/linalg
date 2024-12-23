@@ -1,7 +1,7 @@
 package linalg;
 
 // By implementing AbstractVector<V,F>, V becomes an F-vector space
-public interface AbstractVector<V extends AbstractVector<V,F>, F extends Scalar<F>>
+public interface AbstractVector<V, F extends Scalar<F>>
 {
     // some element of F
     F getScalar();           
@@ -21,9 +21,9 @@ public interface AbstractVector<V extends AbstractVector<V,F>, F extends Scalar<
     }
 
     // v - w
-    default V minus (V w)
+    default V minus (AbstractVector<V,F> w)
     {
-	// v-w = v+(-w)x
+	// v-w = v+(-w)
 	return plus (w.negative());
     }
 

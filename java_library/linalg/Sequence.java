@@ -1,37 +1,41 @@
 package linalg;
 
 public abstract class Sequence<F extends Scalar<F>>
-    implements List<F>
+    implements Operable<Sequence<F>, F>, List<F>
 {
     // number of entries
     final int size;
    
     @Override // from List
     public int size() {return size;}
-    
-    // v = v + w 
-    public void add (Sequence<F> w) {
-	Sequence<F> v = this;
-	Arguments.assertEqual (v.size, w.size);
-	forEach (i -> v.set(i, v.get(i).plus (w.get(i))));
-    }
 
     // v = this
+    
+    // v = v + lambda w
+    @Override // from Operable 
+    public void add (F lambda, Sequence<F> w) {
+	Sequence<F> v = this;
+	Arguments.assertEqual (v.size, w.size);
+	forEach (i -> v.set(i, v.get(i).plus (w.get(i).times (lambda))));
+    }
 
     // v = v * lambda
+    @Override // from Operable 
     public void multiply (F lambda) {
 	Sequence<F> v = this;
 	forEach (i -> v.set(i, v.get(i).times (lambda)));
     }
 
-    public void multiply (double lambda) {
-	multiply (getScalar().valueOf(lambda));
+    // v <-> w
+    @Override // from Operable 
+    public void exchange (Sequence<F> w) {
+	Sequence<F> v = this;
+	forEach (i -> {F f = v.get (i); v.set (i, w.get (i)); w.set (i, f);});
     }
 
     // equals
     @Override // from Object
-    public boolean equals (Object other)
-    {
+    public boolean equals (Object other) {
 	if (!(other instanceof Sequence<?>)) return false;
 	Sequence<F> v = this;
 	Sequence<?> w = (Sequence<?>)other;
@@ -41,8 +45,7 @@ public abstract class Sequence<F extends Scalar<F>>
     }
 
     // v * w
-    public F scalarProduct (Sequence<F> w)
-    {
+    public F scalarProduct (Sequence<F> w) {
 	Sequence<F> v = this;
 	Arguments.assertEqual (v.size, w.size);
 	F product = getScalar().zero();
@@ -51,15 +54,7 @@ public abstract class Sequence<F extends Scalar<F>>
 	return product;
     }
 
-    // exchange v and w
-    public void exchange (Sequence<F> w)
-    {
-	Sequence<F> v = this;
-	forEach (i -> {F f = v.get (i); v.set (i, w.get (i)); w.set (i, f);});
-    }
-
-    Sequence (int s)
-    {
+    Sequence (int s) {
 	size = s;
     }
 }

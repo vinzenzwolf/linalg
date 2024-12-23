@@ -27,5 +27,17 @@ public interface Scalar<F>
     F valueOf (double d);
 
     // f
-    double doubleValue();   
+    double doubleValue();
+
+    // f-g
+    default F minus (Scalar<F> g)
+    {
+	return plus (g.negative());
+    }
+
+    // f/g
+    default F over (Scalar<F> g)
+    {
+	return times (g.inverse());
+    }
 }

@@ -2,7 +2,8 @@ package linalg;
 
 public interface List<F extends Scalar<F>>
 {
-    F getScalar();            // some element of F
+    // some element of F
+    F getScalar();            
     
     int size ();
     
