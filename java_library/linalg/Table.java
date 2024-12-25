@@ -31,6 +31,55 @@ public interface Table<F extends Scalar<F>>
 		action.accept (i, j);
     }
 
+    // action on entry i,j
+    public interface BiFunction {
+	boolean check (int i, int j);
+    }
+
+    // check condition for all entries
+    default boolean checkEach (BiFunction condition)
+    {
+	for (int i=0; i<height(); i++)
+	    for (int j=0; j<width(); j++)
+		if (!condition.check (i, j))
+		    return false;
+	return true;
+    }
+
+    // perform action for all entries i<j
+    default void forEachUpper (BiConsumer action)
+    {
+	for (int i=0; i<height(); i++)
+	    for (int j=i+1; j<width(); j++)
+		action.accept (i, j);
+    }
+
+    default boolean checkEachUpper (BiFunction condition)
+    {
+	for (int i=0; i<height(); i++)
+	    for (int j=i+1; j<width(); j++)
+		if (!condition.check (i, j))
+		    return false;
+	return true;
+    }
+
+    // perform action for all entries i>j
+    default void forEachLower (BiConsumer action)
+    {
+	for (int i=0; i<height(); i++)
+	    for (int j=0; j<i; j++)
+		action.accept (i, j);
+    }
+
+    default boolean checkEachLower (BiFunction condition)
+    {
+	for (int i=0; i<height(); i++)
+	    for (int j=0; j<i; j++)
+		if (!condition.check (i, j))
+		    return false;
+	return true;
+    }
+
     // action on row i or column j
     public interface Consumer {
 	void accept (int k);

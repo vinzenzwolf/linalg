@@ -1,7 +1,7 @@
 package linalg;
     
 // By implementing Scalar<F>, F becomes an algebraic field
-public interface Scalar<F>
+public interface Scalar<F extends Scalar<F>>
 {
     // f = this
 
@@ -29,15 +29,28 @@ public interface Scalar<F>
     // f
     double doubleValue();
 
+    // f==g?
+    boolean isEqualTo (F g);
+
     // f-g
-    default F minus (Scalar<F> g)
+    default F minus (F g)
     {
 	return plus (g.negative());
     }
 
     // f/g
-    default F over (Scalar<F> g)
+    default F over (F g)
     {
 	return times (g.inverse());
+    }
+
+    // f==0?
+    default boolean isZero() {
+	return isEqualTo (zero());
+    }
+
+    // f==0?
+    default boolean isOne() {
+	return isEqualTo (one());
     }
 }

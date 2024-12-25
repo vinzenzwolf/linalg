@@ -18,7 +18,7 @@ public abstract class Matrix<F extends Scalar<F>>
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.height, B.height);
 	Arguments.assertEqual (A.width, B.width);
-	Matrix<F> AplusB = makeMatrix (A.height, A.width);
+	Matrix<F> AplusB = makeMatrix ();
 	forEach ((i,j) -> AplusB.set (i, j, A.get(i,j).plus (B.get(i,j))));
 	return AplusB;
     }
@@ -28,7 +28,7 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> times (F lambda)
     {
 	Matrix<F> A = this;
-	Matrix<F> lambdaA = makeMatrix (A.height, A.width);
+	Matrix<F> lambdaA = makeMatrix ();
 	forEach ((i,j) -> lambdaA.set (i, j, A.get(i,j).times (lambda)));
 	return lambdaA;	
     }
@@ -92,7 +92,7 @@ public abstract class Matrix<F extends Scalar<F>>
     // I
     public Matrix<F> identity ()
     {
-	Matrix<F> I = makeMatrix (height, width);
+	Matrix<F> I = makeMatrix ();
 	forEach ((i,j) -> I.set (i, j,  i == j ?
 				 getScalar().one() : getScalar().zero()));
 	return I;
@@ -103,6 +103,24 @@ public abstract class Matrix<F extends Scalar<F>>
 	return height == width;
     }
 
+    public boolean isUpperTriangular ()
+    {
+	Arguments.assertPrecondition (isSquare());
+	return checkEach ((i,j) -> IF (j<i).THEN (get(i,j).isZero()));	      
+    }
+
+    public boolean isLowerTriangular ()
+    {
+	Arguments.assertPrecondition (isSquare());
+	return checkEach ((i,j) -> IF (j>i).THEN (get(i,j).isZero()));
+    }
+
+    public boolean isDiagonal ()
+    {
+	Arguments.assertPrecondition (isSquare());
+	return checkEach ((i,j) -> IF (j!=i).THEN (get(i,j).isZero()));
+    }
+    
     // A^T
     public  Matrix<F> transpose ()
     {
@@ -112,11 +130,20 @@ public abstract class Matrix<F extends Scalar<F>>
 	return AT;
     }
 
+    // A^{-1}
+    public Matrix<F> inverse()
+    {
+	// A, I
+	GaussElimination<F> g = new GaussElimination<F> (this, identity());
+	// solve AX = I
+	return g.solution(); 
+    }
+
     // row operations (sublcasses may provide more efficient implementations)
 
     // exchange rows i1 and i2 
     public void exchangeRows (int i1, int i2) {
-	forEachColumn (j -> {F f = get (i1, j); set (i1, j, get(i2,j)); set (i2, j, f);});
+	row(i1).exchange (row(i2));
     }
     
     // scale row i by lambda
@@ -129,8 +156,11 @@ public abstract class Matrix<F extends Scalar<F>>
 	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
     }
 
-    // matrix factory
-    abstract Matrix<F> makeMatrix (int h, int w);               
+    // matrix factories
+    abstract Matrix<F> makeMatrix (int h, int w);
+    Matrix<F> makeMatrix () {
+	return makeMatrix (height, width);
+    }
 
     // vector factory
     abstract Vector<F> makeVector (int s);

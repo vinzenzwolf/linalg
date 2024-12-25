@@ -1,33 +1,45 @@
 package linalg;
 
-public interface List<F extends Scalar<F>>
+public interface List<F>
 {
-    // some element of F
-    F getScalar();            
-    
-    int size ();
-    
-    // get entry at index i=0..size()-1
-    F get (int i);
-
-    // set entry at index i to f
-    void set (int i, F f);
-
-    default void set (int i, double d)
-    {
-	set (i, getScalar().valueOf (d));
-    }
+    int size();
     
     // action on entry i
-    public interface Consumer {
-	void accept (int i);
+    interface Action {
+	void perform (int i);
     }
 
     // perform action for all entries
-    default void forEach (Consumer action)
-    {
-	for (int i=0; i<size(); i++)
-	    action.accept (i);
+    default void forEach (Action action) {
+	for (int i=0; i<size(); ++i)
+	    action.perform (i);
+    }
+
+    // condition on entry i
+    interface Condition {
+	boolean check (int i);
+    }
+
+    // check condition for all entries
+    default boolean checkEach (Condition condition) {
+	for (int i=0; i<size(); ++i)
+	    if (!condition.check (i)) return false;
+	return true;
+    }
+
+    // boolean expressions of the form IF(a).THEN(b) (a implies b)
+    class Implication {
+	private boolean premise;
+	Implication (boolean p) {
+	    premise = p;
+	}
+	boolean THEN (boolean conclusion) {
+	    return !premise | conclusion;
+	}
+    }
+
+    default Implication IF (boolean premise) {
+	return new Implication (premise);
     }
 
 }

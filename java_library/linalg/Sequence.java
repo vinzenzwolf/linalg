@@ -5,9 +5,15 @@ public abstract class Sequence<F extends Scalar<F>>
 {
     // number of entries
     final int size;
-   
+
     @Override // from List
     public int size() {return size;}
+
+    // get entry at index i=0..size-1
+    abstract public F get (int i);
+
+    // set entry at index i to f
+    abstract void set (int i, F f);
 
     // v = this
     
@@ -33,28 +39,34 @@ public abstract class Sequence<F extends Scalar<F>>
 	forEach (i -> {F f = v.get (i); v.set (i, w.get (i)); w.set (i, f);});
     }
 
-    // equals
+    // v == w?
     @Override // from Object
-    public boolean equals (Object other) {
-	if (!(other instanceof Sequence<?>)) return false;
+    public boolean isEqualTo (Sequence<F> w) {
 	Sequence<F> v = this;
-	Sequence<?> w = (Sequence<?>)other;
-	for (int i=0; i<size; ++i)
-	    if (!v.get(i).equals (w.get(i))) return false;
-	return true;
+	return checkEach (i -> v.get(i).isEqualTo (w.get(i)));
     }
 
     // v * w
+    // public F scalarProduct (Sequence<F> w) {
+    // 	Sequence<F> v = this;
+    // 	Arguments.assertEqual (v.size, w.size);
+    // 	F product = getScalar().zero();
+    // 	for (int i=0; i<size; ++i) 
+    // 	    product = product.plus (v.get(i).times (w.get(i)));
+    // 	return product;
+    // }
+
+    // v * w
     public F scalarProduct (Sequence<F> w) {
-	Sequence<F> v = this;
-	Arguments.assertEqual (v.size, w.size);
-	F product = getScalar().zero();
-	for (int i=0; i<size; ++i) 
-	    product = product.plus (v.get(i).times (w.get(i)));
-	return product;
+    	Sequence<F> v = this;
+    	Arguments.assertEqual (v.size, w.size);
+	Collector<F> vw = new Collector<F>
+	    (getScalar().zero(), ( (sum, next) -> sum.plus (next)));
+    	forEach (i -> vw.accumulate (v.get(i).times (w.get(i))));
+    	return vw.finish();
     }
 
     Sequence (int s) {
 	size = s;
-    }
+    }  
 }

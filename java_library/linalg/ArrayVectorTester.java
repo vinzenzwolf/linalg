@@ -18,19 +18,19 @@ public class ArrayVectorTester<F extends Scalar<F>>
 	F half =  scalar.valueOf (0.5);
 	F vw =    scalar.valueOf (32.0);
 	
-	Assert.equal (sumvw, v.plus (w));
-	Assert.equal (diff, v.minus (w));
+	assert sumvw.isEqualTo (v.plus (w));
+	assert diff.isEqualTo (v.minus (w));
 	w2 = w2.negative();
 	System.out.println (w2); 
 	System.out.println (w.negative());
 	System.out.println (v.minus(w));
-	Assert.equal (halfv, v.times (half));
-	Assert.equal (twov, v.over (half));
-	Assert.equal (negw, w.negative());
-	Assert.equal (o, v.zero());
-	Assert.equal (vw, v.scalarProduct(w));
-	Assert.notEqual (sumvw, v);
-	Assert.equal (v.size(), 3);
+	assert halfv.isEqualTo (v.times (half));
+	assert twov.isEqualTo (v.over (half));
+	assert negw.isEqualTo (w.negative());
+	assert o.isEqualTo (v.zero());
+	assert vw.isEqualTo (v.scalarProduct(w));
+	assert !(sumvw.isEqualTo (v));
+	assert v.size() == 3;
 
 	System.out.println (v.plus(w).plus(o));
 	System.out.println (v.plus(w));

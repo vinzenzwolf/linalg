@@ -49,11 +49,10 @@ public class Real implements Scalar<Real>
 	return String.valueOf (d);
     }
 
-    @Override // from Object
-    public boolean equals (Object other)
+    @Override // from Scalar
+    public boolean isEqualTo (Real r)
     {
-	if (!(other instanceof Real)) return false;
-	return d == ((Real)other).d;
+	return d == r.d;
     }
     
     @Override // from Scalar

@@ -58,11 +58,9 @@ public final class Rational implements Scalar<Rational>
 	}
     }
 
-    @Override // from Object
-    public boolean equals (Object other)
+    @Override // from Scalat
+    public boolean isEqualTo (Rational r)
     {
-	if (!(other instanceof Rational)) return false;
-	Rational r = (Rational)other;
 	return n.equals (r.n) && d.equals (r.d);
     }
   
@@ -91,7 +89,7 @@ public final class Rational implements Scalar<Rational>
 
     Rational (BigInteger _n, BigInteger _d)
     {
-	Assert.notEqual (_d, BigInteger.ZERO);
+	Arguments.assertPrecondition (!_d.equals(BigInteger.ZERO));
 	n = _n;
 	d = _d;
 	normalize();

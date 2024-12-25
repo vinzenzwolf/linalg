@@ -18,6 +18,9 @@ public interface Operable<V, F extends Scalar<F>>
     // v<->w
     void exchange (V w);
 
+    // v==w?
+    boolean isEqualTo (V w);
+
     // v=v+lambda*w
     default void add (double lambda, V w) {
 	add (getScalar().valueOf(lambda), w);
@@ -56,5 +59,16 @@ public interface Operable<V, F extends Scalar<F>>
     // v=v/lambda
     default void divide (double lambda) {
 	divide (getScalar().valueOf(lambda));
+    }
+
+    // v=0
+    default void setZero() {
+	// 0*v == 0
+	multiply (getScalar().zero());
+    }
+    
+    // v=w
+    default void set (V w) {
+	setZero(); add (w);
     }
 }
