@@ -50,7 +50,17 @@ abstract class Sequence<F extends Scalar<F>>
 	Combiner<F> plus = (c,n) -> c.plus (n);
 	// starting from 0 (ZERO), sum up (plus) all terms v_i*w_i
 	return collectForEach (i -> v.get(i).times (w.get(i)), ZERO, plus);	      
-    }  
+    }
+
+    @Override // from Object
+    public String toString () {
+	Sequence<F> v = this;
+	Combiner<String> append = (c,n) -> c + n + " ";
+	// can we do commas, but omit the one after the last term?
+	// put combiner and similar helpers in separate classes in order
+	// to avoid repetition?
+	return collectForEach (i -> v.get(i).toString(), "( ", append) + ")";
+    }
 
     // constructor
     Sequence (F scalar, int _size) {
