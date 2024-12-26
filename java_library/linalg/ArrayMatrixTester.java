@@ -21,24 +21,6 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 
 	System.out.println (A);
 
-	A.exchangeRows (1,2);
-	assert !A.isEqualTo (B);
-	B.row(1).exchange (B.row (2));
-	assert A.isEqualTo (B);
-
-	
-	System.out.println (A);
-	A.scaleRow (1, scalar.valueOf(5.0));
-	B.row (1).multiply (5.0);
-	assert A.isEqualTo (B);
-    
-	System.out.println (A);
-	A.addMultipleOfRowToRow (scalar.valueOf(-5.0), 0, 2);
-	B.row(2).add (B.getRow(0).times (scalar.valueOf(-5.0)));
-	assert A.isEqualTo (B);
-	
-	System.out.println (A);
-
 	System.out.println (A.transpose());
 
 	Matrix<F> C = new ArrayMatrix<F> (scalar, 5, 5,
@@ -54,8 +36,8 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 	assert (C.inverse().inverse().isEqualTo (C));
     }
 
-    public ArrayMatrixTester (F f)
+    public ArrayMatrixTester (F _scalar)
     {
-	scalar = f;
+	scalar = _scalar;
     }
 }

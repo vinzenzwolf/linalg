@@ -2,19 +2,28 @@ package linalg;
 
 // Matrix in F^{m x n}
 public abstract class Matrix<F extends Scalar<F>>
-    extends Sequence<F> implements Table<F>, AbstractVector<Matrix<F>,F>
+    extends Sequence<F>
+    implements AbstractVector<Matrix<F>,F>,
+	       LinearTransformation<Matrix<F>,Vector<F>,F>
 {
+    @Override // from AbstractVector
+    public F getScalar () {return ZERO; }
+    
     final int height;
     final int width;
 
-    @Override // from Table
     public int height() {return height;}
     public int width() {return width;}
+
+    // get entry at indices i=0..height-1, j=0..width-1
+    abstract public F get (int i, int j);
+
+    // set entry at indices i,j
+    abstract void set (int i, int j, F f);
     
     // A + B
     @Override // from AbstractVector
-    public Matrix<F> plus (Matrix<F> B)
-    {
+    public Matrix<F> plus (Matrix<F> B) {
 	Matrix<F> A = this;
 	Arguments.assertEqual (A.height, B.height);
 	Arguments.assertEqual (A.width, B.width);
@@ -25,8 +34,7 @@ public abstract class Matrix<F extends Scalar<F>>
     
     // lambda * A
     @Override // from AbstractVector
-    public Matrix<F> times (F lambda)
-    {
+    public Matrix<F> times (F lambda) {
 	Matrix<F> A = this;
 	Matrix<F> lambdaA = makeMatrix ();
 	forEach ((i,j) -> lambdaA.set (i, j, A.get(i,j).times (lambda)));
@@ -34,54 +42,50 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // reference to row i
-    public Sequence<F> row (int i)
-    {
-	Matrix<F> A = this;
-	Arguments.assertRange (i, A.height);
-	return new MatrixRow<F> (A, i);
+    Sequence<F> row (int i) {
+	return new MatrixRow<F> (this, i);
     }
 
     // copy of row i
-    public Vector<F> getRow (int i)
-    {
+    public Vector<F> getRow (int i) {
 	Matrix<F> A = this;
 	Arguments.assertRange (i, A.height);
 	Vector<F> row = makeVector (A.width);
-	forEachColumn (j -> row.set (j, A.get (i, j)));
+	row.set (A.row(i));
 	return row;
     }
 
     // reference to column j
-    public Sequence<F> column (int j)
-    {
-	Matrix<F> A = this;
-	Arguments.assertRange (j, A.width);
-	return new MatrixColumn<F> (A, j);
+    Sequence<F> column (int j) {
+	return new MatrixColumn<F> (this, j);
     }
 
     // copy of column j
-    public Vector<F> getColumn (int j)
-    {
+    public Vector<F> getColumn (int j) {
 	Matrix<F> A = this;
 	Arguments.assertRange (j, A.width);
 	Vector<F> column = makeVector (A.height);
-	forEachRow (i -> column.set (i, A.get (i, j)));
+	column.set (A.column(j));
 	return column;
     }
     
     // Ax
-    public Vector<F> times (Vector<F> x)
-    {
+    public Vector<F> times (Vector<F> x) {
 	Matrix<F> A = this;
-	Arguments.assertEqual (A.width, x.size());
+	Arguments.assertEqual (A.width, x.size);
     	Vector<F> b = makeVector (A.height);
-    	forEachRow (i -> b.set (i, A.getRow (i).scalarProduct (x)));;
+    	b.forEach (i -> b.set (i, A.getRow (i).scalarProduct (x)));;
     	return b;
     }
 
+    @Override // from LinearTransformation
+    public Vector<F> transform (Vector<F> x) {
+	Matrix<F> A = this;
+	return A.times (x);
+    }
+
     // AB
-    public Matrix<F> times (Matrix<F> B)
-    {
+    public Matrix<F> times (Matrix<F> B) {
     	Matrix<F> A = this;
 	Arguments.assertEqual (A.width, B.height);
     	Matrix<F> C = makeMatrix (A.height, B.width);
@@ -89,41 +93,40 @@ public abstract class Matrix<F extends Scalar<F>>
     	return C;
     }
 
+    @Override // from LinearTransformation
+    public Matrix<F> compose (Matrix<F> B) {
+	Matrix<F> A = this;
+	return A.times (B);
+     }
+
     // I
-    public Matrix<F> identity ()
-    {
+    public Matrix<F> identity () {
 	Matrix<F> I = makeMatrix ();
-	forEach ((i,j) -> I.set (i, j,  i == j ?
-				 getScalar().one() : getScalar().zero()));
+	forEach ((i,j) -> I.set (i, j,  i == j ? ONE : ZERO));
 	return I;
     }
 
-    public boolean isSquare ()
-    {
+    public boolean isSquare () {
 	return height == width;
     }
 
-    public boolean isUpperTriangular ()
-    {
+    public boolean isUpperTriangular () {
 	Arguments.assertPrecondition (isSquare());
-	return checkEach ((i,j) -> IF (j<i).THEN (get(i,j).isZero()));	      
+	return holdsForEach ((i,j) -> IF (i>j).THEN (get(i,j).isZero()));	      
     }
 
-    public boolean isLowerTriangular ()
-    {
+    public boolean isLowerTriangular () {
 	Arguments.assertPrecondition (isSquare());
-	return checkEach ((i,j) -> IF (j>i).THEN (get(i,j).isZero()));
+	return holdsForEach ((i,j) -> IF (i<j).THEN (get(i,j).isZero()));
     }
 
-    public boolean isDiagonal ()
-    {
+    public boolean isDiagonal () {
 	Arguments.assertPrecondition (isSquare());
-	return checkEach ((i,j) -> IF (j!=i).THEN (get(i,j).isZero()));
+	return holdsForEach ((i,j) -> IF (i!=j).THEN (get(i,j).isZero()));
     }
     
     // A^T
-    public  Matrix<F> transpose ()
-    {
+    public  Matrix<F> transpose () {
 	Matrix<F> A = this;
 	Matrix<F> AT = makeMatrix (A.width, A.height);
 	AT.forEach ((i,j) -> AT.set (i, j, A.get (j, i)));
@@ -131,44 +134,87 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // A^{-1}
-    public Matrix<F> inverse()
-    {
-	// A, I
-	GaussElimination<F> g = new GaussElimination<F> (this, identity());
-	// solve AX = I
-	return g.solution(); 
+    public Matrix<F> inverse() {
+	return new GaussElimination<F> (this, identity()).solution();
     }
 
-    // row operations (sublcasses may provide more efficient implementations)
+    private Combiner<String> append; // current = current + next + "\n"
 
-    // exchange rows i1 and i2 
-    public void exchangeRows (int i1, int i2) {
-	row(i1).exchange (row(i2));
+    @Override // from Object
+    public String toString () {
+	Matrix<F> A = this;
+	return collectForEachRow (i -> A.getRow(i).toString(), "", append);
     }
     
-    // scale row i by lambda
-    public void scaleRow (int i, F lambda) {
-	forEachColumn (j -> set (i, j, get (i,j).times (lambda)));
-    }
-    
-    // add c*(row i1) to (row i2)  
-    public void addMultipleOfRowToRow (F lambda, int i1, int i2) {
-	forEachColumn (j -> set (i2, j, get (i2, j).plus (get (i1,j).times (lambda))));
-    }
-
     // matrix factories
-    abstract Matrix<F> makeMatrix (int h, int w);
+    abstract Matrix<F> makeMatrix (int _height, int _width);
+    
     Matrix<F> makeMatrix () {
 	return makeMatrix (height, width);
     }
 
     // vector factory
-    abstract Vector<F> makeVector (int s);
+    abstract Vector<F> makeVector (int _size);
 
     // constructor
-    Matrix (int h, int w) {
-	super (h * w);
-	height = h;
-	width = w;
+    Matrix (F scalar, int _height, int _width) {
+	super (scalar, _height * _width);
+	height = _height;
+	width = _width;
+	append = (t,n) -> t+n+"\n";
     }
+
+    // loops and lambdas
+    // -----------------
+    
+    // action on entry i,j
+    public interface BiConsumer {
+	void accept (int i, int j);
+    }
+
+    // perform action for all entries
+    void forEach (BiConsumer action)
+    {
+	for (int i=0; i<height; i++)
+	    for (int j=0; j<width; j++)
+		action.accept (i, j);
+    }
+
+    // action on entry i,j
+    public interface BooleanBiFunction {
+	boolean apply (int i, int j);
+    }
+
+    // check condition for all entries
+    boolean holdsForEach (BooleanBiFunction condition)
+    {
+	for (int i=0; i<height; i++)
+	    for (int j=0; j<width; j++)
+		if (!condition.apply (i, j))
+		    return false;
+	return true;
+    }
+
+    // perform action for all rows
+    void forEachRow (Consumer action)
+    {
+	for (int i=0; i<height; ++i)
+	    action.accept (i);
+    }
+
+    // perform action for all columns
+    void forEachColumn (Consumer action)
+    {
+	for (int j=0; j<width; ++j)
+	    action.accept (j);
+    }
+
+    // collect values from all rows
+    <T> T collectForEachRow (Function<T> values, T initial, Combiner<T> howTo) {
+	T current = initial;
+	for (int i=0; i<height; ++i)
+	    current = howTo.accumulate (current, values.apply(i));
+	return current;
+    }
+
 }

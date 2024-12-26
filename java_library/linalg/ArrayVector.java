@@ -4,9 +4,7 @@ import java.util.ArrayList;
 
 public class ArrayVector<F extends Scalar<F>>
     extends Vector<F>
-{
-    private final F scalar;
-    
+{   
     private final List<F> entries;
 
     @Override // from List
@@ -16,50 +14,31 @@ public class ArrayVector<F extends Scalar<F>>
     }
 
     @Override // from List
-    public void set (int i, F f)
+    void set (int i, F f)
     {
        entries.set (i, f);
     }
 
     @Override // from Vector
-    public ArrayVector<F> makeVector (int s)
+    ArrayVector<F> makeVector (int _size)
     {
-	return new ArrayVector<F> (scalar, s);
+	return new ArrayVector<F> (ZERO, _size);
     }
 
-    @Override // from Scalable
-    public F getScalar ()
+    // zero vector in R^m 
+    public ArrayVector (F scalar, int _size)
     {
-	return scalar;
-    }
-
-    @Override // from Object
-    public String toString ()
-    {
-	ArrayVector<F> v = this;
-	String s = "| ";
-	for (int i=0; i<size(); ++i)
-	    s = s + v.get(i).toString() + " ";
-	return s + "|";
-    }
-
-
-    // vector in R^m with all entries equal to s
-    public ArrayVector (F f, int s)
-    {
-	super (s);
-	scalar = f;
+	super (scalar, _size);
 	entries = new ArrayList<F> (size);
 	for (int i=0; i<size; ++i)
-	    entries.add (scalar);
+	    entries.add (ZERO);
     }
 
-      // vector from double coordinates
-    public ArrayVector (F f, int s, double... values)
+    // vector from double coordinates
+    public ArrayVector (F scalar, int _size, double... values)
     {
-	super (s);
+	super (scalar, _size);
 	Arguments.assertNonnegative (size);
-	scalar = f;
 	entries = new ArrayList<F> (size);
 	Arguments.assertEqual (size, values.length);
 	for (int i=0; i<size; ++i)

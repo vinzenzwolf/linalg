@@ -2,31 +2,25 @@ package linalg;
 
 public class MatrixColumn<F extends Scalar<F>> extends Sequence<F>
 {
-    private Matrix<F> M;
-    private int column;
-    
-    @Override
-    public F getScalar ()
-    {
-	return M.getScalar();
-    }
+    private Matrix<F> A;
+    private int j;
 
-    @Override // from List
+    @Override // from Sequence
     public F get (int i)
     {
-	return M.get (i, column);
+	return A.get (i, j);
     }
 
-    @Override // from List
+    @Override // from Sequence
     public void set (int i, F f)
     {
-	M.set (i, column, f);
+	A.set (i, j, f);
     }
 
-    MatrixColumn (Matrix<F> A, int j)
+    MatrixColumn (Matrix<F> _A, int _j)
     {
-	super (A.width);
-	M = A;
-	column = j;
+	super (_A.ZERO, _A.height);
+	A = _A;
+	j = _j;
     }
 }

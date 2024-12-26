@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
-{
-    private final F scalar;
-    
+{   
     // row major matrix
     private final List<ArrayVector<F>> rows;
 
@@ -35,65 +33,38 @@ public class ArrayMatrix<F extends Scalar<F>> extends Matrix<F>
 	rows.get(i/width).set(i%width, f);
     }
 
-     // row operations
-
-    // exchange rows j and k
-    // @Override // from Matrix
-    // void exchangeRows (int j, int k)
-    // {
-    // 	Collections.swap (rows, j, k);
-    // }
-
-    @Override // from Vector
-    public F getScalar ()
+    // zero matrix in R^{m x n}
+    public ArrayMatrix (F scalar, int _height, int _width)
     {
-	return scalar;
-    }
-
-    // matrix in R^{m x n} with all entries equal to s
-    public ArrayMatrix (F f, int h, int w)
-    {
-	super (h, w);
-	scalar = f;
+	super (scalar, _height, _width);
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
-	    rows.add (new ArrayVector<F> (scalar, width));
+	    rows.add (new ArrayVector<F> (ZERO, width));
     }
 
     // matrix from double coordinates
-    public ArrayMatrix (F f, int h, int w, double... values)
+    public ArrayMatrix (F scalar, int _height, int _width, double... values)
     {
-	super (h, w);
+	super (scalar, _height, _width);
 	Arguments.assertNonnegative (height);
 	Arguments.assertNonnegative (width);
-	scalar = f;
 	Arguments.assertEqual (height*width, values.length);
 	rows = new ArrayList<ArrayVector<F>> (height);
 	for (int i=0; i<height; ++i)
-	    rows.add (new ArrayVector<F> (scalar, width));
+	    rows.add (new ArrayVector<F> (ZERO, width));
 	
 	forEach ((i,j) -> set (i, j, scalar.valueOf (values[i*width+j])));
     }
-
-    @Override // from Object
-    public String toString ()
-    {
-	ArrayMatrix<F> A = this;
-        Collector<String> string = new Collector<String> ("", (c,n) -> c+n+"\n"); 
-	forEachRow (i -> string.accumulate (rows.get(i).toString()) );
-	return string.finish();
-    }
-
     
     @Override // from Matrix
-    public ArrayVector<F> makeVector (int s)
+    public ArrayVector<F> makeVector (int _size)
     {
-	return new ArrayVector<F> (scalar, s);
+	return new ArrayVector<F> (ZERO, _size);
     }
 
     @Override // from Matrix
-    public ArrayMatrix<F> makeMatrix (int h, int w)
+    public ArrayMatrix<F> makeMatrix (int _height, int _width)
     {
-	return new ArrayMatrix<F> (scalar, h, w);
+	return new ArrayMatrix<F> (ZERO, _height, _width);
     }
 }

@@ -2,8 +2,14 @@ package linalg;
 
 // Coordinate vector in F^m
 public abstract class Vector<F extends Scalar<F>>
-    extends Sequence<F> implements AbstractVector<Vector<F>,F>
-{   
+    extends Sequence<F>
+    implements AbstractVector<Vector<F>,F>
+{
+    @Override // from AbstractVector
+    public F getScalar () {return ZERO;}
+    
+    public int size() {return size;}
+    
     // v + w (vector addition)
     @Override // from AbstractVector
     public Vector<F> plus (Vector<F> w) 
@@ -25,12 +31,21 @@ public abstract class Vector<F extends Scalar<F>>
 	return lambdav;
     }
 
+    private Combiner<String> append; // total = total + next + " "
+
+    @Override // from Object
+    public String toString () {
+	Vector<F> v = this;
+	return collectForEach (i -> v.get(i).toString(), "| ", append) + "|";
+    }
+
     // vector factory
-    abstract Vector<F> makeVector (int s);
+    abstract Vector<F> makeVector (int _size);
 
     // constructor
-    Vector (int m)
+    Vector (F scalar, int _size)
     {
-	super (m);
+	super (scalar, _size);
+	append = (t,n) -> t + n + " ";
     }
 }
