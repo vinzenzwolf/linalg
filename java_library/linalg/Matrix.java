@@ -68,6 +68,14 @@ public abstract class Matrix<F extends Scalar<F>>
 	column.set (A.column(j));
 	return column;
     }
+
+    // flattening (by Sequence's get) 
+    public Vector<F> flattening () {
+	Matrix<F> A = this;
+	Vector<F> a = makeVector (height*width);
+	forEach (i -> a.set (i, A.get (i)));
+	return a;
+    }
     
     // Ax
     public Vector<F> times (Vector<F> x) {
@@ -133,13 +141,16 @@ public abstract class Matrix<F extends Scalar<F>>
 	return AT;
     }
 
-    // A^{-1} (returns null if A is not invertible)
+    // A^{-1} (null if A is not invertible)
     public Matrix<F> inverse() {
-	Matrix<F> A = this; 
-	return new GaussElimination<F> (A, identity()).solution();
+	Matrix<F> A = this;
+	GaussElimination<F> g = new GaussElimination<F> (A, identity());
+	if (g.success) 
+	    return g.solution(); // AX = I
+	return null;
     }
 
-    // LU decomposition (returns null if Gauss fails or needs row exchanges)
+    // LU decomposition (null if A has no LU decomposition)
     public LUDecomposition<F> LU() {
 	Matrix<F> A = this; 
 	GaussElimination<F> g = new GaussElimination<F> (A);
@@ -151,8 +162,9 @@ public abstract class Matrix<F extends Scalar<F>>
     @Override // from Object
     public String toString () {
 	Matrix<F> A = this;
-	Combiner<String> append = (c,n) -> c+n+"\n"; 
-	return collectForEachRow (i -> A.getRow(i).toString(), "", append);
+	Combiner<String> append = (c,n) -> c+n; 
+	return collectForEachRow
+	    (i -> (i>0 ? "\n":"") + A.getRow(i).toString(), "", append);
     }
     
     // matrix factories

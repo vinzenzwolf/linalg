@@ -55,11 +55,9 @@ abstract class Sequence<F extends Scalar<F>>
     @Override // from Object
     public String toString () {
 	Sequence<F> v = this;
-	Combiner<String> append = (c,n) -> c + n + " ";
-	// can we do commas, but omit the one after the last term?
-	// put combiner and similar helpers in separate classes in order
-	// to avoid repetition?
-	return collectForEach (i -> v.get(i).toString(), "( ", append) + ")";
+	Combiner<String> append = (c,n) -> c + n;
+	return collectForEach
+	    (i -> (i>0 ? ",":"") + v.get(i).toString(), "(", append) + ")";
     }
 
     // constructor

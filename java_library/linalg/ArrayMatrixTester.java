@@ -19,7 +19,10 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 	assert A.isEqualTo (B);
 	assert A.isEqualTo (A.copy());
 
+	System.out.println (A.flattening());
+
 	System.out.println (A);
+	System.out.println (A.row(1));
 
 	System.out.println (A.transpose());
 
