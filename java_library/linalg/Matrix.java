@@ -133,9 +133,19 @@ public abstract class Matrix<F extends Scalar<F>>
 	return AT;
     }
 
-    // A^{-1}
+    // A^{-1} (returns null if A is not invertible)
     public Matrix<F> inverse() {
-	return new GaussElimination<F> (this, identity()).solution();
+	Matrix<F> A = this; 
+	return new GaussElimination<F> (A, identity()).solution();
+    }
+
+    // LU decomposition (returns null if Gauss fails or needs row exchanges)
+    public LUDecomposition<F> LU() {
+	Matrix<F> A = this; 
+	GaussElimination<F> g = new GaussElimination<F> (A);
+	if (g.success && !g.rowsExchanged) 
+	    return new LUDecomposition<F> (A, g.L, g.U);
+	return null;
     }
 
     private Combiner<String> append; // current = current + next + "\n"
@@ -151,6 +161,14 @@ public abstract class Matrix<F extends Scalar<F>>
     
     Matrix<F> makeMatrix () {
 	return makeMatrix (height, width);
+    }
+
+    Matrix<F> makeZeroWidthMatrix () {
+	return makeMatrix (height, 0);
+    }
+
+     Matrix<F> makeZeroHeightMatrix () {
+	return makeMatrix (0, width);
     }
 
     // vector factory

@@ -34,6 +34,10 @@ public class ArrayMatrixTester<F extends Scalar<F>>
 	assert (D.times (C).isEqualTo (C.identity()));		
 	System.out.println (D);
 	assert (C.inverse().inverse().isEqualTo (C));
+
+	LUDecomposition<F> lu = D.LU();
+	System.out.println (lu.L());
+	System.out.println (lu.U());
     }
 
     public ArrayMatrixTester (F _scalar)

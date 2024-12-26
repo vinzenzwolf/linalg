@@ -1,18 +1,18 @@
 package linalg;
 
-public class GaussElimination<F extends Scalar<F>>
+class GaussElimination<F extends Scalar<F>>
 {
     // working matrices during elimination
-    private Matrix<F> A;
-    private Matrix<F> B;
+    Matrix<F> A;
+    Matrix<F> B;
 
     // elimination status
-    private boolean success;
-    private boolean rowsExchanged;
+    boolean success;
+    boolean rowsExchanged;
 
-    // LU decomposition (if success and no rows exchanged)
-    private Matrix<F> L;
-    private Matrix<F> U;
+    // LU decomposition (if success and !rowsExchanged)
+    Matrix<F> L;
+    Matrix<F> U;
   
     private boolean eliminate () {
 	int m = A.height;
@@ -43,7 +43,7 @@ public class GaussElimination<F extends Scalar<F>>
     }
 
     // back substitution
-    public Matrix<F> solution() {
+    Matrix<F> solution() {
 	if (!success) return null;
 	Matrix<F> X = B.makeMatrix();
 	int m = A.height();
@@ -57,14 +57,14 @@ public class GaussElimination<F extends Scalar<F>>
 	return X;
     }
 
-    public Matrix<F> U() {
+    Matrix<F> U() {
 	if (success) {
 	    assert U.isUpperTriangular();
 	    return U;
 	} else return null;
     }
 
-    public Matrix<F> L() {
+    Matrix<F> L() {
 	if (success && !rowsExchanged) {
 	    assert L.isLowerTriangular(); 
 	    return L;
@@ -80,7 +80,11 @@ public class GaussElimination<F extends Scalar<F>>
 	L = A.identity();
 	U = null;
 	rowsExchanged = false;
-	success = eliminate();
-	    
+	success = eliminate(); 
+    }
+
+    GaussElimination (Matrix<F> _A)
+    {
+	this (_A, _A.makeZeroWidthMatrix ());
     }
 }
