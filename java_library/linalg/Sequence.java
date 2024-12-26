@@ -45,6 +45,7 @@ abstract class Sequence<F extends Scalar<F>>
 
     // v*w
     private Combiner<F> plus; // current = current.plus(next)
+    
     public F scalarProduct (Sequence<F> w) {
     	Sequence<F> v = this;
     	Arguments.assertEqual (v.size, w.size);
@@ -55,7 +56,7 @@ abstract class Sequence<F extends Scalar<F>>
     Sequence (F scalar, int _size) {
 	super (scalar);
 	size = _size;
-	plus = (t,n) -> (t.plus (n));
+	plus = (c,n) -> (c.plus (n));
     }
 
     // loops and lambdas

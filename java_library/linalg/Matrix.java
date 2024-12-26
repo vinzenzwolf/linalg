@@ -97,14 +97,14 @@ public abstract class Matrix<F extends Scalar<F>>
     public Matrix<F> compose (Matrix<F> B) {
 	Matrix<F> A = this;
 	return A.times (B);
-     }
+    }
 
     // I
     public Matrix<F> identity () {
 	Matrix<F> I = makeMatrix ();
 	forEach ((i,j) -> I.set (i, j,  i == j ? ONE : ZERO));
 	return I;
-    }
+    }  
 
     public boolean isSquare () {
 	return height == width;
@@ -161,7 +161,7 @@ public abstract class Matrix<F extends Scalar<F>>
 	super (scalar, _height * _width);
 	height = _height;
 	width = _width;
-	append = (t,n) -> t+n+"\n";
+	append = (c,n) -> c+n+"\n";
     }
 
     // loops and lambdas

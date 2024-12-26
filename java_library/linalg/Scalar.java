@@ -49,7 +49,7 @@ public interface Scalar<F extends Scalar<F>>
 	return isEqualTo (zero());
     }
 
-    // f==0?
+    // f==1?
     default boolean isOne() {
 	return isEqualTo (one());
     }
