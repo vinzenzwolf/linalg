@@ -16,7 +16,7 @@ public class RationalGaussEliminationTester
 
 	GaussElimination<Rational> g = new GaussElimination<Rational> (A, b);
 	System.out.println(g.solution());
-	System.out.println(g.U());
-	System.out.println(g.L());
+	System.out.println(g.U);
+	System.out.println(g.L);
     }
 }

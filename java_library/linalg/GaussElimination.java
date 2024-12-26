@@ -10,7 +10,7 @@ class GaussElimination<F extends Scalar<F>>
     boolean success;
     boolean rowsExchanged;
 
-    // LU decomposition (if success and !rowsExchanged)
+    // A=LU (if success and !rowsExchanged)
     Matrix<F> L;
     Matrix<F> U;
   
@@ -57,24 +57,10 @@ class GaussElimination<F extends Scalar<F>>
 	return X;
     }
 
-    Matrix<F> U() {
-	if (success) {
-	    assert U.isUpperTriangular();
-	    return U;
-	} else return null;
-    }
-
-    Matrix<F> L() {
-	if (success && !rowsExchanged) {
-	    assert L.isLowerTriangular(); 
-	    return L;
-	} else return null;
-    }
-
     GaussElimination (Matrix<F> _A, Matrix<F> _B)
     {
-	Arguments.assertPrecondition (_A.isSquare());
-	Arguments.assertEqual (_A.height, _B.height);
+	assert _A.isSquare();
+	assert _A.height == _B.height;
 	A = _A.copy();
 	B = _B.copy();
 	L = A.identity();
@@ -85,6 +71,7 @@ class GaussElimination<F extends Scalar<F>>
 
     GaussElimination (Matrix<F> _A)
     {
-	this (_A, _A.makeZeroWidthMatrix ());
+	// eliminate with empty B of zero width
+	this (_A, _A.makeMatrix (_A.height, 0));
     }
 }

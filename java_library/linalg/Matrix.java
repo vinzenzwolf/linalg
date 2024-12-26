@@ -112,17 +112,17 @@ public abstract class Matrix<F extends Scalar<F>>
 
     public boolean isUpperTriangular () {
 	Arguments.assertPrecondition (isSquare());
-	return holdsForEach ((i,j) -> IF (i>j).THEN (get(i,j).isZero()));	      
+	return trueForEach ((i,j) -> IF (i>j).THEN (get(i,j).isZero()));	      
     }
 
     public boolean isLowerTriangular () {
 	Arguments.assertPrecondition (isSquare());
-	return holdsForEach ((i,j) -> IF (i<j).THEN (get(i,j).isZero()));
+	return trueForEach ((i,j) -> IF (i<j).THEN (get(i,j).isZero()));
     }
 
     public boolean isDiagonal () {
 	Arguments.assertPrecondition (isSquare());
-	return holdsForEach ((i,j) -> IF (i!=j).THEN (get(i,j).isZero()));
+	return trueForEach ((i,j) -> IF (i!=j).THEN (get(i,j).isZero()));
     }
     
     // A^T
@@ -147,12 +147,11 @@ public abstract class Matrix<F extends Scalar<F>>
 	    return new LUDecomposition<F> (A, g.L, g.U);
 	return null;
     }
-
-    private Combiner<String> append; // current = current + next + "\n"
-
+    
     @Override // from Object
     public String toString () {
 	Matrix<F> A = this;
+	Combiner<String> append = (c,n) -> c+n+"\n"; 
 	return collectForEachRow (i -> A.getRow(i).toString(), "", append);
     }
     
@@ -163,14 +162,6 @@ public abstract class Matrix<F extends Scalar<F>>
 	return makeMatrix (height, width);
     }
 
-    Matrix<F> makeZeroWidthMatrix () {
-	return makeMatrix (height, 0);
-    }
-
-     Matrix<F> makeZeroHeightMatrix () {
-	return makeMatrix (0, width);
-    }
-
     // vector factory
     abstract Vector<F> makeVector (int _size);
 
@@ -179,7 +170,6 @@ public abstract class Matrix<F extends Scalar<F>>
 	super (scalar, _height * _width);
 	height = _height;
 	width = _width;
-	append = (c,n) -> c+n+"\n";
     }
 
     // loops and lambdas
@@ -191,8 +181,7 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // perform action for all entries
-    void forEach (BiConsumer action)
-    {
+    void forEach (BiConsumer action) {
 	for (int i=0; i<height; i++)
 	    for (int j=0; j<width; j++)
 		action.accept (i, j);
@@ -204,8 +193,7 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // check condition for all entries
-    boolean holdsForEach (BooleanBiFunction condition)
-    {
+    boolean trueForEach (BooleanBiFunction condition) {
 	for (int i=0; i<height; i++)
 	    for (int j=0; j<width; j++)
 		if (!condition.apply (i, j))
@@ -214,15 +202,13 @@ public abstract class Matrix<F extends Scalar<F>>
     }
 
     // perform action for all rows
-    void forEachRow (Consumer action)
-    {
+    void forEachRow (Consumer action) {
 	for (int i=0; i<height; ++i)
 	    action.accept (i);
     }
 
     // perform action for all columns
-    void forEachColumn (Consumer action)
-    {
+    void forEachColumn (Consumer action) {
 	for (int j=0; j<width; ++j)
 	    action.accept (j);
     }

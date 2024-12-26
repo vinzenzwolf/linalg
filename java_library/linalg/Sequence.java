@@ -40,15 +40,15 @@ abstract class Sequence<F extends Scalar<F>>
     @Override // from Operable
     public boolean isEqualTo (Sequence<F> w) {
 	Sequence<F> v = this;
-	return holdsForEach (i -> v.get(i).isEqualTo (w.get(i)));
+	return trueForEach (i -> v.get(i).isEqualTo (w.get(i)));
     }
 
-    // v*w
-    private Combiner<F> plus; // current = current.plus(next)
-    
+    // v*w 
     public F scalarProduct (Sequence<F> w) {
     	Sequence<F> v = this;
     	Arguments.assertEqual (v.size, w.size);
+	Combiner<F> plus = (c,n) -> c.plus (n);
+	// starting from 0 (ZERO), sum up (plus) all terms v_i*w_i
 	return collectForEach (i -> v.get(i).times (w.get(i)), ZERO, plus);	      
     }  
 
@@ -56,7 +56,6 @@ abstract class Sequence<F extends Scalar<F>>
     Sequence (F scalar, int _size) {
 	super (scalar);
 	size = _size;
-	plus = (c,n) -> (c.plus (n));
     }
 
     // loops and lambdas
@@ -79,7 +78,7 @@ abstract class Sequence<F extends Scalar<F>>
     }
 
     // check condition for all entries
-    boolean holdsForEach (BooleanFunction condition) {
+    boolean trueForEach (BooleanFunction condition) {
 	for (int i=0; i<size; ++i)
 	    if (!condition.apply (i)) return false;
 	return true;
