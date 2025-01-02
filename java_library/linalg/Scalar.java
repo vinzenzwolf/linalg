@@ -29,9 +29,6 @@ public interface Scalar<F extends Scalar<F>>
     // f
     double doubleValue();
 
-    // f==g?
-    boolean isEqualTo (F g);
-
     // f-g
     default F minus (F g)
     {
@@ -39,18 +36,18 @@ public interface Scalar<F extends Scalar<F>>
     }
 
     // f/g
-    default F over (F g)
+    default F dividedBy (F g)
     {
 	return times (g.inverse());
     }
 
     // f==0?
     default boolean isZero() {
-	return isEqualTo (zero());
+	return equals (zero());
     }
 
     // f==1?
     default boolean isOne() {
-	return isEqualTo (one());
+	return equals (one());
     }
 }

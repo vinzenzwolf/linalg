@@ -4,7 +4,7 @@ public class RationalMatrixTester
 {
     public static void main(String[] args)
     {
-	ArrayMatrixTester<Rational> tester = new ArrayMatrixTester<Rational> (new Rational (0.0));
+	MatrixTester<Rational> tester = new MatrixTester<Rational> (new Rational (0.0));
 	tester.test();
     }
 }

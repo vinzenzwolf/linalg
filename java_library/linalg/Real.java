@@ -1,6 +1,6 @@
 package linalg;
 
-public class Real implements Scalar<Real>
+public final class Real implements Scalar<Real>
 {
     private final double d;
 
@@ -50,8 +50,10 @@ public class Real implements Scalar<Real>
     }
 
     @Override // from Scalar
-    public boolean isEqualTo (Real r)
+    public boolean equals (Object other)
     {
+	if (!(other instanceof Real)) return false;
+	Real r = (Real)other;
 	return d == r.d;
     }
     

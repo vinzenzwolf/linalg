@@ -1,65 +1,112 @@
 package linalg;
 
-// By implementing AbstractVector<V,F>, V becomes an F-vector space
-public interface AbstractVector
-    <V extends AbstractVector<V,F>,
-	       F extends Scalar<F>>
+// By extending AbstractVector<V,F>, V becomes an F-vector space;
+// only the immutable functionality will be public
+abstract class
+    AbstractVector <V extends AbstractVector<V,F>, F extends Scalar<F>>
 {
-    // some element of F
-    F getScalar();           
+    // some value of F
+    final F scalar;
     
-    // v = this
+    // v == this
 
-    // v + w
-    V plus (V w);
+    // these three methods must be implemented
 
-    // lambda * v
-    V times (F lambda);
+    // v = v + w (returns updated v)
+    abstract V add (V w);
 
-    // lambda * v
-    default V times (double lambda)
-    {
-	return times (getScalar().valueOf(lambda));
+    // v = lambda * v (returns updated v)
+    abstract V multiply (F lambda);
+
+    // return a copy of v
+    abstract V copy();
+
+    // all other methods can be built from those (subclasses 
+    // can override them if they have better implementations)
+
+    // v = -v (returns updated v)
+    V negate () {
+	// v == (-1)v
+	return multiply (scalar.one().negative());
     }
 
-    // v - w
-    default V minus (V w)
-    {
-	// v-w = v+(-w)
+    // v = 0 (returns updated v)
+    V setZero () {
+	// 0 == 0*v
+	return multiply (scalar.zero()); 
+    }
+
+    // the corresponding immutable methods
+    
+    // returns v + w
+    public V plus (V w) {
+	return copy().add(w);
+    }
+
+    // returns lambda * v
+    public V times (F lambda) {
+	return copy().multiply(lambda);
+    }
+
+    // returns lambda * v (with double)
+    public V times (double lambda) {
+	return copy().multiply(scalar.valueOf(lambda));
+    }
+
+    // returns -v
+    public V negative () {
+	return copy().negate();
+    }
+
+    // returns 0
+    public V zero () {
+	return copy().setZero();
+    }
+
+    // convenience methods
+
+    // v = v + lambda * w (returns updated v)
+    V add (F lambda, V w) {
+	return add (w.times(lambda));
+    }
+ 
+    // v = v - w (returns updated w)
+    V subtract (V w) {
+	// v-w == v+(-w)
+	return add (w.negative());
+    }
+
+    //  v = v - lambda * w (returns updated v)
+    V subtract (F lambda, V w) {
+	return subtract (w.times(lambda));
+    }
+   
+    // returns v - w
+    public V minus (V w) {
+	// v-w == v+(-w)
 	return plus (w.negative());
     }
 
-    // v / lambda
-    default V over (F lambda)
-    {
+    // v =  v / lambda (returns updated v)
+    V divide (F lambda) {
+	// v/lambda == (1/lambda)*v
+	return multiply (lambda.inverse());
+    }
+
+    // returns v / lambda
+    public V dividedBy (F lambda) {
 	// v/lambda = (1/lambda)*v
 	return times (lambda.inverse());
     }
 
-     // v / lambda
-    default V over (double lambda)
-    {
-	return over (getScalar().valueOf(lambda));
+    // returns v / lambda
+    public V dividedBy (double lambda) {
+	// v/lambda = (1/lambda)*v
+	return dividedBy (scalar.valueOf(lambda));
     }
 
-    // 0
-    default V zero ()        
-    {
-	// 0 = 0*v
-	return times (getScalar().zero());
-    }
-
-    // -v
-    default V negative ()    
-    {
-	// -v = (-1)*v
-	return times (getScalar().one().negative());
-    }
-
-    // v
-    default V copy()         
-    {
-	return times (getScalar().one());
+    AbstractVector (F scalar) {
+	this.scalar = scalar;
     }
 }
 

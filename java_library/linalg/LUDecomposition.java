@@ -9,12 +9,12 @@ public class LUDecomposition<F extends Scalar<F>>
     public Matrix<F> L() {return L;}
     public Matrix<F> U() {return U;}
 
-    LUDecomposition (Matrix<F> _A, Matrix<F> _L, Matrix<F> _U) {
-	A = _A;
-	L = _L;
-	U = _U;
+    LUDecomposition (Matrix<F> A, Matrix<F> L, Matrix<F> U) {
+	this.A = A;
+	this.L = L;
+	this.U = U;
 	assert (L.isLowerTriangular());
 	assert (U.isUpperTriangular());
-	assert (A.isEqualTo (L.times (U)));
+	assert (A.equals (L.times (U)));
     }
 }

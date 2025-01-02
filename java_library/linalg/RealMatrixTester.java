@@ -4,7 +4,7 @@ public class RealMatrixTester
 {
     public static void main(String[] args)
     {
-	ArrayMatrixTester<Real> tester = new ArrayMatrixTester<Real> (new Real (0.0));
+	MatrixTester<Real> tester = new MatrixTester<Real> (new Real (0.0));
 	tester.test();
     }
 }
