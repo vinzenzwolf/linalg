@@ -1,6 +1,6 @@
 package linalg;
 
-interface MatrixUtil<F> 
+interface TableUtil<F> 
 {
     // loops and lambdas
     // -----------------
@@ -30,7 +30,6 @@ interface MatrixUtil<F>
     	for (int i=0; i<height(); ++i)
     	    action.accept (i);
     }
-    
 
     // action on entry i,j
     public interface BooleanBiFunction {
@@ -45,22 +44,12 @@ interface MatrixUtil<F>
     		    return false;
     	return true;
     }
-
    
-    // // perform action for all columns
-    // void forEachColumn (Consumer action) {
-    // 	for (int j=0; j<width; ++j)
-    // 	    action.accept (j);
-    // }
-
-    // // collect values from all rows
-    // <T> T collectForEachRow (Function<T> values, T initial, Combiner<T> howTo) {
-    // 	T current = initial;
-    // 	for (int i=0; i<height; ++i)
-    // 	    current = howTo.accumulate (current, values.apply(i));
-    // 	return current;
-    // }
-
+    // perform action for all columns
+    default void forEachColumn (Consumer action) {
+    	for (int j=0; j<width(); ++j)
+    	    action.accept (j);
+    }
 
     // boolean expressions of the form IF(a).THEN(b) (a implies b)
     class Implication {

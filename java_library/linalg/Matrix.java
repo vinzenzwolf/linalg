@@ -1,38 +1,30 @@
 package linalg;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
-
 // Matrix in F^{m x n}
 public class
     Matrix<F extends Scalar<F>> extends AbstractVector<Matrix<F>, F>
-    implements MatrixUtil<F>
+    implements TableUtil<F>
 {
-    final int height;  
-    final int width;  
-    private final List<Vector<F>> rows;
+    private final Table<F> table;
    
     // number of rows
     public int height() {
-	assert height == rows.size();
-	return height;
+	return table.height();
     }
 
     // number of columns
     public int width() {
-	assert (height == 0 || width == rows.get(0).size());
-	return width;
+	return table.width();
     }
 
     // get entry at indices i=0..height-1, j=0..width-1
     public F get (int i, int j) {
-	return rows.get(i).get(j);
+	return table.get(i,j);
     }
 
     // set entry at indices i,j
     void set (int i, int j, F f) {
-	rows.get(i).set(j, f);
+	table.set(i,j,f);
     }
 
     // A == this
@@ -40,7 +32,7 @@ public class
     // A = A + B  (returns updated A)
     @Override // from AbstractVector 
     Matrix<F> add (Matrix<F> B) {
-	assert height == B.height && width == B.width;
+	assert height() == B.height() && width() == B.width();
 	forEach ((i,j) -> set(i, j, get(i,j).plus(B.get(i,j))));
 	return this;
     }
@@ -70,8 +62,8 @@ public class
 
     // returns Ax
     public Vector<F> times (Vector<F> x) {
-	Arguments.assertEqual (width, x.size());
-    	Vector<F> b = new Vector<F> (scalar, height);
+	Arguments.assertEqual (width(), x.size());
+    	Vector<F> b = new Vector<F> (scalar, height());
 	forEachRow (i -> b.set (i, row(i).scalarProduct (x)));
     	return b;
     }
@@ -82,45 +74,33 @@ public class
     public boolean equals (Object other) {
 	if (!(other instanceof Matrix<?>)) return false;
 	Matrix<?> B = (Matrix<?>)other;
-	return rows.equals (B.rows);
+	return table.equals (B.table);
     }
 
     // hashCode
     @Override // from Object
     public int hashCode () {
-	return rows.hashCode();
+	return table.hashCode();
     }
-
-    // @Override // from LinearTransformation
-    // public Vector<F> transform (Vector<F> x) {
-    // 	Matrix<F> A = this;
-    // 	return A.times (x);
-    // }
 
     // AB
     public Matrix<F> times (Matrix<F> B) {
     	Matrix<F> A = this;
-    	Arguments.assertEqual (A.width, B.height);
-    	Matrix<F> C = new Matrix<F> (scalar, height, width);
+    	Arguments.assertEqual (A.width(), B.height());
+    	Matrix<F> C = new Matrix<F> (scalar, height(), width());
     	C.forEach ((i,j) -> C.set (i, j, A.row(i).scalarProduct (B.column(j))));
     	return C;
     }
 
-    // @Override // from LinearTransformation
-    // public Matrix<F> compose (Matrix<F> B) {
-    // 	Matrix<F> A = this;
-    // 	return A.times (B);
-    // }
-
     // I
     public Matrix<F> identity () {
-    	Matrix<F> I = new Matrix<F> (scalar.zero(), height, width);
+    	Matrix<F> I = new Matrix<F> (scalar.zero(), height(), width());
     	forEachRow (i -> I.set (i, i, scalar.one()));
     	return I;
     }  
 
     public boolean isSquare () {
-    	return height == width;
+    	return height() == width();
     }
 
     public boolean isUpperTriangular () {
@@ -140,7 +120,7 @@ public class
     
     // A^T
     public Matrix<F> transpose () {
-    	Matrix<F> AT = new Matrix<F> (scalar, width, height);
+    	Matrix<F> AT = new Matrix<F> (scalar, width(), height());
     	AT.forEach ((i,j) -> AT.set (i, j, get (j, i)));
     	return AT;
     }
@@ -155,8 +135,10 @@ public class
     }
 
     void exchangeRows (int i, int j) {
-	Collections.swap (rows, i, j);
+	table.exchangeRows (i,j);
     }
+
+    // add the other row operations here? This would save us the matrix row / columns
     
     // LU decomposition (null if A has no LU decomposition)
     public LUDecomposition<F> LU() {
@@ -169,7 +151,7 @@ public class
     @Override // from Object
     public String toString () {
 	String s = "";
-	for (int i=0; i<height; ++i) {
+	for (int i=0; i<height(); ++i) {
 	    if (i>0) s = s + "\n";
 	    s = s + row(i).toString();
 	}
@@ -177,19 +159,15 @@ public class
     }
    
 
-    // constructor for matrix with all entries equal to scalar
+    // constructor for matrix with all table equal to scalar
     public Matrix (F scalar, int height, int width) {
 	super (scalar);
-	this.height = height;
-	this.width = width;
-	rows = new ArrayList<Vector<F>> (height);
-	for (int i=0; i<height; ++i)
-	    rows.add (new Vector<F> (scalar, width));
+	table = new ArrayTable<F> (scalar, height, width);
     }
 
     // copy constructor
     public Matrix (Matrix<F> B) {
-	this (B.scalar, B.height, B.width);
+	this (B.scalar, B.height(), B.width());
 	forEach ((i,j) -> set(i, j, B.get(i,j)));
     }
 

@@ -47,7 +47,7 @@ class GaussElimination<F extends Scalar<F>>
     Matrix<F> solution() {
 	if (!success) return null;
 	Matrix<F> X = B.copy();
-	int m = A.height;
+	int m = A.height();
 	for (int i = m-1; i >= 0; --i) {
 	    for (int k = i+1; k < m; ++k)
 		X.row(i).subtract (A.get(i,k), X.row(k));
@@ -59,7 +59,7 @@ class GaussElimination<F extends Scalar<F>>
     GaussElimination (Matrix<F> A, Matrix<F> B)
     {
 	assert A.isSquare();
-	assert A.height == B.height;
+	assert A.height() == B.height();
 	this.A = A.copy();
 	this.B = B.copy();
 	L = A.identity();
@@ -72,6 +72,6 @@ class GaussElimination<F extends Scalar<F>>
     {
 	// eliminate with empty B of zero width; useful if only
 	// the LU decomposition is of interest
-	this (A, new Matrix<F> (A.scalar, A.height, 0));
+	this (A, new Matrix<F> (A.scalar, A.height(), 0));
     }
 }

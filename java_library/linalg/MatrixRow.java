@@ -19,7 +19,7 @@ public class MatrixRow<F extends Scalar<F>> extends Vector<F>
 
     MatrixRow (Matrix<F> A, int i)
     {
-	super (A.scalar, A.width);
+	super (A.scalar, A.width());
 	this.A = A;
 	this.i = i;
     }

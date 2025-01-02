@@ -19,7 +19,7 @@ public class MatrixColumn<F extends Scalar<F>> extends Vector<F>
 
     MatrixColumn (Matrix<F> A, int j)
     {
-	super (A.scalar, A.height);
+	super (A.scalar, A.height());
 	this.A = A;
 	this.j = j;
     }
