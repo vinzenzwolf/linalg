@@ -17,6 +17,12 @@ public class
 	return table.width();
     }
 
+    // we don't even need the getters/setters in the matrix, since
+    // we can operate on the tables. This way, we contain the
+    // mutable functionality to within the table; but the getter is
+    // necessary to have for the users, as they don't know about the
+    // table; and the setter could even be private
+
     // get entry at indices i=0..height-1, j=0..width-1
     public F get (int i, int j) {
 	return table.get(i,j);
@@ -50,7 +56,10 @@ public class
 	return new Matrix<F> (this);
     }
 
-    // returns a reference to row i
+    // we might want to get rid of these and instead work with
+    // copies (for example in AB)?  
+    // returns a reference to row i; in fact, the MatrixRow
+    // does not even avoid the copy, so there is no need for it
     MatrixRow<F> row (int i) {
 	return new MatrixRow<F> (this, i);
     }

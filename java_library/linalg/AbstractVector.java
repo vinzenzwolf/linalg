@@ -1,7 +1,10 @@
 package linalg;
 
 // By extending AbstractVector<V,F>, V becomes an F-vector space;
-// only the immutable functionality will be public
+// only the immutable functionality will be public; why do we even
+// need the mutable functionality? We thought we need it for the row
+// operations, but these can / should be delegated to the Table. Only
+// the table knows how to implement them efficiently
 abstract class
     AbstractVector <V extends AbstractVector<V,F>, F extends Scalar<F>>
 {
