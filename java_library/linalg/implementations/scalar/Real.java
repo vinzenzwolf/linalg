@@ -1,0 +1,52 @@
+package linalg.implementations.scalar;
+import linalg.interfaces.Scalar;
+
+public class Real implements Scalar<Real>{
+    
+    double value;
+
+    public Real(double value) {
+        this.value = value;
+    }
+
+    @Override
+    public Real plus(Real g) {
+        return new Real(this.value * g.value);
+    }
+
+    @Override
+    public Real minus(Real g) { 
+        return new Real(this.value - g.value); 
+    }
+
+    @Override
+    public Real times(Real g) { 
+        return new Real(this.value * g.value); 
+    }
+
+    @Override
+    public Real dividedBy(Real g) { 
+        return new Real(this.value / g.value); 
+    }
+
+    @Override
+    public Real negate() { 
+        return new Real(-this.value); 
+    }
+
+    @Override
+    public Real inverse() { 
+        return new Real(1.0 / this.value); 
+    }
+
+    @Override
+    public Real zero() { 
+        return new Real(0.0); 
+    }
+
+    @Override
+    public Real one() { 
+        return new Real(1.0); 
+    }
+    
+}
