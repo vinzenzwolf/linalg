@@ -1,0 +1,10 @@
+# VS Code settings
+.vscode/
+
+# Build output (Java)
+out/
+bin/
+*.class
+
+# Mac / Linux / Windows system files
+.DS_Store
