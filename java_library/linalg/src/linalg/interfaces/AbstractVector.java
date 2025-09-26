@@ -18,6 +18,9 @@ public interface AbstractVector<V extends AbstractVector<V,F>, F extends Scalar<
     // return i-th value of v
     F get(int i);
 
+    //return the size of v
+    int size();
+
     // v = v+w
     V plus (V w);
 
