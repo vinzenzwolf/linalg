@@ -11,7 +11,7 @@ public class Real implements Scalar<Real>{
 
     @Override
     public Real plus(Real g) {
-        return new Real(this.value * g.value);
+        return new Real(this.value + g.value);
     }
 
     @Override
