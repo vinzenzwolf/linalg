@@ -1,5 +1,6 @@
 package linalg.implementations.scalar;
 import java.math.BigInteger;
+import java.util.Objects;
 import linalg.interfaces.Scalar;
 
 public class Rational implements Scalar<Rational>{
@@ -92,4 +93,23 @@ public class Rational implements Scalar<Rational>{
         return new Rational(BigInteger.ONE, BigInteger.ONE);
     }
     
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Rational)){
+            return false;
+        }
+
+        Rational other = (Rational) o;
+
+        return this.getNominator().equals(other.getNominator()) && this.getDenominator().equals(other.getDenominator());
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(nominator,denominator);
+    }
+
 }

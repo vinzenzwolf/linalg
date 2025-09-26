@@ -78,4 +78,40 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
         return result;
     }
 
+    @Override
+    public int size(){
+        return size;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        
+        if(this == o) {
+            return true;
+        }
+        
+        if (!(o instanceof Vector)) {
+            return false;
+        }
+
+        Vector<?> other = (Vector<?>) o;
+
+        if (this.size() != other.size()) {
+            return false;
+        }
+
+        for (int i = 0; i < size; i++) {
+            if (!this.get(i).equals(other.get(i))) {
+                return false;
+            }
+        }
+        
+        return true;
+    }
+
+    @Override
+    public int hashCode(){
+        return entries.hashCode();
+    }
+
 }

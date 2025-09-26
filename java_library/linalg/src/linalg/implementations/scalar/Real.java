@@ -3,10 +3,14 @@ import linalg.interfaces.Scalar;
 
 public class Real implements Scalar<Real>{
     
-    double value;
+    private final double value;
 
     public Real(double value) {
         this.value = value;
+    }
+
+    public double getValue(){
+        return value;
     }
 
     @Override
@@ -49,4 +53,24 @@ public class Real implements Scalar<Real>{
         return new Real(1.0); 
     }
     
+    @Override
+    public boolean equals(Object o){
+        
+        if(this == o) {
+            return true;
+        } 
+        
+        if (!(o instanceof Real)) {
+            return false;
+        } 
+        
+        Real other = (Real) o;
+
+        return (this.getValue() == other.getValue());
+    }
+
+    @Override
+    public int hashCode() {
+        return Double.hashCode(value);
+    }
 }
