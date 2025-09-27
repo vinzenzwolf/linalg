@@ -9,14 +9,18 @@ public class Rational implements Scalar<Rational>{
     private BigInteger denominator;
 
     public Rational(BigInteger n, BigInteger d) {
-        assert !(d.equals(BigInteger.ZERO));
+        if (d.equals(BigInteger.ZERO)) {
+            throw new IllegalArgumentException("Denominator cannot be zero");
+        }
         this.nominator = n;
         this.denominator = d;
         normalize();
     }
     
     public Rational(int n, int d) {
-        assert d != 0;
+        if (d == 0) {
+            throw new IllegalArgumentException("Denominator cannot be zero");
+        }
         this.nominator = BigInteger.valueOf(n);
         this.denominator = BigInteger.valueOf(d);
         normalize();
