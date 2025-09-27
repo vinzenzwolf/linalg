@@ -114,6 +114,11 @@ public class Rational implements Scalar<Rational>{
 
     @Override
     public String toString(){
+        
+        if (denominator.equals(BigInteger.ONE)) {
+            return "(" + nominator.toString() + ")";
+        }
+        
         return "(" + nominator.toString() + "/" + denominator.toString() + ")";
     }
 }
