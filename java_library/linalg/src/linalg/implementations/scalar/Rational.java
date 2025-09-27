@@ -79,7 +79,7 @@ public class Rational implements Scalar<Rational>{
 
     @Override
     public Rational negate() {
-        return new Rational(getDenominator().negate(),getDenominator());
+        return new Rational(getNominator().negate(),getDenominator());
     }
 
     @Override
