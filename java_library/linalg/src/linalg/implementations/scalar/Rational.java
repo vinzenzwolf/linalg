@@ -112,4 +112,8 @@ public class Rational implements Scalar<Rational>{
         return Objects.hash(nominator,denominator);
     }
 
+    @Override
+    public String toString(){
+        return "(" + nominator.toString() + "/" + denominator.toString() + ")";
+    }
 }

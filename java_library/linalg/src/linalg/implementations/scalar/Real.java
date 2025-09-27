@@ -73,4 +73,9 @@ public class Real implements Scalar<Real>{
     public int hashCode() {
         return Double.hashCode(value);
     }
+
+    @Override
+    public String toString(){
+        return Double.toString(value);
+    }
 }

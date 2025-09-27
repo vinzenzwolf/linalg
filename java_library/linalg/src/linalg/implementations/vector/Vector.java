@@ -114,4 +114,24 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
         return entries.hashCode();
     }
 
+    @Override
+    public String toString(){
+        
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("[");
+
+        for (int i = 0; i < 9 && i < size - 1; i++) {
+            sb.append(get(i).toString());
+            sb.append(", ");
+        }
+        
+        if (size > 10) {
+            sb.append(" ... , ");
+        }
+
+        sb.append(get(size-1).toString());
+        
+        return "";
+    }
 }
