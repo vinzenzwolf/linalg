@@ -3,6 +3,11 @@ import java.math.BigInteger;
 import java.util.Objects;
 import linalg.interfaces.Scalar;
 
+/*
+ * A Scalar implementation for rational numbers backed by BigInteger numerators and denominators.
+ * Instances are immutable, maintaining normalization and provide the full set of field operations.
+ */
+
 public class Rational implements Scalar<Rational>{
 
     private BigInteger nominator;

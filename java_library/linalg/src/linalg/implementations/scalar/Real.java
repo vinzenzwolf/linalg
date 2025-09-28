@@ -1,6 +1,11 @@
 package linalg.implementations.scalar;
 import linalg.interfaces.Scalar;
 
+/*
+ * An implementation of the Scalar interface that represents real numbers using Java doubles.
+ * Instances are immutable and provide the standard field operations via double arithmetic.
+ */
+
 public class Real implements Scalar<Real>{
     
     private final double value;
