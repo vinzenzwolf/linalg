@@ -17,12 +17,25 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
     private final List<F> entries;
     private final int size;
 
-    public Vector(int length) {
+    public Vector(F scalar, int length) {
+        if (length <= 0) {
+            throw new IllegalArgumentException("Dimension of vector must be at least 1");
+        }
+        
         entries = new ArrayList<>(length);
+
+        for (int i = 0; i < length; i++) {
+            entries.add(scalar);
+        }
+
         this.size = length;
     }
 
     public Vector(F[] vector_as_array) {
+        if (vector_as_array.length == 0) {
+            throw new IllegalArgumentException("Dimension of vector must be at least 1");
+        }
+
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
         this.size = vector_as_array.length;
     }
@@ -39,9 +52,11 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
 
     @Override
     public Vector<F> plus(Vector<F> w) {
-        assert this.size == w.size;
+        if (this.size != w.size) {
+            throw new IllegalArgumentException("Dimensions of the two vectors don't match");
+        }
 
-        Vector<F> result = new Vector<>(this.size);
+        Vector<F> result = new Vector<>(get(0).zero(),this.size);
         
         for (int i=0; i<size; ++i){
 	        result.set(i, this.get(i).plus(w.get(i)));
@@ -58,7 +73,7 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
     @Override
     public Vector<F> times(F c) {
         
-        Vector<F> result = new Vector<>(this.size);
+        Vector<F> result = new Vector<>(get(0).zero(), this.size);
 
         for (int i=0; i<size; i++){
 	        result.set(i, c.times(this.get(i)));
@@ -69,7 +84,7 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
 
     @Override
     public Vector<F> negate(){
-        Vector<F> result = new Vector<>(this.size);
+        Vector<F> result = new Vector<>(get(0).zero(),this.size);
 
         for (int i=0; i<size; i++){
 	        result.set(i, this.get(i).negate());
@@ -131,7 +146,8 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
         }
 
         sb.append(get(size-1).toString());
+        sb.append("]");
         
-        return "";
+        return sb.toString();
     }
 }
