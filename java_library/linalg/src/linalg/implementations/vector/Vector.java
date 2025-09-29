@@ -12,32 +12,29 @@ import linalg.interfaces.Scalar;
  * This class builds immutable objects.
 */
 
-public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> {
+public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
     
     private final List<F> entries;
-    private final int size;
 
-    public Vector(F scalar, int length) {
-        if (length <= 0) {
-            throw new IllegalArgumentException("Dimension of vector must be at least 1");
-        }
+    public Vector(F scalar, int size) {
         
-        entries = new ArrayList<>(length);
+        super(size);
+        entries = new ArrayList<>(size);
 
-        for (int i = 0; i < length; i++) {
+        for (int i = 0; i < size; i++) {
             entries.add(scalar);
         }
-
-        this.size = length;
     }
 
     public Vector(F[] vector_as_array) {
+        
+        super(vector_as_array.length);
+        
         if (vector_as_array.length == 0) {
             throw new IllegalArgumentException("Dimension of vector must be at least 1");
         }
 
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
-        this.size = vector_as_array.length;
     }
 
     @Override
@@ -51,103 +48,10 @@ public class Vector<F extends Scalar<F>> implements AbstractVector<Vector<F>,F> 
     }
 
     @Override
-    public Vector<F> plus(Vector<F> w) {
-        if (this.size != w.size) {
-            throw new IllegalArgumentException("Dimensions of the two vectors don't match");
-        }
+    public Vector<F> newInstance(int size, F zero) {
 
-        Vector<F> result = new Vector<>(get(0).zero(),this.size);
-        
-        for (int i=0; i<size; ++i){
-	        result.set(i, this.get(i).plus(w.get(i)));
-        }
-
-        return result;
+        Vector<F> newVector = new Vector<>(zero.zero(),size);
+        return newVector;
     }
 
-    @Override
-    public Vector<F> minus(Vector<F> w) {
-        return plus(w.negate());
-    }
-
-    @Override
-    public Vector<F> times(F c) {
-        
-        Vector<F> result = new Vector<>(get(0).zero(), this.size);
-
-        for (int i=0; i<size; i++){
-	        result.set(i, c.times(this.get(i)));
-        }
-
-        return result;
-    }
-
-    @Override
-    public Vector<F> negate(){
-        Vector<F> result = new Vector<>(get(0).zero(),this.size);
-
-        for (int i=0; i<size; i++){
-	        result.set(i, this.get(i).negate());
-        }
-
-        return result;
-    }
-
-    @Override
-    public int size(){
-        return size;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        
-        if(this == o) {
-            return true;
-        }
-        
-        if (!(o instanceof Vector)) {
-            return false;
-        }
-
-        Vector<?> other = (Vector<?>) o;
-
-        if (this.size() != other.size()) {
-            return false;
-        }
-
-        for (int i = 0; i < size; i++) {
-            if (!this.get(i).equals(other.get(i))) {
-                return false;
-            }
-        }
-        
-        return true;
-    }
-
-    @Override
-    public int hashCode(){
-        return entries.hashCode();
-    }
-
-    @Override
-    public String toString(){
-        
-        StringBuilder sb = new StringBuilder();
-
-        sb.append("[");
-
-        for (int i = 0; i < 9 && i < size - 1; i++) {
-            sb.append(get(i).toString());
-            sb.append(", ");
-        }
-        
-        if (size > 10) {
-            sb.append(" ... , ");
-        }
-
-        sb.append(get(size-1).toString());
-        sb.append("]");
-        
-        return sb.toString();
-    }
 }
