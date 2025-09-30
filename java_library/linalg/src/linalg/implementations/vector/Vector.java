@@ -18,7 +18,7 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
 
     public Vector(F scalar, int size) {
         
-        super(size);
+        super(size, scalar);
         entries = new ArrayList<>(size);
 
         for (int i = 0; i < size; i++) {
@@ -27,8 +27,7 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
     }
 
     public Vector(F[] vector_as_array) {
-        
-        super(vector_as_array.length);
+        super(vector_as_array.length, vector_as_array[0].zero());
         
         if (vector_as_array.length == 0) {
             throw new IllegalArgumentException("Dimension of vector must be at least 1");
@@ -49,9 +48,7 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
 
     @Override
     public Vector<F> newInstance(int size, F zero) {
-
-        Vector<F> newVector = new Vector<>(zero.zero(),size);
-        return newVector;
+        return new Vector<>(zero.zero(),size);
     }
 
 }
