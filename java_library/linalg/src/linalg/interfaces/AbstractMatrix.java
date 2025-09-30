@@ -17,8 +17,8 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
     AbstractVector<?,F> times(AbstractVector<?,F> v);   // A * v
     M scalarMultiply(F c);  // λ * A
     M transpose();  // A^T
-    M zero();   // Nullmatrix gleicher Dimension
-    M identity();   // Einheitsmatrix gleicher Dimension
+    M zero();   // zeromatrix of the same dimension
+    M identity();   // identitymatrix of the same dimension
 
     // convenience methods
     default void forEach (BiConsumer<Integer,Integer> action) {
