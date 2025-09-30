@@ -1,5 +1,6 @@
-package linalg.implementations.scalar;
-import linalg.interfaces.Scalar;
+package linalg.implementations;
+
+import linalg.interfaces.*;
 
 /*
  * An implementation of the Scalar interface that represents real numbers using Java doubles.

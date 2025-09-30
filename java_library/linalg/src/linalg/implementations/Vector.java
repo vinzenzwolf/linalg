@@ -1,10 +1,9 @@
-package linalg.implementations.vector;
+package linalg.implementations;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import linalg.interfaces.AbstractVector;
-import linalg.interfaces.Scalar;
+import linalg.interfaces.*;
 
 /*
  * A Vector (class) implements the AbstractVector where the elements are stored in an ArrayList. 

@@ -1,4 +1,4 @@
-package linalg.implementations.scalar;
+package linalg.implementations;
 import java.math.BigInteger;
 import java.util.Objects;
 import linalg.interfaces.Scalar;

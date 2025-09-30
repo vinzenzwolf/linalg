@@ -1,8 +1,6 @@
-package linalg.implementations.vector;
+package linalg.implementations;
 
-import linalg.interfaces.AbstractMatrix;
-import linalg.interfaces.AbstractVector;
-import linalg.interfaces.Scalar;
+import linalg.interfaces.*;
 
 public class RowVector<
     F extends Scalar<F>, 

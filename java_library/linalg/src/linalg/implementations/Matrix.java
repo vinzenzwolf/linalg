@@ -1,11 +1,8 @@
-package linalg.implementations.matrix;
+package linalg.implementations;
 
 import java.util.ArrayList;
 import java.util.List;
-import linalg.implementations.vector.Vector;
-import linalg.interfaces.AbstractMatrix;
-import linalg.interfaces.AbstractVector;
-import linalg.interfaces.Scalar;
+import linalg.interfaces.*;
 
 public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
