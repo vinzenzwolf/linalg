@@ -3,21 +3,23 @@ package linalg.interfaces;
 import java.util.function.Consumer;
 
 /*
- * An AbstractVector (the interface) should represent a mathematical vector over the field F.
+ * An AbstractVector should represent a mathematical vector over the field F.
  * V is the actual type of the implementation (a class) of the Vector, which ensures that 
- * operations return again the same type of Vector. 
- * 
- *  See: lecture notes (chapter 1)
+ * operations return again the same type of Vector. All methods (wich aren't declared as *_inplace)
+ * return a new Vector (result). 
 */
 
 public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Scalar<F>> {
  
-    protected final int size;
+    //dimension of the vector
+    protected final int size; 
+    
+    //used to return the right scalar for scalarProduct()
+    protected final F scalar; 
 
-    protected AbstractVector(int size) {
-        
-        
+    protected AbstractVector(int size, F scalar) {
         this.size = size;
+        this.scalar = scalar.zero();
     }
     
     // v == this
@@ -28,7 +30,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     // return i-th value of v
     public abstract F get(int i);
 
-    // Factory-Method: create a new instance of a Vector
+    // factory-method: create a new instance of a Vector
     protected abstract V newInstance(int size, F zero);
 
     //return the size of v
@@ -36,7 +38,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return size;
     }
 
-    // v = v+w
+    // result = v + w 
     public V plus (V w) {
         if (this.size != w.size) {
             throw new IllegalArgumentException("Dimensions of the two vectors don't match");
@@ -49,21 +51,50 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return result;
     }
 
-    // v = v-w
+    // v = v + w
+    @SuppressWarnings("unchecked")
+    public V plus_inplace(V w) {
+        if (this.size != w.size) {
+            throw new IllegalArgumentException("Dimensions of the two vectors don't match");
+        }
+
+        forEach((i) -> this.set(i, this.get(i).plus(w.get(i))));
+
+        return (V) this;
+    }
+
+    // result = v - w
     public V minus(V w) {
         return plus(w.negate());
     }
 
-    // v = c * v
-    public V times(F c) {
+    // v = v - w
+    public V minus_inplace(V w) {
+        return plus_inplace(w.negate());
+    }
+    
+    // v = v - c*w     (convencience method used in gauss elimination)
+    public V minus_inplace (F c, V w) {
+        return (V) minus_inplace(w.times(c));
+    }
 
+    // result = c * v
+    public V times(F c) {
         V result = newInstance(size, get(0).zero());
+        
         forEach((i) -> result.set(i, this.get(i).times(c)));
 
         return result;
     }
 
-    // v = -v
+    // v = c * v
+    @SuppressWarnings("unchecked")
+    public V times_inplace(F c) {
+        forEach((i) -> this.set(i, this.get(i).times(c)));
+        return (V) this;
+    }
+
+    // result = -v
     public V negate() {
 
         V result = newInstance(size, get(0).zero());
@@ -72,6 +103,19 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return result;
     }
 
+    // result = v*w
+    public F scalarProduct(V w) {
+        if (this.size != w.size) {
+            throw new IllegalArgumentException("Dimensions of the two vectors don't match");
+        }
+
+        F result = scalar.zero();
+
+        forEach((i) -> result.plus(this.get(i).times(w.get(i))));
+
+        return result;
+    }
+    
     //convenience method iterate over elements in vector
     public void forEach(Consumer<Integer> action) {
         for(int i = 0; i < size(); i++) {
