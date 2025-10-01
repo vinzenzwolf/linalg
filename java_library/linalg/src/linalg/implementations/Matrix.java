@@ -61,42 +61,46 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
     // result = A + B (elementwise)
     @Override
-    public Matrix<F> plus(Matrix<F> other) {
-        if (rows != other.rows() || cols != other.cols()) {
+    public Matrix<F> plus(Matrix<F> B) {
+        if (rows != B.rows() || cols != B.cols()) {
             throw new IllegalArgumentException("Matrices must have the same Dimensions");
         }
 
         Matrix <F> result = new Matrix<>(get(0,0).zero(), rows, cols);
-        result.forEach((i,j) -> result.set(i, j, this.get(i, j).plus(other.get(i, j))));
+        
+        // result(i,j) = A(i,j) + B(i,j)
+        result.forEach((i,j) -> result.set(i, j, this.get(i, j).plus(B.get(i, j))));
         
         return result;
     }
 
     // result = A - B (elementwise)
     @Override
-    public Matrix<F> minus(Matrix<F> other) {
-        if (rows != other.rows() || cols != other.cols()) {
+    public Matrix<F> minus(Matrix<F> B) {
+        if (rows != B.rows() || cols != B.cols()) {
             throw new IllegalArgumentException("Matrices must have the same Dimensions");
         }
 
         Matrix <F> result = new Matrix<>(get(0,0).zero(), rows, cols);
-        result.forEach((i,j) -> result.set(i, j, this.get(i, j).minus(other.get(i, j))));
+        
+        // result (i,j) = A(i,j) - B(i,j)
+        result.forEach((i,j) -> result.set(i, j, this.get(i, j).minus(B.get(i, j))));
         
         return result;
     }
 
     // result = A x B
     @Override
-    public Matrix<F> times(Matrix<F> other) {
-        if (cols != other.rows()) {
+    public Matrix<F> times(Matrix<F> B) {
+        if (cols != B.rows()) {
             throw new IllegalArgumentException("Matrices must have the proper Dimensions");
         }
         
-        Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, other.cols());
+        Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, B.cols());
 
         // calculate the (i,j)th entry by the scalarproduct of the ith-Row of this matrix with the j-th column of the other matrix
         // see script part 1, observation 2.38
-        result.forEach((i,j) -> result.set(i, j, this.getRow(i).scalarProduct(other.getColumn(j))));
+        result.forEach((i,j) -> result.set(i, j, this.getRow(i).scalarProduct(B.getColumn(j))));
         
         return result;
     }
