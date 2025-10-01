@@ -104,7 +104,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     }
 
     // result = v*w
-    public F scalarProduct(V w) {
+    public F scalarProduct(AbstractVector<?,F> w) {
         if (this.size != w.size) {
             throw new IllegalArgumentException("Dimensions of the two vectors don't match");
         }
