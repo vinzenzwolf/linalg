@@ -75,7 +75,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     
     // v = v - c*w     (convencience method used in gauss elimination)
     public V minus_inplace (F c, V w) {
-        return (V) minus_inplace(w.times(c));
+        return minus_inplace(w.times(c));
     }
 
     // result = c * v
