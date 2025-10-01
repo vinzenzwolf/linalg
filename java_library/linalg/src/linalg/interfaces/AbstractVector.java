@@ -111,7 +111,9 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
 
         F result = scalar.zero();
 
-        forEach((i) -> result.plus(this.get(i).times(w.get(i))));
+        for(int i = 0; i < size; i++) {
+            result = result.plus(this.get(i).times(w.get(i)));
+        }
 
         return result;
     }
