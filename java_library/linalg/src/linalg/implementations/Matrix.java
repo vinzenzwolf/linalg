@@ -2,9 +2,16 @@ package linalg.implementations;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import linalg.interfaces.*;
 
+//TODO: ADD comment that all methods are immutable (return a copy) beside set
+
 public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
+
+    /*
+     * this == A (MxN-Matrix)
+    */
 
     private final List<List<F>> entries;
     private final int rows;
@@ -28,26 +35,31 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         );
     }
     
+    // gettermethod for M
     @Override
     public int rows() {
         return rows;
     }
 
+    // gettermethod for N
     @Override
     public int cols() {
         return cols;
     }
 
+    // access the element (i,j)
     @Override
     public F get(int i, int j) {
         return entries.get(i).get(j);
     }
 
+    // set the element (i,j) to a specific value
     @Override
     public void set(int i, int j, F value) {
         entries.get(i).set(j, value);
     }
 
+    // result = A + B (elementwise)
     @Override
     public Matrix<F> plus(Matrix<F> other) {
         if (rows != other.rows() || cols != other.cols()) {
@@ -60,6 +72,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return result;
     }
 
+    // result = A - B (elementwise)
     @Override
     public Matrix<F> minus(Matrix<F> other) {
         if (rows != other.rows() || cols != other.cols()) {
@@ -72,6 +85,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return result;
     }
 
+    // result = A x B
     @Override
     public Matrix<F> times(Matrix<F> other) {
         if (cols != other.rows()) {
@@ -80,51 +94,65 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         
         Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, other.cols());
 
-        result.forEach(
-            (i,j) -> {
-                forEachCol((k) -> result.set(i, j, result.get(i, j).plus(this.get(i, k).times(other.get(k,j)))));
-            }
-        );
+        // calculate the (i,j)th entry by the scalarproduct of the ith-Row of this matrix with the j-th column of the other matrix
+        // see script part 1, observation 2.38
+        result.forEach((i,j) -> result.set(i, j, this.getRow(i).scalarProduct(other.getColumn(j))));
         
         return result;
     }
 
+    // result = A x v
     @Override
-    public AbstractVector<?, F> times(AbstractVector<?, F> v) {
+    public Vector<F> times(AbstractVector<?, F> v) {
         if (cols != v.size()) {
             throw new IllegalArgumentException("Matrix and Vector should have the appropriate dimensions.");
         }
 
         Vector<F> result = new Vector<>(get(0, 0).zero(), v.size());
 
-        forEach
-        
+        // calculate the i-th entry of the result by calculating the scalar product of the i-th row of the matrix with the vector
+        // see script part 1, observation 2.8
+        forEachRow((i) -> result.set(i, getRow(i).scalarProduct(v)));
 
-        return null;
+        return result;
     }
 
+    // result = c * A
     @Override
     public Matrix<F> scalarMultiply(F c) {
+        
+        
+
+
+
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'scalarMultiply'");
     }
 
+    // returns row-view of i-th row (behaves similar to a vector)
+    @Override
+    public RowVector<F, Matrix<F>> getRow(int i) {
+        return new RowVector<>(this, i);
+    }
+
+    // returns column-view of j-th column (behaves similar to a vector)
+    @Override
+    public ColumnVector<F, Matrix<F>> getColumn(int j) {
+        return new ColumnVector<>(this, j);
+    }
+
+    // result = A^T
     @Override
     public Matrix<F> transpose() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'transpose'");
-    }
+        
+        //create a N x M matrix
+        Matrix<F> result = new Matrix<>(get(0, 0).zero(), cols, rows);
 
-    @Override
-    public Matrix<F> zero() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'zero'");
-    }
+        //set the entry of result(i,j) to this.(j,i)
+        //see script part 1, definition 2.12
+        result.forEach((i,j) -> result.set(i,j, this.get(j, i)));
 
-    @Override
-    public Matrix<F> identity() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'identity'");
+        return result;
     }
 
     @Override
@@ -173,5 +201,33 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return sb.toString();
     }
 
-    // Add equals and Hash functions!
+    @Override 
+    public boolean equals(Object o) {
+
+        if (this == o) {
+            return true;
+        }
+
+        if (!(o instanceof Matrix)){
+            return false;
+        }
+
+        Matrix<?> other = (Matrix<?>) o;
+
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (!this.get(i,j).equals(other.get(i, j))) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(rows,cols, entries);
+    }
+
 }
