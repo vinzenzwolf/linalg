@@ -15,6 +15,14 @@ class MatrixTest {
     }
 
     @Test
+    void constructorReturnsCopy(){
+        Matrix<Real> matrix = new Matrix<>(new Real(1.0), 3, 4);
+        Matrix<Real> matrix_copy = new Matrix<>(matrix);
+        assertFalse(matrix == matrix_copy); // it is in fact a copy and not itself
+        assertEquals(matrix, matrix_copy); // the copy is the same matrix
+    }
+
+    @Test
     void rowsAndColsReturnDimensions() {
         Matrix<Real> matrix = new Matrix<>(new Real(0.0), 3, 4);
         assertEquals(3, matrix.rows());

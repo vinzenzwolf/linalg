@@ -13,10 +13,11 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
      * this == A (MxN-Matrix)
     */
 
-    private final List<List<F>> entries;
-    private final int rows;
-    private final int cols;
+    private final List<List<F>> entries;    // data structure to store values (could be implemented different)
+    private final int rows;                 // M == rows
+    private final int cols;                 // N == cols
 
+    // creates a new MxN-Matrix
     public Matrix(F val, int rows, int cols) {
 
         if (rows <= 0 || cols <= 0) {
@@ -35,6 +36,21 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         );
     }
     
+    // copies an already existing Matrix
+    public Matrix(Matrix<F> B){
+
+        entries = new ArrayList<>();
+        this.rows = B.rows();
+        this.cols = B.cols();
+
+        forEachRow(
+            (i) -> {
+                entries.add(new ArrayList<>());
+                forEachCol(j -> entries.get(i).add(B.get(i, j)));
+            }
+        );
+    }
+
     // gettermethod for M
     @Override
     public int rows() {
