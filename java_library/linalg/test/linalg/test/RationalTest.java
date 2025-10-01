@@ -88,4 +88,12 @@ class RationalTest {
     void toStringIncludesSlashForFractions() {
         assertEquals("(3/5)", new Rational(3, 5).toString());
     }
+
+    @Test
+    void isZeroChecksForZero() {
+        Rational zero = new Rational(0, 1);
+        Rational non_zero = new Rational(-12, 6);
+        assertTrue(zero.isZero());
+        assertFalse(non_zero.isZero());
+    }
 }

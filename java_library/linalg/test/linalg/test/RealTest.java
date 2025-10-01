@@ -84,4 +84,12 @@ class RealTest {
     void toStringContainsValue() {
         assertEquals("2.5", new Real(2.5).toString());
     }
+
+    @Test
+    void isZeroChecksForZero() {
+        Real zero = new Real(0);
+        Real non_zero = new Real(-12);
+        assertTrue(zero.isZero());
+        assertFalse(non_zero.isZero());
+    }
 }

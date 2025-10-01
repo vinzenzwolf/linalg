@@ -35,4 +35,8 @@ public interface Scalar<F extends Scalar<F>> {
     // neutral element for multiplication
     F one();
 
+    // convencience method for checking zero value
+    default boolean isZero() {
+        return this.equals(zero());
+    }
 }
