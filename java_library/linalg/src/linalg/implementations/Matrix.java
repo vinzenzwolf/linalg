@@ -112,7 +112,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             throw new IllegalArgumentException("Matrix and Vector should have the appropriate dimensions.");
         }
 
-        Vector<F> result = new Vector<>(get(0, 0).zero(), v.size());
+        Vector<F> result = new Vector<>(get(0, 0).zero(), rows);
 
         // calculate the i-th entry of the result by calculating the scalar product of the i-th row of the matrix with the vector
         // see script part 1, observation 2.8
@@ -124,13 +124,12 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     // result = c * A
     @Override
     public Matrix<F> scalarMultiply(F c) {
-        
-        
+        Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, cols);
 
+        // scale each Element A(i,j) by c
+        forEach((i,j) -> result.set(i, j, get(i,j).times(c)));
 
-
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'scalarMultiply'");
+        return result;
     }
 
     // returns row-view of i-th row (behaves similar to a vector)
@@ -177,7 +176,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
         // check for all (i,j): A(i,j) == A(j,i)
         return trueForEach((i,j) -> {
-            return (get(i,j) == get(j,i));
+            return (get(i,j).equals(get(j,i)));
         });
     }
 
