@@ -35,6 +35,15 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
     }
 
+    //copies an already existing Vector w
+    public Vector(Vector<F> w) {
+       super(w.size(), w.get(0).zero());
+       
+       entries = new ArrayList<>(w.size());
+       
+       forEach((i) -> entries.add(i, w.get(i)));
+    }
+
     @Override
     public void set(int i, F x) {
         entries.set(i, x);

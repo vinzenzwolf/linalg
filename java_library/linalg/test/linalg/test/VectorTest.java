@@ -17,6 +17,15 @@ class VectorTest {
     }
 
     @Test
+    void copyConstructor() {
+        Vector<Real> vector = new Vector<>(new Real(1.2), 5);
+        Vector<Real> vector_copy = new Vector<>(vector);
+        assertFalse(vector == vector_copy); //vector_copy isn't the same thing as vector
+        assertEquals(vector, vector_copy); //but both vectors have the same entries
+    }
+
+
+    @Test
     void setAndGetAccessEntries() {
         Vector<Real> vector = new Vector<>(new Real(0.0), 2);
         vector.set(0, new Real(1.0));
