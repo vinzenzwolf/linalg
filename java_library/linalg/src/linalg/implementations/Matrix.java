@@ -37,7 +37,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     }
     
     // copies an already existing Matrix
-    public Matrix(Matrix<F> B){
+    public <M extends AbstractMatrix<M,F>> Matrix(M B){
 
         entries = new ArrayList<>();
         this.rows = B.rows();
