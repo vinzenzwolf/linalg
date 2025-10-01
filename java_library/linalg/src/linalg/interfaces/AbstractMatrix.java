@@ -30,10 +30,21 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
     M transpose();                             // result = A^T
 
     /*
+     * Check Properties of a Matrix
+    */
+
+    boolean isSquare();                        // checks if this matrix is square 
+    boolean isSymmetric();                     // checks if this matrix is symmetric 
+    boolean isDiagonal();                      // checks if this matrix is diagonal 
+    boolean isUpperTriangular();               // checks if this matrix is upper triangular 
+    boolean isLowerTriangular();               // checks if this matrix is lower triangular 
+
+
+    /*
      * Convenience methods
     */
     
-    //apply a function to all (i,j)
+    //apply a consumer-function to all (i,j)
     default void forEach (BiConsumer<Integer,Integer> action) {
 	    for (int i=0; i<rows(); i++) {
             for (int j=0; j<cols(); j++) {
@@ -41,7 +52,7 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
             }
         }  
     }
-    //apply a function to all rows i
+    //apply a consumer-function to all rows i
     default void forEachRow(Consumer<Integer> action) {
     	for (int i=0; i<rows(); i++) {
             action.accept(i);
@@ -49,11 +60,32 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
     	    
     }
 
-    //apply a function to all columns j
+    //apply a consumer-function to all columns j
     default void forEachCol(Consumer<Integer> action) {
     	for (int i=0; i<cols(); i++) {
             action.accept(i);
         }
+    }
+
+    /*
+     * Check a Predicate for all entries
+    */
+
+    @FunctionalInterface
+    public interface Predicate {
+        boolean test(int i, int j);
+    } 
+
+    default boolean trueForEach(Predicate p) {
+        for(int i = 0; i < rows(); i++) {
+            for (int j = 0; j < cols(); j++) {
+                if (!p.test(i,j)) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
 }

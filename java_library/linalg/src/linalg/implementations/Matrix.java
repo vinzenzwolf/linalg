@@ -159,6 +159,85 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return result;
     }
 
+    // checks if this matrix is square 
+    @Override
+    public boolean isSquare() {
+        return rows == cols;
+    }
+
+    // checks if this matrix is symmetric 
+    @Override
+    public boolean isSymmetric() {
+        
+        // symmetry is only defined on square matrices
+        //  see definition script part 1 definition 2.3
+        if (!isSquare()) {
+            return false;
+        }
+
+        // check for all (i,j): A(i,j) == A(j,i)
+        return trueForEach((i,j) -> {
+            return (get(i,j) == get(j,i));
+        });
+    }
+
+    // checks if this matrix is diagonal
+    @Override
+    public boolean isDiagonal() {
+        
+        // diagonality is only defined here on square matrices
+        //  see definition script part 1 definition 2.3
+        if (!isSquare()) {
+            return false;
+        }
+
+        return trueForEach((i,j) -> {
+            if (i != j) {
+                return get(i, j).equals(get(0,0).zero()); //check that all non-diagonal entries are zero
+            } else {
+                return true; //entries on the diagonal can have arbitrary values
+            }
+        });
+    }
+
+    // checks if this matrix is upper triangular
+    @Override
+    public boolean isUpperTriangular() {
+        
+        // upper triangular is only defined here on square matrices
+        //  see definition script part 1 definition 2.3
+        if (!isSquare()) {
+            return false;
+        }
+
+        return trueForEach((i,j) -> {
+            if (i > j) {
+                return get(i, j).equals(get(0,0).zero()); //check that all entries below the diagonal are zero
+            } else {
+                return true; //entries on or above the diagonal can have arbitrary values
+            }
+        });
+    }
+
+    // checks if this matrix is lower triangular
+    @Override
+    public boolean isLowerTriangular() {
+        
+        // lower triangular is only defined here on square matrices
+        //  see definition script part 1 definition 2.3
+        if (!isSquare()) {
+            return false;
+        }
+
+        return trueForEach((i,j) -> {
+            if (i < j) {
+                return get(i, j).equals(get(0,0).zero()); //check that all entries above the diagonal are zero
+            } else {
+                return true; //entries on or under the diagonal can have arbitrary values
+            }
+        });
+    }
+
     @Override
     public String toString(){
         
