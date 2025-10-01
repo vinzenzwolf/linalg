@@ -210,6 +210,35 @@ class MatrixTest {
         assertTrue(description.contains("1.0"));
     }
 
+    @Test
+    public void testExchangeRows() {
+        // Create a 2x3 matrix
+        Matrix<Real> A = new Matrix<>(new Real(0), 2, 3);
+
+        // Fill first row with [1,2,3]
+        A.set(0, 0, new Real(1));
+        A.set(0, 1, new Real(2));
+        A.set(0, 2, new Real(3));
+
+        // Fill second row with [4,5,6]
+        A.set(1, 0, new Real(4));
+        A.set(1, 1, new Real(5));
+        A.set(1, 2, new Real(6));
+
+        // Swap rows 0 and 1
+        A.exchangeRows(0, 1);
+
+        // After swapping, row 0 should be [4,5,6]
+        assertEquals(new Real(4), A.get(0, 0));
+        assertEquals(new Real(5), A.get(0, 1));
+        assertEquals(new Real(6), A.get(0, 2));
+
+        // And row 1 should be [1,2,3]
+        assertEquals(new Real(1), A.get(1, 0));
+        assertEquals(new Real(2), A.get(1, 1));
+        assertEquals(new Real(3), A.get(1, 2));
+    }
+
     private static Matrix<Real> matrixOf(double[][] values) {
         int rows = values.length;
         int cols = values[0].length;

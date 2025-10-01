@@ -160,6 +160,18 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return new ColumnVector<>(this, j);
     }
 
+    // swap the i1-th row with the i2-th row
+    @Override
+    public void exchangeRows(int i1, int i2) {
+
+        for (int j = 0; j < cols; j++) {
+            F temp = get(i1,j);
+            set(i1,j,get(i2,j));
+            set(i2,j, temp);
+        }
+
+    } 
+
     // result = A^T
     @Override
     public Matrix<F> transpose() {
