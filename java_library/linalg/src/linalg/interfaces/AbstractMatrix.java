@@ -20,10 +20,10 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
      * Immutable operations
     */
 
-    M plus(M other);                           // result = A + B
-    M minus(M other);                          // result = A - B
-    M times(M other);                          // result = A * B
-    Vector<F> times(AbstractVector<?,F> v);    // result = A * v
+    M plus(M B);                               // result = A + B
+    M minus(M B);                              // result = A - B
+    M times(M B);                              // result = A x B
+    Vector<F> times(AbstractVector<?,F> v);    // result = A x v
     M scalarMultiply(F c);                     // result = c * A
     RowVector<F,M> getRow(int i);              // returns row-view of i-th row (behaves similar to a vector)
     ColumnVector<F,M> getColumn(int j);        // returns column-view of j-th column (behaves similar to a vector)
