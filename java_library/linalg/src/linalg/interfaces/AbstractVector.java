@@ -151,6 +151,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
             return true;
         }
 
+        //two AbstractVectors can be equal even when its not the same type of vector
         if (!(o instanceof AbstractVector<?, ?>)) {
             return false;
         }
