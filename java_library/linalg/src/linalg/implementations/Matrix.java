@@ -17,11 +17,15 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     private final int rows;                 // M == rows
     private final int cols;                 // N == cols
 
-    // creates a new MxN-Matrix
+    // creates a new MxN-Matrix with each value initialized with val
     public Matrix(F val, int rows, int cols) {
 
         if (rows <= 0 || cols <= 0) {
-            throw new IllegalArgumentException("M x N - Matrix should have M,N greater or equal 1");
+            throw new IllegalArgumentException("M x N - Matrix should have M,N greater or equal 1.");
+        }
+
+        if (val == null){
+            throw new IllegalArgumentException("val is not allowed to be null.");
         }
         
         entries = new ArrayList<>();
@@ -39,6 +43,10 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     // copies an already existing Matrix
     public <M extends AbstractMatrix<M,F>> Matrix(M B){
 
+        if (B == null){
+            throw new IllegalArgumentException("B is not allowed to be null.");
+        }
+
         entries = new ArrayList<>();
         this.rows = B.rows();
         this.cols = B.cols();
@@ -50,6 +58,34 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             }
         );
     }
+
+    //creates a new MxN-Matrix using an array
+    public Matrix(F[][] values) {
+        
+        if (values == null || values.length == 0 || values[0].length == 0) {
+            throw new IllegalArgumentException("M x N - Matrix should have M,N >= 1");
+        }
+
+        this.rows = values.length;
+        this.cols = values[0].length;
+
+        // check rectangular shape
+        for (int i = 1; i < rows; i++) {
+            if (values[i].length != cols) {
+                throw new IllegalArgumentException("All rows must have the same length.");
+            }
+        }
+        
+        entries = new ArrayList<>();
+        
+        forEachRow(
+            (i) -> {
+                entries.add(new ArrayList<>());
+                forEachCol(j -> entries.get(i).add(values[i][j]));
+            }
+        );
+    }
+
 
     // gettermethod for M
     @Override
