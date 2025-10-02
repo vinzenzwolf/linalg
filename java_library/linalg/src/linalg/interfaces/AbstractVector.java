@@ -74,8 +74,15 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     }
     
     // v = v - c*w     (convencience method used in gauss elimination)
+    @SuppressWarnings("unchecked")
     public V minus_inplace (F c, V w) {
-        return minus_inplace(w.times(c));
+        if (this.size != w.size) {
+            throw new IllegalArgumentException("Dimensions of the two vectors don't match");
+        }
+
+        forEach((i) -> this.set(i, this.get(i).minus(w.get(i).times(c))));
+
+        return (V) this;
     }
 
     // result = c * v
@@ -117,7 +124,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
 
         return result;
     }
-    
+
     //convenience method iterate over elements in vector
     public void forEach(Consumer<Integer> action) {
         for(int i = 0; i < size(); i++) {
