@@ -15,6 +15,7 @@ public class Real implements Scalar<Real>{
         this.value = value;
     }
 
+    @Override
     public double getValue(){
         return value;
     }

@@ -103,6 +103,11 @@ public class Rational implements Scalar<Rational>{
     }
     
     @Override
+    public double getValue() {
+        return nominator.doubleValue() / denominator.doubleValue();
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (this == o) {
             return true;
