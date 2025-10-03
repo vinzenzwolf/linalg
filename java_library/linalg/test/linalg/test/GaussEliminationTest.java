@@ -1,0 +1,227 @@
+package linalg.test;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.Random;
+
+import linalg.implementations.*;
+import linalg.interfaces.*;
+import linalg.algorithms.*;
+
+
+class GaussEliminationTest {
+
+    @Test
+    void testSimple2x2System() {
+        // System: 2x + y = 5,  x + 3y = 6
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(2), new Real(1) },
+            { new Real(1), new Real(3) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(5), new Real(6) });
+
+        GaussElimination<Real> gauss = new GaussElimination<>(A, b);
+        assertTrue(gauss.eliminate());
+        Vector<Real> x = gauss.backSubstitute();
+
+        assertEquals(new Real(1.8), x.get(0));
+        assertEquals(new Real(1.4), x.get(1));
+        assertTrue(gauss.success());
+    }
+
+    @Test
+    void test3x3System() {
+        // System:
+        //  x +  y +  z = 6
+        // 2x -  y +  3z = 14
+        // x +  2y -  z = 2
+        Matrix<Rational> A = new Matrix<>(new Rational[][] {
+            { new Rational(1,1), new Rational(1,1), new Rational(1,1) },
+            { new Rational(2,1), new Rational(-1,1), new Rational(3,1) },
+            { new Rational(1,1), new Rational(2,1), new Rational(-1,1) }
+        });
+        Vector<Rational> b = new Vector<>(new Rational[] { new Rational(6,1), new Rational(14,1), new Rational(2,1) });
+
+        GaussElimination<Rational> gauss = new GaussElimination<>(A, b);
+        assertTrue(gauss.eliminate());
+        Vector<Rational> x = gauss.backSubstitute();
+
+        // Expected solution: x=4, y=0, z=2
+        assertEquals(new Rational(4,1), x.get(0));
+        assertEquals(new Rational(0,1), x.get(1));
+        assertEquals(new Rational(2,1), x.get(2));
+    }
+
+    @Test
+    void testConstructorThrowsOnNonSquareMatrix() {
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(1), new Real(2), new Real(3) },
+            { new Real(4), new Real(5), new Real(6) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+
+        assertThrows(IllegalArgumentException.class, () -> new GaussElimination<>(A, b));
+    }
+
+    @Test
+    void testConstructorThrowsOnDimensionMismatch() {
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(1), new Real(2) },
+            { new Real(3), new Real(4) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2), new Real(3) });
+
+        assertThrows(IllegalArgumentException.class, () -> new GaussElimination<>(A, b));
+    }
+
+    @Test
+    void testSingularMatrixFails() {
+        // Singular: rows are multiples
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(2), new Real(4) },
+            { new Real(1), new Real(2) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(6), new Real(3) });
+
+        GaussElimination<Real> gauss = new GaussElimination<>(A, b);
+        assertFalse(gauss.eliminate());
+        assertFalse(gauss.success());
+
+        // accessors should throw
+        assertThrows(IllegalStateException.class, gauss::getU);
+        assertThrows(IllegalStateException.class, gauss::getc);
+        assertThrows(IllegalStateException.class, gauss::backSubstitute);
+    }
+
+    @Test
+    void testRowExchangeOccurs() {
+        // Pivot at (0,0) is zero → must swap
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(0), new Real(1) },
+            { new Real(1), new Real(1) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+
+        GaussElimination<Real> gauss = new GaussElimination<>(A, b);
+        assertTrue(gauss.eliminate());
+        assertTrue(gauss.rowExchanged());
+    }
+
+    @Test
+    void testAccessorsBeforeEliminationThrow() {
+        Matrix<Real> A = new Matrix<>(new Real[][] {
+            { new Real(1), new Real(0) },
+            { new Real(0), new Real(1) }
+        });
+        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+
+        GaussElimination<Real> gauss = new GaussElimination<>(A, b);
+
+        assertThrows(IllegalStateException.class, gauss::getU);
+        assertThrows(IllegalStateException.class, gauss::getc);
+        assertThrows(IllegalStateException.class, gauss::backSubstitute);
+    }
+
+    @Test
+    void testRandomGaussEliminationRationals() {
+
+        Random rand = new Random();
+
+        double total_residual_norm = 0.0;
+        double worst_residual_norm = 0.0;
+        int number_of_gauss = 0;
+
+        for (int k = 0; k < 100; k++) {
+
+            Rational[][] A_array = new Rational[10][10];
+
+            for (int i = 0; i< 10; i++) {
+                for (int j = 0; j < 10; j++) {
+                    A_array[i][j] = new Rational(rand.nextInt(), rand.nextInt());
+                }
+            }
+
+            Matrix<Rational> A = new Matrix<>(A_array);
+            Vector<Rational> b = new Vector<>(new Rational(0, 1), 10);
+            
+            b.forEach((i) -> b.set(i, new Rational(rand.nextInt(), rand.nextInt())));
+
+            GaussElimination<Rational> ge = new GaussElimination<>(A, b);
+            boolean success = ge.eliminate();
+            
+            if (!success) {
+                assertThrows(IllegalArgumentException.class, () -> ge.backSubstitute());
+            } else {
+
+                Vector<Rational> x = ge.backSubstitute();
+                double residual_norm = A.times(x).minus(b).euclideanNorm();
+
+                number_of_gauss++;
+                total_residual_norm += residual_norm;
+
+                if (residual_norm > worst_residual_norm) {
+                    worst_residual_norm = residual_norm;
+                }
+
+            }
+
+        }
+
+        System.out.println(" - - - - - - - - - - - - ");
+        System.out.println("Tested " + number_of_gauss + " random 10 x 10 rational matrices.");
+        System.out.println("Mean residual norm: " + total_residual_norm/number_of_gauss);
+        System.out.println("Worst residual norm: " + worst_residual_norm);
+    }
+
+    @Test
+    void testRandomGaussEliminationReals() {
+
+        Random rand = new Random();
+
+        double total_residual_norm = 0.0;
+        double worst_residual_norm = 0.0;
+        int number_of_gauss = 0;
+
+        for (int k = 0; k < 1000; k++) {
+
+            Real[][] A_array = new Real[100][100];
+
+            for (int i = 0; i< 100; i++) {
+                for (int j = 0; j < 100; j++) {
+                    A_array[i][j] = new Real(rand.nextDouble());
+                }
+            }
+
+            Matrix<Real> A = new Matrix<>(A_array);
+            Vector<Real> b = new Vector<>(new Real(0.0), 100);
+            
+            b.forEach((i) -> b.set(i, new Real(rand.nextDouble())));
+
+            GaussElimination<Real> ge = new GaussElimination<>(A, b);
+            boolean success = ge.eliminate();
+            
+            if (!success) {
+                assertThrows(IllegalArgumentException.class, () -> ge.backSubstitute());
+            } else {
+
+                Vector<Real> x = ge.backSubstitute();
+                double residual_norm = A.times(x).minus(b).euclideanNorm();
+
+                number_of_gauss++;
+                total_residual_norm += residual_norm;
+
+                if (residual_norm > worst_residual_norm) {
+                    worst_residual_norm = residual_norm;
+                }
+
+            }
+
+        }
+        System.out.println(" - - - - - - - - - - - - ");
+        System.out.println("Tested " + number_of_gauss + " random 100x100 real matrices.");
+        System.out.println("Mean residual norm: " + total_residual_norm/number_of_gauss);
+        System.out.println("Worst residual norm: " + worst_residual_norm);
+    }
+
+}

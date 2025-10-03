@@ -28,17 +28,25 @@ public class GaussElimination<F extends Scalar<F>> {
         this.rowExchanged = false;
     }
 
+    // implements gauss elimination according to lecture notes part 1, Algorithm 2
+    // returns if the elimination succeeded
     public boolean eliminate(){
 
+        //eliminate in column j
         for (int j = 0; j < U.rows(); j++) {
+            
+            //try to change rows if pivot element is zero
             if (U.get(j, j).isZero()) {
 
+                //look through all possible rows under the current row
                 for (int k = j+1; k <= U.rows(); k++) {
                     
+                    //we arrived at the end of the matrix and didn't find a suitable row -> elimination failed
                     if (k == U.rows()) {
                         return success = false;
                     }
                     
+                    //we found a suitable row k and exchange it with row j
                     if (!U.get(k,j).isZero()){
                         U.exchangeRows(j, k);
                         rowExchanged = true;
@@ -47,15 +55,79 @@ public class GaussElimination<F extends Scalar<F>> {
                 }
             }
 
+            //do row operations to set all entries below the pivot to zero
             for (int i = j+1; i < U.rows(); i++) {
                 
+                // calculate lambda such that u_{i,j} - lambda * u_{j,j} = 0
                 F lambda = U.get(i, j).dividedBy(U.get(j, j));
                 
-                U.getRow(i).minus_inplace(U.getRow(j).times(lambda));
+                // do the row operation to set an entry below the pivot to zero
+                U.getRow(i).minus_inplace(lambda, U.getRow(j));
                 
+                // apply the same row operation on c
                 c.set(i, c.get(i).minus(c.get(j).times(lambda)));
+
+                // make sure that the entry below is zero and not a value very close to 0
+                // (this numerical instability can occur when calculating with floating point values)
+                U.set(i, j, U.get(i,j).zero());
             }
         }
         return success = true;
     }
+
+    // getter method for U
+    public Matrix<F> getU() {
+        if (!success) {
+            throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
+        }
+
+        return new Matrix<>(U);
+    }
+
+    // getter method for c
+    public Vector<F> getc() {
+        if (!success) {
+            throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
+        }
+        
+        return new Vector<>(c);
+    }
+
+    //returns true <=> gauss elimination succeeded
+    public boolean success(){
+        return success;
+    }
+
+    //returns if rows had to be changed during gauss elimination
+    public boolean rowExchanged() {
+        return rowExchanged;
+    }
+
+    // implements back substitution according to lecture notes part 1, Algorithm 1
+    public Vector<F> backSubstitute(){
+
+        if (!success) {
+            throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
+        }
+        
+        int m = x.size();
+        
+        // initialize x to zero
+        x.forEach((i) -> x.set(i, x.get(0).zero()));
+
+        for (int i = m-1; i >= 0; i--) {
+            
+            F sum = x.get(0).zero();
+
+            for (int j = i+1; j < m; j++) {
+                sum = sum.plus(U.get(i, j).times(x.get(j)));
+            }
+
+            x.set(i, c.get(i).minus(sum).dividedBy(U.get(i, i)));
+
+        }
+
+        return new Vector<>(x);
+    }
+
 }
