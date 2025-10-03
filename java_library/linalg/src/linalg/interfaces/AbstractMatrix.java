@@ -31,7 +31,9 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
     RowVector<F,M> getRow(int i);              // returns row-view of i-th row (behaves similar to a vector)
     ColumnVector<F,M> getColumn(int j);        // returns column-view of j-th column (behaves similar to a vector)
     M transpose();                             // result = A^T
-
+    M identity();                              // returns the identity matrix of the same size (if A is a square matrix)
+    M inverse();                               // returns the inverse of A (if A is square and regular), otherwise throws an exception
+    
     /*
      * Check Properties of a Matrix
     */

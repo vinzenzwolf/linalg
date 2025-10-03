@@ -3,6 +3,7 @@ package linalg.implementations;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import linalg.algorithms.GaussElimination;
 import linalg.interfaces.*;
 
 //TODO: ADD comment that all methods are immutable (return a copy) beside set
@@ -85,7 +86,6 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             }
         );
     }
-
 
     // gettermethod for M
     @Override
@@ -222,6 +222,60 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return result;
     }
 
+    // returns the identity matrix of the same size (if A is a square matrix), otherwise throws an exception
+    @Override
+    public Matrix<F> identity(){
+
+        if (!isSquare()) {
+            throw new ArithmeticException("This is not a square matrix");
+        }
+
+        Matrix<F> I = new Matrix<>(this);
+
+        I.forEach((i, j) -> {
+            if (i.equals(j)) {
+                I.set(i, j, I.get(0,0).one());
+            } else {
+                I.set(i, j, I.get(0,0).zero());
+            }
+        });
+
+        return I;
+    }
+    
+    // returns the inverse of A (if A is square and regular), otherwise throws an exception
+    // see lecture notes part 1, Algorithm 4
+    @Override
+    public Matrix<F> inverse() {
+
+        if (!isSquare()) {
+            throw new ArithmeticException("This matrix is nonsquare and hence not invertible");
+        }
+
+        GaussElimination<F> gauss = new GaussElimination<>(this, this.identity());
+        boolean success = gauss.eliminate();
+
+        if (!success) {
+            throw new ArithmeticException("This matrix is singular");
+        }
+
+        Matrix<F> inv = new Matrix<>(this);
+
+        int m = cols();
+
+        for(int j = 0; j < m; j++) {
+            // solve U * x = c_j 
+            Vector<F> x_j = gauss.backSubstitute(j);
+
+            // copy the results into the inverse
+            for (int i = 0; i < m; i++) {
+                inv.set(i, j, x_j.get(i));
+            }
+        }
+
+        return inv;
+    }
+    
     // checks if this matrix is square 
     @Override
     public boolean isSquare() {
