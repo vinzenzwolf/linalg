@@ -2,6 +2,8 @@ package linalg.test;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.Random;
 import linalg.implementations.*;
 import linalg.interfaces.*;
 
@@ -211,7 +213,7 @@ class MatrixTest {
     }
 
     @Test
-    public void testExchangeRows() {
+    void testExchangeRows() {
         // Create a 2x3 matrix
         Matrix<Real> A = new Matrix<>(new Real(0), 2, 3);
 
@@ -237,6 +239,38 @@ class MatrixTest {
         assertEquals(new Real(1), A.get(1, 0));
         assertEquals(new Real(2), A.get(1, 1));
         assertEquals(new Real(3), A.get(1, 2));
+    }
+
+    @Test
+    void testInverseOnRationals() {
+        Random rand = new Random();
+
+        double total_residual_norm = 0.0;
+        double worst_residual_norm = 0.0;
+        int number_of_gauss = 0;
+
+        for (int k = 0; k < 10; k++) {
+
+            Rational[][] A_array = new Rational[10][10];
+
+            for (int i = 0; i< 10; i++) {
+                for (int j = 0; j < 10; j++) {
+                    A_array[i][j] = new Rational(rand.nextInt(), rand.nextInt());
+                }
+            }
+
+            Matrix<Rational> A = new Matrix<>(A_array);
+
+            // this test assumes A to be invertible (chances are high :) ) 
+            Matrix<Rational> A_inv = A.inverse();
+
+            Matrix<Rational> I = A.identity();
+
+            assertEquals(A.times(A_inv), I);
+
+        }
+
+
     }
 
     private static Matrix<Real> matrixOf(double[][] values) {
