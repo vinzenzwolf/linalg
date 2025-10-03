@@ -5,12 +5,12 @@ import linalg.interfaces.*;
 
 public class GaussElimination<F extends Scalar<F>> {
 
-    private final Matrix<F> U;
-    private final Vector<F> c;
-    private final Matrix<F> C;
-    private Vector<F> x;
-    private boolean success;
-    private boolean rowExchanged;
+    private final Matrix<F> U;          // stores the upper triangular matrix U
+    private final Vector<F> c;          // stores the transformed vector on the left side of gauss elimination
+    private final Matrix<F> C;          // stores the collection of transformed vector on the left side of gauss elimination
+    private Vector<F> x;                // stores the solution after the backElimination
+    private boolean success;            // stores the success of gauss elimination
+    private boolean rowExchanged;       // stores if there were row changes during gauss elimination
     private boolean matrixMode;         // used for internal state -> matrixMode <=> gauss elimination with m right hand sides
 
     // constructor used for single gauss elimation
@@ -47,7 +47,7 @@ public class GaussElimination<F extends Scalar<F>> {
         this.U = new Matrix<>(A);  
         this.c = null;
         this.C = new Matrix<>(B);
-        this.x = null;
+        this.x = new Vector<>(A.get(0, 0).zero(), A.cols());
         this.success = false;
         this.rowExchanged = false;
         this.matrixMode = true;
@@ -202,6 +202,10 @@ public class GaussElimination<F extends Scalar<F>> {
             throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
         }
         
+        if (matrixMode) {
+            throw new IllegalStateException("gauss elimination with m right hand sides was called before, use backSubstitute(int i) to solve for a particular column");
+        }
+
         int m = x.size();
         
         // initialize x to zero
@@ -222,4 +226,33 @@ public class GaussElimination<F extends Scalar<F>> {
         return new Vector<>(x);
     }
 
+    // implements back substitution in matrix mode to solve for U * x = c_k where where c_k is the kth column of C
+    public Vector<F> backSubstitute(int k) {
+        if (!success) {
+            throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
+        }
+        
+        if (!matrixMode) {
+            throw new IllegalStateException("simple gauss elimination was called before, use backSubstitute() to solve for U * x = c");
+        }
+
+        int m = x.size();
+        
+        // initialize x to zero
+        x.forEach((i) -> x.set(i, x.get(0).zero()));
+
+        for (int i = m-1; i >= 0; i--) {
+            
+            F sum = x.get(0).zero();
+
+            for (int j = i+1; j < m; j++) {
+                sum = sum.plus(U.get(i, j).times(x.get(j)));
+            }
+
+            x.set(i, C.get(i,k).minus(sum).dividedBy(U.get(i, i)));
+
+        }
+
+        return new Vector<>(x);
+    }
 }
