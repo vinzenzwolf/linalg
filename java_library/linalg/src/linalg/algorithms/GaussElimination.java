@@ -36,11 +36,11 @@ public class GaussElimination<F extends Scalar<F>> {
     // constructor used for gauss elimination with m right-hand sides
     public GaussElimination(Matrix<F> A, Matrix<F> B) {
 
-        if (!A.isSquare() || !C.isSquare()) {
+        if (!A.isSquare() || !B.isSquare()) {
             throw new IllegalArgumentException("Gauss elimination is only defined on square matrices.");
         }
 
-        if (A.rows() != C.rows()) {
+        if (A.rows() != B.rows()) {
             throw new IllegalArgumentException("Matrices should have the same dimensions.");
         }
 
@@ -172,6 +172,7 @@ public class GaussElimination<F extends Scalar<F>> {
         return new Vector<>(c);
     }
 
+    // getter method for C
     public Matrix<F> getC() {
         if (!success) {
             throw new IllegalStateException("Either elimination() wasn't called before or it failed.");
