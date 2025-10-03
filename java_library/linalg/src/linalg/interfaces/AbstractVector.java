@@ -125,6 +125,17 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return result;
     }
 
+    // returns the euclidean norm of the vector as (approximate) double value
+    public double euclideanNorm(){
+        double norm = 0.0;
+
+        for (int i = 0; i < size(); i++) {
+              norm += get(i).getValue() * get(i).getValue();
+        }
+
+        return Math.sqrt(norm);
+    }
+
     //convenience method iterate over elements in vector
     public void forEach(Consumer<Integer> action) {
         for(int i = 0; i < size(); i++) {
