@@ -370,7 +370,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
                 sb.append(String.format("%6s", "\u2026"));
             }
 
-            sb.append(String.format("%6s", get(i, rows-1).toString()));
+            sb.append(String.format("%6s", get(i, cols-1).toString()));
             sb.append("\n");
         }
         
