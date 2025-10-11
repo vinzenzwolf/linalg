@@ -18,6 +18,11 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     protected final F scalar; 
 
     protected AbstractVector(int size, F scalar) {
+        
+        if (size < 0) {
+            throw new IllegalArgumentException("Size has to be non-negative");
+        }
+        
         this.size = size;
         this.scalar = scalar.zero();
     }
@@ -44,7 +49,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
             throw new IllegalArgumentException("Dimensions of the two vectors don't match");
         }
 
-        V result = newInstance(size, get(0).zero());
+        V result = newInstance(size, scalar.zero());
         
         forEach((i) -> result.set(i, this.get(i).plus(w.get(i))));
 
@@ -87,7 +92,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
 
     // result = c * v
     public V times(F c) {
-        V result = newInstance(size, get(0).zero());
+        V result = newInstance(size, scalar.zero());
         
         forEach((i) -> result.set(i, this.get(i).times(c)));
 
@@ -104,7 +109,7 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     // result = -v
     public V negate() {
 
-        V result = newInstance(size, get(0).zero());
+        V result = newInstance(size, scalar.zero());
         forEach((i) -> result.set(i, get(i).negate()));
         
         return result;
@@ -143,9 +148,18 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         }
     }
 
+    //getter method for the scalar type of the vector
+    public F getScalar(){
+        return scalar;
+    }
+
     @Override
     public String toString(){
         
+        if (size == 0) {
+            return "[]";
+        }
+
         StringBuilder sb = new StringBuilder();
 
         sb.append("[");

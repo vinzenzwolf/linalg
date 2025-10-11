@@ -25,19 +25,14 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
         }
     }
 
-    public Vector(F[] vector_as_array) {
-        super(vector_as_array.length, vector_as_array[0].zero());
-        
-        if (vector_as_array.length == 0) {
-            throw new IllegalArgumentException("Dimension of vector must be at least 1");
-        }
-
+    public Vector(F scalar, F[] vector_as_array) {
+        super(vector_as_array.length, scalar.zero());
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
     }
 
     //copies an already existing Vector w
     public Vector(Vector<F> w) {
-       super(w.size(), w.get(0).zero());
+       super(w.size(), w.getScalar().zero());
        
        entries = new ArrayList<>(w.size());
        

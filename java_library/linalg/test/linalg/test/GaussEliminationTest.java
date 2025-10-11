@@ -19,7 +19,7 @@ class GaussEliminationTest {
             { new Real(2), new Real(1) },
             { new Real(1), new Real(3) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(5), new Real(6) });
+        Vector<Real> b = new Vector<>(new Real(0),new Real[] { new Real(5), new Real(6) });
 
         GaussElimination<Real> gauss = new GaussElimination<>(A, b);
         assertTrue(gauss.eliminate());
@@ -41,7 +41,7 @@ class GaussEliminationTest {
             { new Rational(2,1), new Rational(-1,1), new Rational(3,1) },
             { new Rational(1,1), new Rational(2,1), new Rational(-1,1) }
         });
-        Vector<Rational> b = new Vector<>(new Rational[] { new Rational(6,1), new Rational(14,1), new Rational(2,1) });
+        Vector<Rational> b = new Vector<>(new Rational(0,1),new Rational[] { new Rational(6,1), new Rational(14,1), new Rational(2,1) });
 
         GaussElimination<Rational> gauss = new GaussElimination<>(A, b);
         assertTrue(gauss.eliminate());
@@ -59,7 +59,7 @@ class GaussEliminationTest {
             { new Real(1), new Real(2), new Real(3) },
             { new Real(4), new Real(5), new Real(6) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+        Vector<Real> b = new Vector<>(new Real(0), new Real[] { new Real(1), new Real(2) });
 
         assertThrows(IllegalArgumentException.class, () -> new GaussElimination<>(A, b));
     }
@@ -70,7 +70,7 @@ class GaussEliminationTest {
             { new Real(1), new Real(2) },
             { new Real(3), new Real(4) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2), new Real(3) });
+        Vector<Real> b = new Vector<>(new Real(0), new Real[] { new Real(1), new Real(2), new Real(3) });
 
         assertThrows(IllegalArgumentException.class, () -> new GaussElimination<>(A, b));
     }
@@ -82,7 +82,7 @@ class GaussEliminationTest {
             { new Real(2), new Real(4) },
             { new Real(1), new Real(2) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(6), new Real(3) });
+        Vector<Real> b = new Vector<>(new Real(0), new Real[] { new Real(6), new Real(3) });
 
         GaussElimination<Real> gauss = new GaussElimination<>(A, b);
         assertFalse(gauss.eliminate());
@@ -101,7 +101,7 @@ class GaussEliminationTest {
             { new Real(0), new Real(1) },
             { new Real(1), new Real(1) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+        Vector<Real> b = new Vector<>(new Real(0), new Real[] { new Real(1), new Real(2) });
 
         GaussElimination<Real> gauss = new GaussElimination<>(A, b);
         assertTrue(gauss.eliminate());
@@ -114,7 +114,7 @@ class GaussEliminationTest {
             { new Real(1), new Real(0) },
             { new Real(0), new Real(1) }
         });
-        Vector<Real> b = new Vector<>(new Real[] { new Real(1), new Real(2) });
+        Vector<Real> b = new Vector<>(new Real(0), new Real[] { new Real(1), new Real(2) });
 
         GaussElimination<Real> gauss = new GaussElimination<>(A, b);
 

@@ -121,6 +121,43 @@ class VectorTest {
         assertEquals("[1.0, 2.0, 3.0]", vectorOf(1.0, 2.0, 3.0).toString());
     }
 
+    @Test
+    void vectorsWithZeroDimension(){
+
+        Vector<Real> v = new Vector<>(new Real(0),0);
+
+        // v == v
+        assertEquals(v, v);
+
+        // c*v = v
+        assertEquals(v.times(new Real(100)), v);
+
+        // v+v == v
+        assertEquals(v.plus(v), v);
+
+        // v (+) v == v
+        assertEquals(v.plus_inplace(v),v);
+
+        // v-v == v
+        assertEquals(v.minus(v), v);
+
+        // v(-)v == v
+        assertEquals(v.minus_inplace(v), v);
+
+        // v (-) 10*v == v
+        assertEquals(v.minus_inplace(new Real(10), v), v);
+
+        // -v == v
+        assertEquals(v.negate(), v);
+
+        // v^Tv = 0
+        assertEquals(v.scalarProduct(v), new Real(0));
+
+        // ||v||_2 = 0
+        assertEquals(v.euclideanNorm(), 0.0); 
+
+    }
+
     private static Vector<Real> vectorOf(double... values) {
         Real zero = new Real(0.0);
         Vector<Real> vector = new Vector<>(zero, values.length);
