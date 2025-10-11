@@ -6,8 +6,8 @@ import linalg.interfaces.*;
 public class GaussElimination<F extends Scalar<F>> {
 
     private final Matrix<F> U;          // stores the upper triangular matrix U
-    private final Vector<F> c;          // stores the transformed vector on the left side of gauss elimination
-    private final Matrix<F> C;          // stores the collection of transformed vector on the left side of gauss elimination
+    private final Vector<F> c;          // stores the transformed vector on the right side of gauss elimination
+    private final Matrix<F> C;          // stores the collection of transformed vector on the right side of gauss elimination
     private Vector<F> x;                // stores the solution after the backElimination
     private boolean success;            // stores the success of gauss elimination
     private boolean rowExchanged;       // stores if there were row changes during gauss elimination
