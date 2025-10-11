@@ -22,6 +22,10 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         if (size < 0) {
             throw new IllegalArgumentException("Size has to be non-negative");
         }
+
+        if (scalar == null){
+            throw new IllegalArgumentException("scalar is not allowed to be null.");
+        }
         
         this.size = size;
         this.scalar = scalar.zero();
