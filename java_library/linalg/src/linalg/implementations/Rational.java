@@ -127,6 +127,18 @@ public class Rational implements Scalar<Rational>{
     }
 
     @Override
+    public int compareTo(Rational other) {
+        
+        // this == (a/b)
+        // other == (c/d)
+        // (a/b) < (c/d) <=> a*d < b*c (with b,c > 0)
+        BigInteger ad = this.getNominator().multiply(other.getDenominator());
+        BigInteger bc = this.getDenominator().multiply(other.getNominator());
+        
+        return ad.compareTo(bc);
+    }
+
+    @Override
     public String toString(){
         
         if (denominator.equals(BigInteger.ONE)) {

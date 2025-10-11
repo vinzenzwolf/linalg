@@ -77,6 +77,11 @@ public class Real implements Scalar<Real>{
     }
 
     @Override
+    public int compareTo(Real other) {
+        return Double.compare(this.getValue(), other.getValue());
+    }
+
+    @Override
     public int hashCode() {
         return Double.hashCode(value);
     }

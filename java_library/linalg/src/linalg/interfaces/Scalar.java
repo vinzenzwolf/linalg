@@ -7,7 +7,7 @@ package linalg.interfaces;
  * See: https://en.wikipedia.org/wiki/Field_(mathematics) or script "Diskrete Mathematik"
 */
 
-public interface Scalar<F extends Scalar<F>> {
+public interface Scalar<F extends Scalar<F>> extends Comparable<F>{
 
     // f == this
 
@@ -42,4 +42,8 @@ public interface Scalar<F extends Scalar<F>> {
     default boolean isZero() {
         return this.equals(zero());
     }
+
+    // overwrite compareTo function
+    @Override
+    int compareTo(F other);
 }
