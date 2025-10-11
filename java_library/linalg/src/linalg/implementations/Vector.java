@@ -26,7 +26,7 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
     }
 
     public Vector(F scalar, F[] vector_as_array) {
-        super(vector_as_array.length, scalar.zero());
+        super(vector_as_array.length, scalar);
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
     }
 
