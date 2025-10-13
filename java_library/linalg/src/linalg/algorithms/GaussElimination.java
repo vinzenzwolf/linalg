@@ -31,7 +31,7 @@ public class GaussElimination<F extends Scalar<F>> {
         this.U = new Matrix<>(A);
         this.c = new Vector<>(b);
         this.C = null;
-        this.x = new Vector<>(c.get(0).zero(), c.size());
+        this.x = new Vector<>(c.getScalar().zero(), c.size());
         this.success = false;
         this.rowExchanged = false;
         this.matrixMode = false;
@@ -55,7 +55,7 @@ public class GaussElimination<F extends Scalar<F>> {
         this.U = new Matrix<>(A);  
         this.c = null;
         this.C = new Matrix<>(B);
-        this.x = new Vector<>(A.get(0, 0).zero(), A.cols());
+        this.x = new Vector<>(A.getScalar().zero(), A.cols());
         this.success = false;
         this.rowExchanged = false;
         this.matrixMode = true;
@@ -181,11 +181,11 @@ public class GaussElimination<F extends Scalar<F>> {
         int m = x.size();
         
         // initialize x to zero
-        x.forEach((i) -> x.set(i, x.get(0).zero()));
+        x.forEach((i) -> x.set(i, x.getScalar().zero()));
 
         for (int i = m-1; i >= 0; i--) {
             
-            F sum = x.get(0).zero();
+            F sum = x.getScalar().zero();
 
             for (int j = i+1; j < m; j++) {
                 sum = sum.plus(U.get(i, j).times(x.get(j)));
@@ -211,11 +211,11 @@ public class GaussElimination<F extends Scalar<F>> {
         int m = x.size();
         
         // initialize x to zero
-        x.forEach((i) -> x.set(i, x.get(0).zero()));
+        x.forEach((i) -> x.set(i, x.getScalar().zero()));
 
         for (int i = m-1; i >= 0; i--) {
             
-            F sum = x.get(0).zero();
+            F sum = x.getScalar().zero();
 
             for (int j = i+1; j < m; j++) {
                 sum = sum.plus(U.get(i, j).times(x.get(j)));
