@@ -10,15 +10,24 @@ public class RowVector<
     private final M A;          //matrix view 
     private final int row;      //row index
     
-
     public RowVector(M A, int row) {
-        super(A.cols(), A.get(0,0).zero());
+        super(checkNotNull(A).cols(), checkNotNull(A).getScalar().zero());
+        
+        if (row < 0 || row >= A.rows()){
+            throw new IndexOutOfBoundsException("Cannot construct a RowVector where the row-index is out of bounds");
+        }
+        
         this.A = A;
         this.row = row;
     }
 
    @Override
     public void set(int j, F x) {
+        
+        if (x == null) {
+            throw new IllegalArgumentException("Not allowed to set an element in a vector to null");
+        }
+        
         A.set(row, j, x);
     }
 
@@ -61,11 +70,19 @@ public class RowVector<
     //returns a copy of the row as Vector
     public Vector<F> asVector() {
 
-        Vector<F> copy = new Vector<>(get(0).zero(),size);
+        Vector<F> copy = new Vector<>(scalar.zero(),size);
 
         forEach((j) -> copy.set(j, this.get(j)));
 
         return copy;
+    }
+    
+    // null checker for Matrix in constructor 
+    private static <T> T checkNotNull(T obj) {
+        if (obj == null){
+            throw new IllegalArgumentException("Matrix A must not be null");
+        }
+        return obj;
     }
 
 }

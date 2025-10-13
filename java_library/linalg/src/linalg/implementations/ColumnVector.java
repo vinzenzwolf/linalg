@@ -12,13 +12,23 @@ public class ColumnVector<
     
 
     public ColumnVector(M A, int col) {
-        super(A.rows(), A.get(0, 0).zero());
+        super(checkNotNull(A).rows(), checkNotNull(A).getScalar().zero());
+        
+        if (col < 0 || col >= A.cols()){
+            throw new IndexOutOfBoundsException("Cannot construct a ColumnVector where the column-index is out of bounds");
+        }
+        
         this.A = A;
         this.col = col;
     }
 
    @Override
     public void set(int i, F x) {
+        
+        if (x == null) {
+            throw new IllegalArgumentException("Not allowed to set an element in a vector to null");
+        }
+        
         A.set(i, col, x);
     }
 
@@ -61,11 +71,19 @@ public class ColumnVector<
     //returns a copy of the column as Vector
     public Vector<F> asVector() {
 
-        Vector<F> copy = new Vector<>(get(0).zero(),size);
+        Vector<F> copy = new Vector<>(scalar.zero(),size);
 
         forEach((i) -> copy.set(i, this.get(i)));
 
         return copy;
     }
+
+    // null checker for Matrix in constructor 
+    private static <T> T checkNotNull(T obj) {
+        if (obj == null){
+            throw new IllegalArgumentException("Matrix A must not be null");
+        }
+        return obj;
+    }   
     
 }
