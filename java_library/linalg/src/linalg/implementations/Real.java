@@ -88,6 +88,20 @@ public class Real implements Scalar<Real>{
 
     @Override
     public String toString(){
-        return Double.toString(value);
+        
+        // represent integer values without dot/comma
+        if (value == Math.rint(value)) {
+            return String.format("%.0f", value);
+        }
+
+        // scientific notation for big/small values
+        if (Math.abs(value) >= 1e6 || (Math.abs(value) < 1e-4)) {
+            return String.format("%.3e", value); 
+        }
+        
+        return String.format("%.6f", value)               // display 6 places after komma
+                     .replaceAll("0+$", "")    // remove unecessary 0s
+                     .replaceAll("\\.$", "");  // remove unnecessary dots
+    
     }
 }
