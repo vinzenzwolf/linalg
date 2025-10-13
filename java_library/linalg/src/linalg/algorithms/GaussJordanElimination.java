@@ -13,6 +13,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     private int rank;                       // stores the rank
     private List<Integer> pivotColumns;     // stores the column indices of the pivot elements
     private boolean matrixMode;             // stores the state (if RHS is a vector or a matrix)
+    private boolean decompMode;             // stores the state (if there is no RHS)
     private boolean done;                   // stores the internal state of the elimination (used for IllegalStateExceptions)
 
     // constructor used for single gauss jordan elimination
@@ -32,6 +33,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         this.rank = 0;
         this.pivotColumns = new ArrayList<>();
         this.matrixMode = false;
+        this.decompMode = false;
         this.done = false;
     }
 
@@ -39,7 +41,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     public GaussJordanElimination(Matrix<F> A, Matrix<F> B) {
         
         if (A == null || B == null) {
-            throw new IllegalArgumentException("There is a null Matrix.");
+            throw new IllegalArgumentException("Null input is not supported.");
         }
 
         if (A.rows() != B.rows() || !B.isSquare()) {
@@ -52,6 +54,24 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         this.rank = 0;
         this.pivotColumns = new ArrayList<>();
         this.matrixMode = true;
+        this.decompMode = false;
+        this.done = false;
+    }
+
+    // constructor used for gauss jordan elimination for Matrix decomposition (without RHS)
+    public GaussJordanElimination(Matrix<F> A) {
+
+        if (A == null) {
+            throw new IllegalArgumentException("Null input is not supported");
+        }
+
+        this.R = new Matrix<>(A);
+        this.c = null;
+        this.C = null;
+        this.rank = 0;
+        this.pivotColumns = new ArrayList<>();
+        this.matrixMode = false;
+        this.decompMode =true;
         this.done = false;
     }
 
@@ -83,6 +103,8 @@ public class GaussJordanElimination<F extends Scalar<F>> {
                         
                         if (matrixMode) {
                             C.exchangeRows(s, k);
+                        } else if (decompMode){
+                            // there is no RHS
                         } else {
                             F temp = c.get(s);
                             c.set(s, c.get(k));
@@ -109,7 +131,9 @@ public class GaussJordanElimination<F extends Scalar<F>> {
             //apply the same rowoperation to the RHS
             if (matrixMode) {
                 C.getRow(s).times_inplace(pivot.inverse());
-            } else{
+            } else if (decompMode){
+                // there is no RHS
+            }else{
                 c.set(s, c.get(s).dividedBy(pivot));
             }
 
@@ -124,6 +148,8 @@ public class GaussJordanElimination<F extends Scalar<F>> {
                 
                 if (matrixMode) {
                     C.getRow(i).minus_inplace(pivot, C.getRow(s));
+                } else if (decompMode){
+                    // there is no RHS
                 } else {
                     c.set(i, c.get(i).minus(pivot.times(c.get(s))));
                 }
@@ -192,6 +218,11 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         //clean up RHS (set values close to 0 to 0)
         Real epsilon = new Real(0.00000001);
         
+        if (decompMode) {
+            //there is no RHS
+            return;
+        }
+
         if (matrixMode) {
 
             for (int i = rank; i < C.rows(); i++) {
@@ -227,6 +258,10 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         if (matrixMode) {
             throw new IllegalStateException("This object was initialized with M right-hand sides. Call directSolution(k) to get the solution for the k-th column");
         }
+
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
+        }
         
         if (!solvable()) {
             throw new ArithmeticException("This system is not solvable");
@@ -247,6 +282,10 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     public Vector<F> directSolution(int k) {
         if (!done) {
             throw new IllegalStateException("Use first eliminate() funtion to apply Gauss Jordan elimination");
+        }
+
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
         }
         
         if (!matrixMode) {
@@ -288,6 +327,10 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         if (matrixMode) {
             throw new IllegalStateException("Object was initialized with M RHS, hence use getC() after eliminate() to see adjusted RHS matrix");
         }
+
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
+        }
         
         return new Vector<>(c);
     }
@@ -299,10 +342,13 @@ public class GaussJordanElimination<F extends Scalar<F>> {
             throw new IllegalStateException("Use first eliminate() to calculate C.");
         }
 
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
+        }
+
         if (!matrixMode) {
             throw new IllegalStateException("Object was initialized with vector on RHS, hence use getc() after eliminate() to see adjusted vector on RHS");
         }
-
         return new Matrix<>(C);
     }
 
@@ -326,6 +372,10 @@ public class GaussJordanElimination<F extends Scalar<F>> {
             throw new IllegalStateException("This object is initialized as GJE with a collection of vectors on the RHS. Call solvable(int k) to find out if there is a solution for the k-th vector");
         }
 
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
+        }
+
         // Check in RREF if any zero-row in R has a nonzero entry in c
         for (int i = rank; i < R.rows(); i++) {
             if (!c.get(i).isZero()) {
@@ -341,6 +391,10 @@ public class GaussJordanElimination<F extends Scalar<F>> {
 
         if (!done) {
             throw new IllegalStateException("Call eliminate() first");
+        }
+        
+        if (decompMode) {
+            throw new IllegalStateException("There is no RHS");
         }
 
         if (!matrixMode) {
