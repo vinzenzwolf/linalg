@@ -147,8 +147,8 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     // used to handle numerical issues with floating point arithmetic
     private void cleanUpNumericalIssues(){
 
-        F zero = R.get(0, 0).zero();
-        F one = R.get(0, 0).one();
+        F zero = R.getScalar().zero();
+        F one = R.getScalar().one();
 
         // only apply the following changes if it is a Real matrix
         if (!(zero instanceof Real)) {
@@ -233,7 +233,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         }
 
         // initialize x as zerovector of dimension F^N
-        Vector<F> x = new Vector<>(R.get(0, 0).zero(), R.cols());
+        Vector<F> x = new Vector<>(R.getScalar().zero(), R.cols());
 
         // x_j_i = c_i
         for (int i = 0; i < rank; i++) {
@@ -258,7 +258,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         }
         
         // initialize x as zerovector of dimension F^N
-        Vector<F> x = new Vector<>(R.get(0, 0).zero(), R.cols());
+        Vector<F> x = new Vector<>(R.getScalar().zero(), R.cols());
 
         // x_j_i = c_i (i-th value of the k-th column vector)
         for (int i = 0; i < rank; i++) {
