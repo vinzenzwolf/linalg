@@ -17,12 +17,13 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     private final List<List<F>> entries;    // data structure to store values (could be implemented different)
     private final int rows;                 // M == rows
     private final int cols;                 // N == cols
+    private final F scalar;                 // store the scalar type of a matrix
 
     // creates a new MxN-Matrix with each value initialized with val
     public Matrix(F val, int rows, int cols) {
 
-        if (rows <= 0 || cols <= 0) {
-            throw new IllegalArgumentException("M x N - Matrix should have M,N greater or equal 1.");
+        if (rows < 0 || cols < 0) {
+            throw new IllegalArgumentException("M x N - Matrix should have non negative M,N.");
         }
 
         if (val == null){
@@ -32,6 +33,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         entries = new ArrayList<>();
         this.rows = rows;
         this.cols = cols;
+        this.scalar = val.zero();
 
         forEachRow(
             (i) -> {
@@ -42,7 +44,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     }
     
     // copies an already existing Matrix
-    public <M extends AbstractMatrix<M,F>> Matrix(M B){
+    public Matrix(Matrix<F> B){
 
         if (B == null){
             throw new IllegalArgumentException("B is not allowed to be null.");
@@ -51,6 +53,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         entries = new ArrayList<>();
         this.rows = B.rows();
         this.cols = B.cols();
+        this.scalar = B.getScalar();
 
         forEachRow(
             (i) -> {
@@ -60,15 +63,16 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         );
     }
 
-    //creates a new MxN-Matrix using an array
+    //creates a new MxN-Matrix (with M,N >= 1) using an array (convenience function)
     public Matrix(F[][] values) {
         
         if (values == null || values.length == 0 || values[0].length == 0) {
-            throw new IllegalArgumentException("M x N - Matrix should have M,N >= 1");
+            throw new IllegalArgumentException("To create a Matrix with at least one dimension =0, use Matrix(F val, int rows, int cols) constructor");
         }
 
         this.rows = values.length;
         this.cols = values[0].length;
+        this.scalar = values[0][0].zero();
 
         // check rectangular shape
         for (int i = 1; i < rows; i++) {
@@ -108,7 +112,18 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     // set the element (i,j) to a specific value
     @Override
     public void set(int i, int j, F value) {
+        
+        if (value == null) {
+            throw new IllegalArgumentException("Not allowed to set an element in a matrix to null");
+        }
+
         entries.get(i).set(j, value);
+    }
+
+    // access the field type of the matrix
+    @Override
+    public F getScalar(){
+        return scalar;
     }
 
     // result = A + B (elementwise)
@@ -118,7 +133,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             throw new IllegalArgumentException("Matrices must have the same Dimensions");
         }
 
-        Matrix <F> result = new Matrix<>(get(0,0).zero(), rows, cols);
+        Matrix <F> result = new Matrix<>(scalar.zero(), rows, cols);
         
         // result(i,j) = A(i,j) + B(i,j)
         result.forEach((i,j) -> result.set(i, j, this.get(i, j).plus(B.get(i, j))));
@@ -133,7 +148,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             throw new IllegalArgumentException("Matrices must have the same Dimensions");
         }
 
-        Matrix <F> result = new Matrix<>(get(0,0).zero(), rows, cols);
+        Matrix <F> result = new Matrix<>(scalar.zero(), rows, cols);
         
         // result (i,j) = A(i,j) - B(i,j)
         result.forEach((i,j) -> result.set(i, j, this.get(i, j).minus(B.get(i, j))));
@@ -148,7 +163,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             throw new IllegalArgumentException("Matrices must have the proper Dimensions");
         }
         
-        Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, B.cols());
+        Matrix<F> result = new Matrix<>(scalar.zero(), rows, B.cols());
 
         // calculate the (i,j)th entry by the scalarproduct of the ith-Row of this matrix with the j-th column of the other matrix
         // see script part 1, observation 2.38
@@ -164,7 +179,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             throw new IllegalArgumentException("Matrix and Vector should have the appropriate dimensions.");
         }
 
-        Vector<F> result = new Vector<>(get(0, 0).zero(), rows);
+        Vector<F> result = new Vector<>(scalar.zero(), rows);
 
         // calculate the i-th entry of the result by calculating the scalar product of the i-th row of the matrix with the vector
         // see script part 1, observation 2.8
@@ -176,7 +191,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     // result = c * A
     @Override
     public Matrix<F> scalarMultiply(F c) {
-        Matrix<F> result = new Matrix<>(get(0,0).zero(), rows, cols);
+        Matrix<F> result = new Matrix<>(scalar.zero(), rows, cols);
 
         // scale each Element A(i,j) by c
         forEach((i,j) -> result.set(i, j, get(i,j).times(c)));
@@ -213,7 +228,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     public Matrix<F> transpose() {
         
         //create a N x M matrix
-        Matrix<F> result = new Matrix<>(get(0, 0).zero(), cols, rows);
+        Matrix<F> result = new Matrix<>(scalar.zero(), cols, rows);
 
         //set the entry of result(i,j) to this.(j,i)
         //see script part 1, definition 2.12
@@ -310,7 +325,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
         return trueForEach((i,j) -> {
             if (i != j) {
-                return get(i, j).equals(get(0,0).zero()); //check that all non-diagonal entries are zero
+                return get(i, j).equals(scalar.zero()); //check that all non-diagonal entries are zero
             } else {
                 return true; //entries on the diagonal can have arbitrary values
             }
@@ -329,7 +344,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
         return trueForEach((i,j) -> {
             if (i > j) {
-                return get(i, j).equals(get(0,0).zero()); //check that all entries below the diagonal are zero
+                return get(i, j).equals(scalar.zero()); //check that all entries below the diagonal are zero
             } else {
                 return true; //entries on or above the diagonal can have arbitrary values
             }
@@ -348,7 +363,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
 
         return trueForEach((i,j) -> {
             if (i < j) {
-                return get(i, j).equals(get(0,0).zero()); //check that all entries above the diagonal are zero
+                return get(i, j).equals(scalar.zero()); //check that all entries above the diagonal are zero
             } else {
                 return true; //entries on or under the diagonal can have arbitrary values
             }
@@ -358,38 +373,43 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     @Override
     public String toString(){
         
+        // special case: zero dimensions
+        if (rows == 0 || cols == 0) {
+            return "[ ]\n(" + rows + ", " + cols + ") Matrix";
+        }
+        
         StringBuilder sb = new StringBuilder();
 
         for (int i = 0; i < 9 && i < rows - 1; i++) {
             
             for (int j = 0; j < 9 && j < cols -1; j++) {
-                sb.append(String.format("%6s", get(i, j).toString()));
+                sb.append(String.format("%12s", get(i, j).toString()));
             }
             
             if (cols > 10) {
-                sb.append(String.format("%6s", "\u2026"));
+                sb.append(String.format("%12s", "\u2026"));
             }
 
-            sb.append(String.format("%6s", get(i, cols-1).toString()));
+            sb.append(String.format("%12s", get(i, cols-1).toString()));
             sb.append("\n");
         }
         
         if (rows > 10) {
             for(int j = 0; j < 10 && j < cols;j++) {
-                sb.append(String.format("%6s", "\u22EE"));
+                sb.append(String.format("%12s", "\u22EE"));
             }
             sb.append("\n");
         }
 
         for (int j = 0; j < 9 && j < cols-1; j++) {
-            sb.append(String.format("%6s", get(rows-1, j).toString()));
+            sb.append(String.format("%12s", get(rows-1, j).toString()));
         }
 
         if (cols > 10) {
-            sb.append(String.format("%6s", "\u2026"));
+            sb.append(String.format("%12s", "\u2026"));
         }
 
-        sb.append(String.format("%6s", get(rows-1, cols-1).toString()));
+        sb.append(String.format("%12s", get(rows-1, cols-1).toString()));
         
         sb.append("\n");
         sb.append("(");
@@ -413,6 +433,11 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         }
 
         Matrix<?> other = (Matrix<?>) o;
+
+        //check dimensions (important for matrices with 0 dimension)
+        if (this.rows() != other.rows() || this.cols() != other.cols()) {
+            return false;
+        }
 
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
