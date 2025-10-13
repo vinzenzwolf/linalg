@@ -2,8 +2,9 @@ package linalg.test;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.Random;
+
+import linalg.algorithms.*;
 import linalg.implementations.*;
 import linalg.interfaces.*;
 
@@ -272,6 +273,54 @@ class MatrixTest {
 
 
     }
+
+    @Test
+    void testEdgeCasesZeroDimensions() {
+
+        Matrix<Real> zeroCols = new Matrix<>(new Real(1), 10,0);
+        Matrix<Real> zeroRows = new Matrix<>(new Real(1), 0,10);
+        Matrix<Real> zeroMatrix = new Matrix<>(new Real(1), 0,0);
+
+        // cannot access an element
+        assertThrows(IndexOutOfBoundsException.class, () -> zeroCols.get(0, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> zeroRows.get(0, 0));
+        assertThrows(IndexOutOfBoundsException.class, () -> zeroMatrix.get(0, 0));
+
+        // appearance of zero dimension matrix
+        // System.out.println("ZeroCols:");
+        // System.out.println(zeroCols);
+        // System.out.println("ZeroRows:");
+        // System.out.println(zeroRows);
+        // System.out.println("ZeroMatrix:");
+        // System.out.println(zeroMatrix);
+
+        // only matrices of same dimension should be equal
+        assertNotEquals(zeroRows, zeroCols);
+
+        // check plus
+        assertEquals(zeroRows.plus(zeroRows), zeroRows);
+
+        // 10 x 0 Matrix times 0x 10 Matrix = 10 x 10 matrix with zero entries
+        assertEquals(zeroCols.times(zeroRows), new Matrix<Real>(new Real(0), 10, 10));
+
+        // access a column with zero rows
+        assertEquals("[]", zeroRows.getColumn(0).toString());
+
+        // acces a column with zero columns
+        assertThrows(IndexOutOfBoundsException.class, () -> zeroCols.getColumn(0));
+
+        assertEquals(zeroMatrix, zeroMatrix.identity());
+        assertEquals(zeroMatrix, zeroMatrix.inverse());
+
+        Vector<Real> zeroVector = new Vector<>(new Real(1), 0);
+
+        // test GaussJordan
+        GaussJordanElimination<Real> gje = new GaussJordanElimination<>(zeroMatrix, zeroVector);
+        gje.eliminate();
+        
+        assertEquals(new Vector<>(new Real(10), 0), gje.directSolution());
+    }
+
 
     private static Matrix<Real> matrixOf(double[][] values) {
         int rows = values.length;
