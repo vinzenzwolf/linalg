@@ -16,6 +16,8 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
     F get(int i, int j);                       // access the element (i,j)
     void set(int i, int j, F value);           // set the element (i,j) to a specific value
 
+    F getScalar();                             // access the field type of the matrix
+
     void exchangeRows(int i1, int i2);         // swap the i1-th row with the i2-th row
 
 
