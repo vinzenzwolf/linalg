@@ -17,7 +17,7 @@ public class CRDecomposition<F extends Scalar<F>> {
             throw new IllegalArgumentException("Input matrix is not allowed to be null.");
         }
 
-        GaussJordanElimination<F> gje = new GaussJordanElimination<>(A, new Vector<>(A.getScalar().zero(), A.rows()));
+        GaussJordanElimination<F> gje = new GaussJordanElimination<>(A);
         gje.eliminate();
 
         int rank = gje.rank();
