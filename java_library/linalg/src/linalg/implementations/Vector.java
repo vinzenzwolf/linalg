@@ -41,6 +41,11 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
 
     @Override
     public void set(int i, F x) {
+        
+        if (x == null) {
+            throw new IllegalArgumentException("Not allowed to set an element in a vector to null");
+        }
+        
         entries.set(i, x);
     }
 
