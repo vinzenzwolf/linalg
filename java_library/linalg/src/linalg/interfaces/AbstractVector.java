@@ -145,11 +145,24 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return Math.sqrt(norm);
     }
 
-    //convenience method iterate over elements in vector
+    // convenience method iterate over elements in vector
     public void forEach(Consumer<Integer> action) {
         for(int i = 0; i < size(); i++) {
             action.accept(i);
         }
+    }
+    
+    // convenience function which checks is a vector is the zero vector
+    public boolean isZero(){
+        
+        for (int i = 0; i < size; i++) {
+
+            if (!get(i).equals(scalar.zero())) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     //getter method for the scalar type of the vector
