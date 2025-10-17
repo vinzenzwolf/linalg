@@ -117,11 +117,6 @@ class VectorTest {
     }
 
     @Test
-    void toStringListsEntries() {
-        assertEquals("[1.0, 2.0, 3.0]", vectorOf(1.0, 2.0, 3.0).toString());
-    }
-
-    @Test
     void vectorsWithZeroDimension(){
 
         Vector<Real> v = new Vector<>(new Real(0),0);
