@@ -123,7 +123,7 @@ public class Subspaces<F extends Scalar<F>> {
             int index_free = 0;
 
             for (int i = 0; i < n; i++) {
-                if (freeColumnsIndices.get(index_free) == i) {
+                if (index_free < freeColumnsIndices.size() && freeColumnsIndices.get(index_free) == i) {
                     x.set(i, x_free.get(index_free++));
                 } else {
                     x.set(i, x_dep.get(index_dep++));
@@ -137,12 +137,12 @@ public class Subspaces<F extends Scalar<F>> {
     }
 
     // getter method for column space basis
-    public List<Vector<F>> getColumnSpaseBasis(){
+    public List<Vector<F>> getColumnSpaceBasis(){
         return new ArrayList<>(columnSpaceBasis);
     }
     
     // getter method for row space basis
-    public List<Vector<F>> getRowSpaseBasis(){
+    public List<Vector<F>> getRowSpaceBasis(){
         return new ArrayList<>(rowSpaceBasis);
     }
 
