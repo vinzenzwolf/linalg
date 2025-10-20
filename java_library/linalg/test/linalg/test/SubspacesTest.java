@@ -115,7 +115,7 @@ public class SubspacesTest {
         // initialize 3x3 zero matrix
         Matrix<Rational> A = new Matrix<>(new Rational(0, 1), 3,3);
         Subspaces<Rational> subs = new Subspaces<>(A);
-        List<Vector<Rational>> ColSpaceBasis = subs.getColumnSpaseBasis();
+        List<Vector<Rational>> ColSpaceBasis = subs.getColumnSpaceBasis();
 
          // check that there are 0 basis vectors (rank 0)
         assertEquals(0, ColSpaceBasis.size());
