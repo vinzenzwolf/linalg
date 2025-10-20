@@ -1,14 +1,24 @@
 package linalg;
 
-import linalg.implementations.Matrix;
-import linalg.implementations.Rational;
+import linalg.implementations.*;
 
 public class Main {
     public static void main(String[] args) {
         
-        Matrix<Rational> m = new Matrix<>(new Rational(1, 1),3,3);
+        LightsOutGame test = new LightsOutGame(5,5);
+        
+        GF2[][] start = new GF2[][] {
+            {new GF2(0),new GF2(0),new GF2(1),new GF2(0),new GF2(1)},
+            {new GF2(1),new GF2(1),new GF2(0),new GF2(0),new GF2(1)},
+            {new GF2(0),new GF2(1),new GF2(0),new GF2(0),new GF2(0)},
+            {new GF2(0),new GF2(0),new GF2(0),new GF2(0),new GF2(0)},
+            {new GF2(0),new GF2(0),new GF2(0),new GF2(0),new GF2(0)}
+        };
 
-        System.out.println(m.identity());
+        //test.takeStartConfiguration(start);
+        test.generateRandomConfiguration();
+        test.solve();
+        test.printSolution();
 
     }
 }
