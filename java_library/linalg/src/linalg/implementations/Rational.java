@@ -89,6 +89,11 @@ public class Rational implements Scalar<Rational>{
 
     @Override
     public Rational inverse() {
+        
+        if (isZero()) {
+            throw new ArithmeticException("The inverse of 0 is not defined");
+        }
+        
         return new Rational(this.getDenominator(), this.getNominator());
     }
 

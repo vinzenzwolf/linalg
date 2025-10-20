@@ -47,6 +47,11 @@ public class Real implements Scalar<Real>{
 
     @Override
     public Real inverse() { 
+        
+        if (isZero()){
+            throw new ArithmeticException("The inverse of 0 is not defined");
+        }
+        
         return new Real(1.0 / this.value); 
     }
 
