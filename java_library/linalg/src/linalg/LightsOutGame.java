@@ -45,6 +45,11 @@ public class LightsOutGame {
         }
     }
 
+    // convenience method to take custom start configuration (as vector in row major order)
+    public void takeStartConfiguration(Vector<GF2> customStart) {
+        this.startConfiguration = new Vector<>(customStart);
+    }
+
     // prints out the start configuration
     public void printStartConfiguration() {
         printToMatrix(startConfiguration);
@@ -70,6 +75,7 @@ public class LightsOutGame {
         return solved;
     }
 
+    // prints the solution
     public void printSolution() {
 
         if (!solved) {
@@ -96,8 +102,13 @@ public class LightsOutGame {
 
     }
 
-    // internal method to generate the ith button
-    private Vector<GF2> generateButtonVector(int index) {
+    // getter method for the solution
+    public Vector<GF2> getSolution(){
+        return new Vector<>(solution);
+    }
+
+    // public method to generate the ith button (also used for testing)
+    public Vector<GF2> generateButtonVector(int index) {
         Vector<GF2> button = new Vector<>(new GF2(0), m*n);
 
         // set the middle button to 1
