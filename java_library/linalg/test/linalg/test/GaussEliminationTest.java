@@ -126,52 +126,98 @@ class GaussEliminationTest {
     @Test
     void testRandomGaussEliminationRationals() {
 
-        Random rand = new Random();
+    Random rand = new Random();
+    int numSuccess = 0;
+    int n = 10;
 
-        double total_residual_norm = 0.0;
-        double worst_residual_norm = 0.0;
-        int number_of_gauss = 0;
+    for (int k = 0; k < 100; k++) {
+        Rational[][] A_array = new Rational[n][n];
+
+        // Random A
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                int num = rand.nextInt(11) - 5;
+                int den;
+                do { den = rand.nextInt(11) - 5; } while (den == 0);
+                A_array[i][j] = new Rational(num, den);
+            }
+        }
+        Matrix<Rational> A = new Matrix<>(A_array);
+
+        // Random b
+        Vector<Rational> b = new Vector<>(new Rational(0, 1), n);
+        for (int i = 0; i < n; i++) {
+            int num = rand.nextInt(11) - 5;
+            int den;
+            do { den = rand.nextInt(11) - 5; } while (den == 0);
+            b.set(i, new Rational(num, den));
+        }
+
+        GaussElimination<Rational> ge = new GaussElimination<>(A, b);
+        boolean success = ge.eliminate();
+
+        if (!success) continue; // skip singular matrices
+
+        Vector<Rational> x = ge.backSubstitute();
+        
+        assertEquals(b, A.times(x));
+        numSuccess++;
+    }
+    System.out.println("Tested " + numSuccess + " random (" + n + ", " + n + ") regular matrices succesfully");
+}
+
+    @Test
+    void testRandomSingularGaussEliminationRationals() {
+
+        Random rand = new Random();
+        int n = 10;
+        int numSingular = 0;
 
         for (int k = 0; k < 100; k++) {
 
-            Rational[][] A_array = new Rational[10][10];
+            Rational[][] A_array = new Rational[n][n];
 
-            for (int i = 0; i< 10; i++) {
-                for (int j = 0; j < 10; j++) {
-                    A_array[i][j] = new Rational(rand.nextInt(), rand.nextInt());
+            // generate random array with values from -5 to 5
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    int num = rand.nextInt(11) - 5;
+                    int den;
+                    do { den = rand.nextInt(11) - 5; } while (den == 0);
+                    A_array[i][j] = new Rational(num, den);
                 }
+            }
+
+            // force A to be singular
+            int r1 = rand.nextInt(n);
+            int r2;
+            do { r2 = rand.nextInt(n); } while (r2 == r1);
+
+            for (int j = 0; j < n; j++) {
+                A_array[r2][j] = A_array[r1][j];
             }
 
             Matrix<Rational> A = new Matrix<>(A_array);
-            Vector<Rational> b = new Vector<>(new Rational(0, 1), 10);
-            
-            b.forEach((i) -> b.set(i, new Rational(rand.nextInt(), rand.nextInt())));
 
-            GaussElimination<Rational> ge = new GaussElimination<>(A, b);
-            boolean success = ge.eliminate();
-            
-            if (!success) {
-                assertThrows(IllegalArgumentException.class, () -> ge.backSubstitute());
-            } else {
-
-                Vector<Rational> x = ge.backSubstitute();
-                double residual_norm = A.times(x).minus(b).euclideanNorm();
-
-                number_of_gauss++;
-                total_residual_norm += residual_norm;
-
-                if (residual_norm > worst_residual_norm) {
-                    worst_residual_norm = residual_norm;
-                }
-
+            // random b vector
+            Vector<Rational> b = new Vector<>(new Rational(0, 1), n);
+            for (int i = 0; i < n; i++) {
+                int num = rand.nextInt(11) - 5;
+                int den;
+                do { den = rand.nextInt(11) - 5; } while (den == 0);
+                b.set(i, new Rational(num, den));
             }
 
+            // try Gaussian elimination
+            GaussElimination<Rational> ge = new GaussElimination<>(A, b);
+            boolean success = ge.eliminate();
+
+            assertFalse(success);
+            assertThrows(IllegalStateException.class, ge::backSubstitute);
+
+            numSingular++;
         }
 
-        System.out.println(" - - - - - - - - - - - - ");
-        System.out.println("Tested " + number_of_gauss + " random 10 x 10 rational matrices.");
-        System.out.println("Mean residual norm: " + total_residual_norm/number_of_gauss);
-        System.out.println("Worst residual norm: " + worst_residual_norm);
+        System.out.println("Tested " + numSingular + " random (" + n + ", " + n + ") singular matrices correctly detected as unsolvable");
     }
 
     @Test
