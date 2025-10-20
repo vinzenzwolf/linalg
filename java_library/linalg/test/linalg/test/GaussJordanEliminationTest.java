@@ -163,4 +163,69 @@ public class GaussJordanEliminationTest {
 
     }
 
+    @Test
+    void testGaussJordanRigorouslyRationals3x3() {
+
+        int num_tests = 10000;
+        int count_unsolvable = 0;
+
+        int m = 3;
+        int n = 3;
+        int lower_bound = 0;
+        int upper_bound = 11;
+        
+        for (int test = 0; test<num_tests; test++) {
+
+            Random r = new Random();
+
+
+            //build a random 3x3 matrix
+            Matrix<Rational> A = new Matrix<>(new Rational(0, 1), m, n);
+            A.forEach((i,j) -> A.set(i, j, new Rational(r.nextInt(lower_bound, upper_bound), 1)));
+
+            //build a random b
+            Vector<Rational> b = new Vector<Rational>(new Rational(0, 1), m);
+            b.forEach(i -> b.set(i, new Rational(r.nextInt(lower_bound, upper_bound), 1)));
+
+            GaussJordanElimination<Rational> GJE = new GaussJordanElimination<>(A,b);
+            GJE.eliminate();
+
+
+            // check if solution is correct
+            if (GJE.solvable()) {
+                Vector<Rational> x = GJE.directSolution();
+                assertEquals(b, A.times(x));
+            } else {
+
+                // proof that there is no solution using farkas lemma
+                // let B be the block matrix with A^T over b^T
+                // We show that there is a y such that B*y = [0,0,.., 1]^T
+
+                // create Blockmatrix B
+                Matrix<Rational> B = new Matrix<>(new Rational(1, 1), n+1, m);
+                A.forEach((i,j)-> B.set(j, i, A.get(i, j)));
+                b.forEach(j -> B.set(n, j, b.get(j)));
+
+                // c == [0,0,.., 1]^T
+                Vector<Rational> c = new Vector<>(new Rational(0, 1), n+1);
+                c.set(n, new Rational(1, 1));
+
+                // solve for y
+                GaussJordanElimination<Rational> GJE2 = new GaussJordanElimination<>(B, c);
+                GJE2.eliminate();
+                Vector<Rational> y = GJE2.directSolution();
+
+                //verify that y is a solution
+                assertEquals(c, B.times(y));
+                count_unsolvable++;
+
+            }
+
+
+
+        }
+
+        System.out.println("Tested " + num_tests + " random (" + m + ", " + n + ") Matrices, where " + count_unsolvable + " where unsolvable systems.");
+
+    }
 }
