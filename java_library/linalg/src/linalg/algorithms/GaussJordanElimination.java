@@ -165,7 +165,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
         }
 
         // clean up numerical mess for floating point values
-        cleanUpNumericalIssues();
+        // cleanUpNumericalIssues();
 
         done = true;
     }
