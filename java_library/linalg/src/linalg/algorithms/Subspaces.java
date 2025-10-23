@@ -137,18 +137,18 @@ public class Subspaces<F extends Scalar<F>> {
     }
 
     // getter method for column space basis
-    public List<Vector<F>> getColumnSpaceBasis(){
-        return new ArrayList<>(columnSpaceBasis);
+    public Basis<F> getColumnSpaceBasis(){
+        return new Basis<>(columnSpaceBasis);
     }
     
     // getter method for row space basis
-    public List<Vector<F>> getRowSpaceBasis(){
-        return new ArrayList<>(rowSpaceBasis);
+    public Basis<F> getRowSpaceBasis(){
+        return new Basis<>(rowSpaceBasis);
     }
 
     // getter method for null space basis
-    public List<Vector<F>> getNullSpaceBasis() {
-        return new ArrayList<>(nullSpaceBasis);
+    public Basis<F> getNullSpaceBasis() {
+        return new Basis<>(nullSpaceBasis);
     }
 
 }

@@ -279,7 +279,7 @@ The CRDecomposition class computes the CR decomposition of a matrix.
 
 ### Fundamental Subspaces
 The *Subspaces* class computes bases for the fundamental subspaces of a matrix:
-the row space, column space, and null space. The class returns a list of basis vectors and has no side effects on the input.
+the row space, column space, and null space. Each of these is returned as a Basis<F> object, which is immutable and provides convenient methods such as size(), get(i), and asList(). Moreover the Basis type provides a pretty toString() method.
 
 ``` java
     /* We want to calculate basis for the fundamental subspaces of
@@ -297,9 +297,9 @@ the row space, column space, and null space. The class returns a list of basis v
     Subspaces<Rational> sb = new Subspaces<>(A);
     
     // get the basis
-    List<Vector<Rational>> rowSpaceBasis = sb.getRowSpaceBasis();
-    List<Vector<Rational>> columnSpaceBasis = sb.getColumnSpaceBasis();
-    List<Vector<Rational>> nullSpaceBasis = sb.getNullSpaceBasis();
+    Basis<Rational> rowSpaceBasis = sb.getRowSpaceBasis();
+    Basis<Rational> columnSpaceBasis = sb.getColumnSpaceBasis();
+    Basis<Rational> nullSpaceBasis = sb.getNullSpaceBasis();
 
     /*
      * rowSpaceBasis: 

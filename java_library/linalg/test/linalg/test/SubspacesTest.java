@@ -19,7 +19,7 @@ public class SubspacesTest {
         // initialize 3x3 zero matrix
         Matrix<Rational> A = new Matrix<>(new Rational(0, 1), 3,3);
         Subspaces<Rational> subs = new Subspaces<>(A);
-        List<Vector<Rational>> nullSpaceBasis = subs.getNullSpaceBasis();
+        List<Vector<Rational>> nullSpaceBasis = subs.getNullSpaceBasis().asList();
 
         // check that there are 3 basis vectors
         assertEquals(3, nullSpaceBasis.size());
@@ -46,7 +46,7 @@ public class SubspacesTest {
 
             // calculate null Space
             Subspaces<Rational> subs = new Subspaces<>(A);
-            List<Vector<Rational>> nullSpaceBasis = subs.getNullSpaceBasis();
+            List<Vector<Rational>> nullSpaceBasis = subs.getNullSpaceBasis().asList();
 
             // calculate the rank of the Matrix (for test purpuses)
             // assumes that gauss jordan elimination is correctly implemented
@@ -86,7 +86,7 @@ public class SubspacesTest {
             A.forEach((i,j) -> A.set(i, j, new Rational(r.nextInt(10), r.nextInt(1,10))));
             
             Subspaces<Rational> sb = new Subspaces<>(A);
-            List<Vector<Rational>> nullSpaceBasis = sb.getNullSpaceBasis();
+            List<Vector<Rational>> nullSpaceBasis = sb.getNullSpaceBasis().asList();
 
             // calculate the rank of the Matrix (for test purpuses)
             // assumes that gauss jordan elimination is correctly implemented
@@ -115,7 +115,7 @@ public class SubspacesTest {
         // initialize 3x3 zero matrix
         Matrix<Rational> A = new Matrix<>(new Rational(0, 1), 3,3);
         Subspaces<Rational> subs = new Subspaces<>(A);
-        List<Vector<Rational>> ColSpaceBasis = subs.getColumnSpaceBasis();
+        List<Vector<Rational>> ColSpaceBasis = subs.getColumnSpaceBasis().asList();
 
          // check that there are 0 basis vectors (rank 0)
         assertEquals(0, ColSpaceBasis.size());
@@ -133,7 +133,7 @@ public class SubspacesTest {
 
             // calculate null Space
             Subspaces<Rational> subs = new Subspaces<>(A);
-            List<Vector<Rational>> colSpaceBasis = subs.getColumnSpaceBasis();
+            List<Vector<Rational>> colSpaceBasis = subs.getColumnSpaceBasis().asList();
 
             // calculate the rank of the Matrix (for test purpuses)
             // assumes that gauss jordan elimination is correctly implemented
@@ -184,7 +184,7 @@ public class SubspacesTest {
 
             // calculate null Space
             Subspaces<Rational> subs = new Subspaces<>(A);
-            List<Vector<Rational>> rowSpaceBasis = subs.getRowSpaceBasis();
+            List<Vector<Rational>> rowSpaceBasis = subs.getRowSpaceBasis().asList();
 
             // calculate the rank of the Matrix (for test purpuses)
             // assumes that gauss jordan elimination is correctly implemented
