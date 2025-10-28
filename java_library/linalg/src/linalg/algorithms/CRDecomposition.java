@@ -11,7 +11,7 @@ public class CRDecomposition<F extends Scalar<F>> {
     private Matrix<F> C;
     private Matrix<F> R;
 
-    public CRDecomposition(Matrix<F> A) {
+    public CRDecomposition(AbstractMatrix<?,F> A) {
 
         if (A == null) {
             throw new IllegalArgumentException("Input matrix is not allowed to be null.");

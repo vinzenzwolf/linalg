@@ -12,7 +12,7 @@ public class Subspaces<F extends Scalar<F>> {
     private List<Vector<F>> rowSpaceBasis;        // stores row space basis as list of vectors
     private List<Vector<F>> nullSpaceBasis;       // stores null space basis as list of vectors
 
-    public Subspaces(Matrix<F> A) {
+    public Subspaces(AbstractMatrix<?,F> A) {
 
         if (A == null) {
             throw new IllegalArgumentException("Subspaces for null is not supported.");
@@ -28,7 +28,7 @@ public class Subspaces<F extends Scalar<F>> {
     }
 
     // internal method to calculate row and column space of the matrix
-    private void calculateRowColumnSpaceBasis(Matrix<F> A) {
+    private void calculateRowColumnSpaceBasis(AbstractMatrix<?,F> A) {
 
         // apply gauss jordan elimination to A
         GaussJordanElimination<F> GJE = new GaussJordanElimination<>(A);
@@ -60,7 +60,7 @@ public class Subspaces<F extends Scalar<F>> {
 
     // internal method to calculate null space of the matrix
     // this is a bit more involved, but inspired by Section 4.3.3 from lecture notes part 1
-    private void calculateNullSpaceBasis(Matrix<F> A) {
+    private void calculateNullSpaceBasis(AbstractMatrix<?,F> A) {
         
         F zero = A.getScalar().zero();
         F one = A.getScalar().one();
