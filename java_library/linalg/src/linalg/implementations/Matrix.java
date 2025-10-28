@@ -43,8 +43,8 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         );
     }
     
-    // copies an already existing Matrix
-    public Matrix(Matrix<F> B){
+    // copies an already existing (abstract) Matrix
+    public Matrix(AbstractMatrix<?,F> B){
 
         if (B == null){
             throw new IllegalArgumentException("B is not allowed to be null.");

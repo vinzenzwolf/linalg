@@ -30,8 +30,8 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
     }
 
-    //copies an already existing Vector w
-    public Vector(Vector<F> w) {
+    //copies an already existing (abstract) Vector w
+    public Vector(AbstractVector<?,F> w) {
        super(w.size(), w.getScalar().zero());
        
        entries = new ArrayList<>(w.size());
