@@ -14,7 +14,7 @@ public class GaussElimination<F extends Scalar<F>> {
     private boolean matrixMode;         // used for internal state -> matrixMode <=> gauss elimination with m right hand sides
 
     // constructor used for single gauss elimation
-    public GaussElimination(Matrix<F> A, Vector<F> b) {
+    public GaussElimination(AbstractMatrix<?,F> A, AbstractVector<?,F> b) {
         
         if (A == null || b == null) {
             throw new IllegalArgumentException("One of the inputs is null.");
@@ -38,7 +38,7 @@ public class GaussElimination<F extends Scalar<F>> {
     }
 
     // constructor used for gauss elimination with m right-hand sides
-    public GaussElimination(Matrix<F> A, Matrix<F> B) {
+    public GaussElimination(AbstractMatrix<?,F> A, AbstractMatrix<?,F> B) {
 
         if (A == null || B == null) {
             throw new IllegalArgumentException("One of the inputs is null.");
