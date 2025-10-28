@@ -37,6 +37,12 @@ public class ColumnVector<
         return A.get(i, col);
     }
 
+     // returns a copy of the row vector
+    @Override
+    public ColumnVector<F, M> copy() {
+        return new ColumnVector<>(A, col);
+    }
+
     /*
      * Block all immutable vector operations as a column vector is implemented as a view on a matrix. Only the inplace operations
      * are supported. One can still use the asVector() method to get a copy of the matrix column as vector, which supports all  

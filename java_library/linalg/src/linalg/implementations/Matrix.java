@@ -126,6 +126,12 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         return scalar;
     }
 
+    // returns a copy of the current Matrix
+    @Override
+    public Matrix<F> copy() {
+        return new Matrix<>(this);
+    }
+
     // result = A + B (elementwise)
     @Override
     public Matrix<F> plus(Matrix<F> B) {

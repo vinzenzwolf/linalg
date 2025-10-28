@@ -36,6 +36,12 @@ public class RowVector<
         return A.get(row, j);
     }
 
+    // returns a copy of the row vector
+    @Override
+    public RowVector<F, M> copy() {
+        return new RowVector<>(A, row);
+    }
+
     /*
      * Block all immutable vector operations as a row vector is implemented as a view on a matrix. Only the inplace operations
      * are supported. One can still use the asVector() method to get a copy of the matrix row as vector, which supports all  

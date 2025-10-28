@@ -20,6 +20,7 @@ public interface AbstractMatrix<M extends AbstractMatrix<M, F>, F extends Scalar
 
     void exchangeRows(int i1, int i2);         // swap the i1-th row with the i2-th row
 
+    M copy();                                  // returns a copy of A
 
     /*
      * Immutable operations

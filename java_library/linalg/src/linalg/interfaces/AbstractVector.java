@@ -39,6 +39,9 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     // return i-th value of v
     public abstract F get(int i);
 
+    // return a copy of the current vector
+    public abstract V copy();
+
     // factory-method: create a new instance of a Vector
     protected abstract V newInstance(int size, F zero);
 

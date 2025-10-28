@@ -55,6 +55,11 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
     }
 
     @Override
+    public Vector<F> copy() {
+        return new Vector<>(this);
+    }
+
+    @Override
     public Vector<F> newInstance(int size, F zero) {
         return new Vector<>(zero.zero(),size);
     }
