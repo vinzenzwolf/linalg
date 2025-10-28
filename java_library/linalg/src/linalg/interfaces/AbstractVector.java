@@ -61,15 +61,12 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     }
 
     // v = v + w
-    @SuppressWarnings("unchecked")
-    public V plus_inplace(V w) {
+    public void plus_inplace(V w) {
         if (this.size != w.size) {
             throw new IllegalArgumentException("Dimensions of the two vectors don't match");
         }
 
         forEach((i) -> this.set(i, this.get(i).plus(w.get(i))));
-
-        return (V) this;
     }
 
     // result = v - w
@@ -78,20 +75,17 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     }
 
     // v = v - w
-    public V minus_inplace(V w) {
-        return plus_inplace(w.negate());
+    public void minus_inplace(V w) {
+        plus_inplace(w.negate());
     }
     
     // v = v - c*w     (convencience method used in gauss elimination)
-    @SuppressWarnings("unchecked")
-    public V minus_inplace (F c, V w) {
+    public void minus_inplace (F c, V w) {
         if (this.size != w.size) {
             throw new IllegalArgumentException("Dimensions of the two vectors don't match");
         }
 
         forEach((i) -> this.set(i, this.get(i).minus(w.get(i).times(c))));
-
-        return (V) this;
     }
 
     // result = c * v
@@ -104,10 +98,8 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
     }
 
     // v = c * v
-    @SuppressWarnings("unchecked")
-    public V times_inplace(F c) {
+    public void times_inplace(F c) {
         forEach((i) -> this.set(i, this.get(i).times(c)));
-        return (V) this;
     }
 
     // result = -v
