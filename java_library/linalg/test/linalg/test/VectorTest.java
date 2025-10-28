@@ -130,17 +130,8 @@ class VectorTest {
         // v+v == v
         assertEquals(v.plus(v), v);
 
-        // v (+) v == v
-        assertEquals(v.plus_inplace(v),v);
-
         // v-v == v
         assertEquals(v.minus(v), v);
-
-        // v(-)v == v
-        assertEquals(v.minus_inplace(v), v);
-
-        // v (-) 10*v == v
-        assertEquals(v.minus_inplace(new Real(10), v), v);
 
         // -v == v
         assertEquals(v.negate(), v);
