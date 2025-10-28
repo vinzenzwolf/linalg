@@ -270,4 +270,51 @@ class GaussEliminationTest {
         System.out.println("Worst residual norm: " + worst_residual_norm);
     }
 
-}
+    @Test
+    void testRandomGaussEliminationRationalsRigorous3x3(){
+
+        Random r = new Random();
+
+        int count_regular = 0;
+        int count_singular = 0;
+
+        for (int test = 0; test < 100000; test++) {
+            
+            Matrix<Rational> A = new Matrix<>(new Rational(0, 1), 3,3);
+            Vector<Rational> b = new Vector<>(new Rational(0,1), 3);
+
+            // initialize each value to a random integer in [-5,5]
+            for (int i = 0; i < 3; i++) {
+                for (int j = 0; j < 3; j++) {
+                    A.set(i, j, new Rational(r.nextInt(11)-5, 1));
+                }
+                b.set(i, new Rational(r.nextInt(11)-5, 1));
+            }
+
+            GaussElimination<Rational> GE = new GaussElimination<>(A,b);
+
+            boolean success = GE.eliminate();
+
+            if (!success) {
+                // show that columns are not lin. independet <=> rank < 3 
+                // we can show this with Gauss-Jordan elimination
+                
+                GaussJordanElimination<Rational> GJE = new GaussJordanElimination<>(A);
+                GJE.eliminate();
+                assertTrue(GJE.rank() < 3);
+                count_singular++;
+            } else {
+
+                assertEquals(b, A.times(GE.backSubstitute()));
+                count_regular++;
+
+            }
+
+        }
+
+        System.out.println("Tested randomly " + count_regular + " regular  matrices and " + count_singular + " singular matrices");
+
+
+    }
+
+}   
