@@ -96,4 +96,67 @@ class RationalTest {
         assertTrue(zero.isZero());
         assertFalse(non_zero.isZero());
     }
+
+
+    // tests for convenience constructor
+    @Test
+    void testPositiveExponentShiftsNumerator() {
+        // 2^3 = 8.0
+        Rational r = new Rational(8.0);
+
+        // Expected: numerator = 8, denominator = 1
+        assertEquals(BigInteger.valueOf(8), r.getNumerator());
+        assertEquals(BigInteger.ONE, r.getDenominator());
+    }
+
+    @Test
+    void testNegativeExponentShiftsDenominator() {
+        // 2^-3 = 0.125
+        Rational r = new Rational(0.125);
+
+        // Expected: numerator = 1, denominator = 8
+        assertEquals(BigInteger.ONE, r.getNumerator());
+        assertEquals(BigInteger.valueOf(8), r.getDenominator());
+    }
+
+    @Test
+    void testExponentZeroDoesNothing() {
+        // 2^0 = 1.0
+        Rational r = new Rational(1.0);
+
+        // Expected: numerator = 1, denominator = 1
+        assertEquals(BigInteger.ONE, r.getNumerator());
+        assertEquals(BigInteger.ONE, r.getDenominator());
+    }
+
+    @Test
+    void testFractionWithPositiveExponent() {
+        // 1.5 × 2^2 = 6.0
+        Rational r = new Rational(6.0);
+
+        assertEquals(BigInteger.valueOf(6), r.getNumerator());
+        assertEquals(BigInteger.ONE, r.getDenominator());
+    }
+
+    @Test
+    void testFractionWithNegativeExponent() {
+        // 1.5 × 2^-2 = 0.375 = 3/8
+        Rational r = new Rational(0.375);
+
+        assertEquals(BigInteger.valueOf(3), r.getNumerator());
+        assertEquals(BigInteger.valueOf(8), r.getDenominator());
+    }
+
+    @Test
+    void testSymmetryForPowerOfTwo() {
+        // For every power of two, denominator * value == numerator
+        double[] powers = {-10, -3, 0, 4, 8};
+        for (double p : powers) {
+            double val = Math.pow(2, p);
+            Rational r = new Rational(val);
+            // numerator / denominator should equal val
+            double reconstructed = r.getNumerator().doubleValue() / r.getDenominator().doubleValue();
+            assertEquals(val, reconstructed, 0.0, "Failed for exponent " + p);
+        }
+    }
 }
