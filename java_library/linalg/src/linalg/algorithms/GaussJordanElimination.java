@@ -17,7 +17,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     private boolean done;                   // stores the internal state of the elimination (used for IllegalStateExceptions)
 
     // constructor used for single gauss jordan elimination
-    public GaussJordanElimination(Matrix<F> A, Vector<F> b){
+    public GaussJordanElimination(AbstractMatrix<?,F> A, AbstractVector<?,F> b){
         
         if (A == null || b == null) {
             throw  new IllegalArgumentException("Either Matrix or Vector is null.");
@@ -38,7 +38,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     }
 
     // constructor used for gauss jordan elimination with m right-hand sides
-    public GaussJordanElimination(Matrix<F> A, Matrix<F> B) {
+    public GaussJordanElimination(AbstractMatrix<?,F> A, AbstractMatrix<?,F> B) {
         
         if (A == null || B == null) {
             throw new IllegalArgumentException("Null input is not supported.");
@@ -59,7 +59,7 @@ public class GaussJordanElimination<F extends Scalar<F>> {
     }
 
     // constructor used for gauss jordan elimination for Matrix decomposition (without RHS)
-    public GaussJordanElimination(Matrix<F> A) {
+    public GaussJordanElimination(AbstractMatrix<?,F> A) {
 
         if (A == null) {
             throw new IllegalArgumentException("Null input is not supported");
