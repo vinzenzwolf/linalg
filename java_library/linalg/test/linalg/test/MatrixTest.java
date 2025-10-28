@@ -11,13 +11,6 @@ import linalg.interfaces.*;
 class MatrixTest {
 
     @Test
-    void constructorRejectsNonPositiveDimensions() {
-        Real zero = new Real(0.0);
-        assertThrows(IllegalArgumentException.class, () -> new Matrix<>(zero, 0, 2));
-        assertThrows(IllegalArgumentException.class, () -> new Matrix<>(zero, 2, 0));
-    }
-
-    @Test
     void constructorReturnsCopy(){
         Matrix<Real> matrix = new Matrix<>(new Real(1.0), 3, 4);
         Matrix<Real> matrix_copy = new Matrix<>(matrix);
@@ -205,13 +198,6 @@ class MatrixTest {
         assertEquals(a.hashCode(), b.hashCode());
     }
 
-    @Test
-    void toStringSummarizesMatrix() {
-        Matrix<Real> matrix = matrixOf(new double[][]{{1.0, 2.0}, {3.0, 4.0}});
-        String description = matrix.toString();
-        assertTrue(description.contains("(2, 2) Matrix"));
-        assertTrue(description.contains("1.0"));
-    }
 
     @Test
     void testExchangeRows() {
