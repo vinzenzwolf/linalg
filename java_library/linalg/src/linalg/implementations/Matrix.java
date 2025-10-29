@@ -63,6 +63,31 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         );
     }
 
+    //creates a new MxN-Matrix (with M,N >= 1) using double values, it loads them row-wise into the matrix
+    public Matrix(F scalar, int rows, int cols, double... values) {
+        
+        if (values == null || values.length == 0 ) {
+            throw new IllegalArgumentException("To create a Matrix with at least one dimension =0, use Matrix(F val, int rows, int cols) constructor");
+        }
+
+        if (values.length != rows*cols) {
+            throw new IllegalArgumentException("Number of arguments doesn't match with the dimensions of the matrix");
+        }
+
+        this.rows = rows;
+        this.cols = cols;
+        this.scalar = scalar;
+        
+        entries = new ArrayList<>();
+        
+        forEachRow(
+            (i) -> {
+                entries.add(new ArrayList<>());
+                forEachCol(j -> entries.get(i).add(j, scalar.valueOf(values[i*cols + j])));
+            }
+        );
+    }
+
     //creates a new MxN-Matrix (with M,N >= 1) using an array (convenience function)
     public Matrix(F[][] values) {
         
@@ -90,6 +115,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
             }
         );
     }
+
 
     // gettermethod for M
     @Override

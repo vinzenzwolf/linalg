@@ -307,6 +307,65 @@ class MatrixTest {
         assertEquals(new Vector<>(new Real(10), 0), gje.directSolution());
     }
 
+    @Test
+    void testValidMatrixCreation() {
+        Rational scalar = new Rational(1,1);  // or whatever your Scalar type is
+        Matrix<Rational> M = new Matrix<>(scalar, 2, 3, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
+
+        assertEquals(2, M.rows());
+        assertEquals(3, M.cols());
+        assertEquals(new Rational(1,1), M.get(0,0));
+        assertEquals(new Rational(6,1), M.get(1,2));
+    }
+
+    @Test
+    void testValuesNull() {
+        Rational scalar = new Rational(1,1);
+        assertThrows(IllegalArgumentException.class,
+            () -> new Matrix<>(scalar, 2, 2, (double[]) null));
+    }
+
+    @Test
+    void testDimensionMismatch() {
+        Rational scalar = new Rational(1,1);
+        assertThrows(IllegalArgumentException.class,
+            () -> new Matrix<>(scalar, 2, 3, 1.0, 2.0, 3.0));  // needs 6 values
+    }
+
+    @Test
+    void testInvalidDimensions() {
+        Rational scalar = new Rational(1,1);
+        assertThrows(IllegalArgumentException.class,
+            () -> new Matrix<>(scalar, 0, 3, 1.0, 2.0, 3.0));
+        assertThrows(IllegalArgumentException.class,
+            () -> new Matrix<>(scalar, 2, 0, 1.0, 2.0));
+        assertThrows(IllegalArgumentException.class,
+            () -> new Matrix<>(scalar, -1, 2, 1.0, 2.0));
+    }
+
+    @Test
+    void testSingleElementMatrix() {
+        Rational scalar = new Rational(1,1);
+        Matrix<Rational> M = new Matrix<>(scalar, 1, 1, 42.0);
+        assertEquals(1, M.rows());
+        assertEquals(1, M.cols());
+        assertEquals(new Rational(42,1), M.get(0,0));
+    }
+
+    @Test
+    void testRowWiseOrder() {
+        Rational scalar = new Rational(1,1);
+        Matrix<Rational> M = new Matrix<>(scalar, 2, 2, 1.0, 2.0, 3.0, 4.0);
+
+        // Row 0: [1, 2]
+        assertEquals(new Rational(1,1), M.get(0,0));
+        assertEquals(new Rational(2,1), M.get(0,1));
+
+        // Row 1: [3, 4]
+        assertEquals(new Rational(3,1), M.get(1,0));
+        assertEquals(new Rational(4,1), M.get(1,1));
+    }
+
 
     private static Matrix<Real> matrixOf(double[][] values) {
         int rows = values.length;
