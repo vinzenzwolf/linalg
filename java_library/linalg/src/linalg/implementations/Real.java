@@ -109,4 +109,9 @@ public class Real implements Scalar<Real>{
                      .replaceAll("\\.$", "");  // remove unnecessary dots
     
     }
+
+    @Override
+    public Real valueOf(double val) {
+        return new Real(val);
+    }
 }

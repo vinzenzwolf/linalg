@@ -99,5 +99,10 @@ public class GF2 implements Scalar<GF2>{
     public String toString(){
         return "" + this.value;
     }
+
+    @Override
+    public GF2 valueOf(double val) {
+        return new GF2((int) value);
+    }
     
 }

@@ -195,4 +195,9 @@ public class Rational implements Scalar<Rational>{
         
         return "(" + numerator.toString() + "/" + denominator.toString() + ")";
     }
+
+    @Override
+    public Rational valueOf(double val) {
+        return new Rational(val);
+    }
 }

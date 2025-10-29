@@ -35,6 +35,9 @@ public interface Scalar<F extends Scalar<F>> extends Comparable<F>{
     // neutral element for multiplication
     F one();
 
+    // return a new object with double value val
+    F valueOf(double val);
+
     // return (approximate) value as double
     double getValue();
 
