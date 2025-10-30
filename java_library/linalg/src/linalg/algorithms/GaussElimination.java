@@ -87,9 +87,7 @@ public class GaussElimination<F extends Scalar<F>> {
                         if (matrixMode) {
                             C.exchangeRows(j, k);
                         } else {
-                            F temp = c.get(j);
-                            c.set(j, c.get(k));
-                            c.set(k, temp);
+                            c.exchangeRows(j, k);
                         }
 
                         rowExchanged = true;

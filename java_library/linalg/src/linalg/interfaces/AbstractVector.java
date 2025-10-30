@@ -165,6 +165,13 @@ public abstract class AbstractVector<V extends AbstractVector<V,F>, F extends Sc
         return scalar;
     }
 
+    // swap i1-th element with i2-th element in vector 
+    public void exchangeRows(int i1, int i2) {
+        F temp = get(i1);
+        set(i1, get(i2));
+        set(i2, temp);
+    }
+
     @Override
     public String toString(){
         
