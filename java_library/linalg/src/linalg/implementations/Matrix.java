@@ -66,7 +66,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
     //creates a new MxN-Matrix (with M,N >= 1) using double values, it loads them row-wise into the matrix
     public Matrix(F scalar, int rows, int cols, double... values) {
         
-        if (values == null || values.length == 0 ) {
+        if (values == null) {
             throw new IllegalArgumentException("To create a Matrix with at least one dimension =0, use Matrix(F val, int rows, int cols) constructor");
         }
 
