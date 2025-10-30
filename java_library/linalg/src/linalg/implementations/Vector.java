@@ -30,13 +30,21 @@ public class Vector<F extends Scalar<F>> extends AbstractVector<Vector<F>,F> {
         entries = new ArrayList<>(Arrays.asList(vector_as_array));
     }
 
-    //copies an already existing (abstract) Vector w
+    // copies an already existing (abstract) Vector w
     public Vector(AbstractVector<?,F> w) {
        super(w.size(), w.getScalar().zero());
        
        entries = new ArrayList<>(w.size());
        
        forEach((i) -> entries.add(i, w.get(i)));
+    }
+
+    // convenience method to create a vector out of double values
+    public Vector (F scalar, double ... values) {
+        super(values.length, scalar);
+
+        entries = new ArrayList<>(values.length);
+        forEach((i) -> entries.add(scalar.valueOf(values[i])));
     }
 
     @Override
