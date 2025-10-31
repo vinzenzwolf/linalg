@@ -1,13 +1,17 @@
-package linalg.test;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.Random;
 
-import linalg.implementations.*;
-import linalg.interfaces.*;
-import linalg.algorithms.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
+import linalg.algorithms.GaussElimination;
+import linalg.algorithms.GaussJordanElimination;
+import linalg.implementations.Matrix;
+import linalg.implementations.Rational;
+import linalg.implementations.Real;
+import linalg.implementations.Vector;
 
 
 class GaussEliminationTest {

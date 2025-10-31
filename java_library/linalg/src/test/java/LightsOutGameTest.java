@@ -1,12 +1,11 @@
-package linalg.test;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.util.Random;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
 import linalg.LightsOutGame;
-import linalg.implementations.*;
+import linalg.implementations.GF2;
+import linalg.implementations.Vector;
 
 public class LightsOutGameTest {
     

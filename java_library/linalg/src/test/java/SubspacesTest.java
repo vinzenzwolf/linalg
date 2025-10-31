@@ -1,13 +1,15 @@
-package linalg.test;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import java.util.Random;
 import java.util.List;
+import java.util.Random;
 
-import linalg.implementations.*;
-import linalg.interfaces.*;
-import linalg.algorithms.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+
+import linalg.algorithms.GaussJordanElimination;
+import linalg.algorithms.Subspaces;
+import linalg.implementations.Matrix;
+import linalg.implementations.Rational;
+import linalg.implementations.Vector;
 
 public class SubspacesTest {
     

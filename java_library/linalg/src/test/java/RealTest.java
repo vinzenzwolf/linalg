@@ -1,9 +1,10 @@
-package linalg.test;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import linalg.implementations.*;
-import linalg.interfaces.*;
+
+import linalg.implementations.Real;
 
 class RealTest {
 

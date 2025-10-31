@@ -1,12 +1,12 @@
-package linalg.test;
-
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 import java.util.Random;
 
-import linalg.implementations.*;
-import linalg.interfaces.*;
-import linalg.algorithms.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
+import linalg.algorithms.CRDecomposition;
+import linalg.implementations.Matrix;
+import linalg.implementations.Rational;
+import linalg.implementations.Real;
 
 public class CRDecompositionTest {
     

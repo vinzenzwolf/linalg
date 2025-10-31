@@ -38,7 +38,7 @@ public class Matrix<F extends Scalar<F>> implements AbstractMatrix<Matrix<F>,F>{
         forEachRow(
             (i) -> {
                 entries.add(new ArrayList<>());
-                forEachCol(_ -> entries.get(i).add(val));
+                forEachCol(j -> entries.get(i).add(val));
             }
         );
     }
