@@ -19,7 +19,7 @@ The library is structured as follows:
 
 ```text
 src/
-└─ linalg/
+└─ main/java/linalg/
    ├─ interfaces/
    ├─ implementations/
    ├─ algorithms/
